@@ -1,0 +1,196 @@
+/* AURA Design Tokens — Night Ops (dark) & Daylight Clinic (light) */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #070b14;
+  --surface: #0e1626;
+  --elevated: #152038;
+  --text: #e8eeff;
+  --muted: #8a97b8;
+  --emergency: #ff3d57;
+  --pulse: #22d3ee;
+  --go: #2ee59d;
+  --warn: #ffb020;
+  --twin: #a78bfa;
+  --flood: #3b82f6;
+
+  --border-subtle: rgba(167, 139, 250, 0.16);
+  --border-luminous: rgba(34, 211, 238, 0.28);
+  --glass-bg: rgba(14, 22, 38, 0.74);
+  --glass-elevated: rgba(21, 32, 56, 0.84);
+  --shadow-glass: 0 18px 50px -16px rgba(2, 6, 18, 0.75), inset 0 1px 0 rgba(232, 238, 255, 0.08);
+  --grad-emergency: linear-gradient(120deg, #ff3d57 0%, #ffb020 100%);
+  --grad-twin: linear-gradient(120deg, #22d3ee 0%, #a78bfa 100%);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --elevated: #eef3fa;
+  --text: #0b1220;
+  --muted: #55627f;
+  --emergency: #e11d48;
+  --pulse: #0891b2;
+  --go: #059669;
+  --warn: #d97706;
+  --twin: #7c3aed;
+  --flood: #2563eb;
+
+  --border-subtle: rgba(11, 18, 32, 0.1);
+  --border-luminous: rgba(8, 145, 178, 0.3);
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-elevated: rgba(238, 243, 250, 0.92);
+  --shadow-glass: 0 14px 36px -14px rgba(11, 18, 32, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --grad-emergency: linear-gradient(120deg, #e11d48 0%, #d97706 100%);
+  --grad-twin: linear-gradient(120deg, #0891b2 0%, #7c3aed 100%);
+}
+
+/* Text scale toggle (A+ / A-) */
+html {
+  font-size: 16px;
+}
+
+html[data-text-scale='large'] {
+  font-size: 18px;
+}
+
+/* Glassmorphism cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-luminous {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-luminous);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Wet-glass sheen applied subtly when monsoon rain or flood alert is active */
+html[data-weather='heavyRain'] .glass-card,
+html[data-weather='floodAlert'] .glass-card,
+html[data-weather='heavyRain'] .glass-luminous,
+html[data-weather='floodAlert'] .glass-luminous {
+  box-shadow:
+    var(--shadow-glass),
+    inset 0 1px 0 rgba(147, 197, 253, 0.24),
+    inset 0 -10px 24px -16px rgba(59, 130, 246, 0.22);
+}
+
+.text-gradient-emergency {
+  background: var(--grad-emergency);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-twin {
+  background: var(--grad-twin);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle noise texture overlay */
+.noise-surface {
+  position: relative;
+}
+.noise-surface::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.03;
+  background-image: radial-gradient(currentColor 0.6px, transparent 0.6px);
+  background-size: 14px 14px;
+}
+
+/* Colour-blind-safe status patterns (solid / dashed / cross-hatched) */
+.status-pattern-solid {
+  border-style: solid;
+}
+.status-pattern-dashed {
+  border-style: dashed;
+}
+.status-pattern-cross {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(255, 61, 87, 0.14) 4px,
+    rgba(255, 61, 87, 0.14) 6px
+  );
+}
+
+/* Circular reveal View Transition for theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: aura-circle-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aura-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-reveal-x, 50%) var(--theme-reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-reveal-r, 150vmax) at var(--theme-reveal-x, 50%) var(--theme-reveal-y, 50%));
+  }
+}
+
+/* Updated value flash for live engine synchronization */
+@keyframes aura-flash-update {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--pulse) 65%, transparent);
+    background-color: color-mix(in srgb, var(--pulse) 24%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+    background-color: transparent;
+  }
+}
+
+.aura-updated-flash {
+  animation: aura-flash-update 900ms ease-out;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--pulse);
+  outline-offset: 2px;
+}
+
+/* Reduced motion & reduced effects safeguards */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduce-effects='true'] .glass-card,
+html[data-reduce-effects='true'] .glass-luminous {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--surface);
+}

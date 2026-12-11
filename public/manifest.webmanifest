@@ -1,0 +1,16 @@
+{
+  "name": "AURA — Golden-Hour Ambulance Routing (Mumbai)",
+  "short_name": "AURA EMS",
+  "description": "Trust Before Transport. Uncertainty-aware emergency routing, hospital readiness twins, and offline-first crew navigation.",
+  "start_url": "/crew",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

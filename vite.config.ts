@@ -1,0 +1,36 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: false,
+      includeAssets: ['favicon.svg', 'fallback-mumbai.svg', 'manifest.webmanifest'],
+      workbox: {
+        maximumFileSizeToCacheInBytes: 22 * 1024 * 1024,
+        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,json,png,pbf,pmtiles}'],
+      },
+    }),
+  ],
+  build: {
+    target: 'es2022',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          maplibre: ['maplibre-gl', 'pmtiles'],
+          charts: ['echarts', 'echarts-for-react', 'recharts'],
+          motion: ['framer-motion', 'gsap'],
+        },
+      },
+    },
+  },
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+});

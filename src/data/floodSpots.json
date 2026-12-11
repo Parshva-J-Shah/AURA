@@ -1,0 +1,90 @@
+[
+  {
+    "id": "flood-hindmata",
+    "name": "Hindmata Junction (Dadar East)",
+    "ward": "F/South",
+    "lat": 19.0067,
+    "lng": 72.8479,
+    "radiusMeters": 520,
+    "severityWeight": 1.0,
+    "flooded": false,
+    "simPenaltyMin": 7
+  },
+  {
+    "id": "flood-dadar-tt",
+    "name": "Dadar TT / King's Circle",
+    "ward": "F/North",
+    "lat": 19.0222,
+    "lng": 72.8535,
+    "radiusMeters": 450,
+    "severityWeight": 0.85,
+    "flooded": false,
+    "simPenaltyMin": 5
+  },
+  {
+    "id": "flood-sion",
+    "name": "Sion Gandhi Market",
+    "ward": "F/North",
+    "lat": 19.0402,
+    "lng": 72.863,
+    "radiusMeters": 500,
+    "severityWeight": 0.9,
+    "flooded": false,
+    "simPenaltyMin": 6
+  },
+  {
+    "id": "flood-wadala",
+    "name": "Wadala TT / Antop Hill",
+    "ward": "F/North",
+    "lat": 19.0176,
+    "lng": 72.8669,
+    "radiusMeters": 440,
+    "severityWeight": 0.78,
+    "flooded": false,
+    "simPenaltyMin": 5
+  },
+  {
+    "id": "flood-milan",
+    "name": "Milan Subway (Santacruz)",
+    "ward": "H/West",
+    "lat": 19.0853,
+    "lng": 72.8404,
+    "radiusMeters": 480,
+    "severityWeight": 0.95,
+    "flooded": false,
+    "simPenaltyMin": 8
+  },
+  {
+    "id": "flood-kurla",
+    "name": "Kurla LBS / Kalpana",
+    "ward": "L",
+    "lat": 19.0728,
+    "lng": 72.8806,
+    "radiusMeters": 460,
+    "severityWeight": 0.82,
+    "flooded": false,
+    "simPenaltyMin": 5
+  },
+  {
+    "id": "flood-andheri",
+    "name": "Andheri Subway",
+    "ward": "K/West",
+    "lat": 19.1197,
+    "lng": 72.8465,
+    "radiusMeters": 430,
+    "severityWeight": 0.88,
+    "flooded": false,
+    "simPenaltyMin": 6
+  },
+  {
+    "id": "flood-chembur",
+    "name": "Chembur Shell Colony",
+    "ward": "M/West",
+    "lat": 19.062,
+    "lng": 72.8935,
+    "radiusMeters": 400,
+    "severityWeight": 0.7,
+    "flooded": false,
+    "simPenaltyMin": 4
+  }
+]

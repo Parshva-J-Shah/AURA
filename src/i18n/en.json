@@ -1,0 +1,68 @@
+{
+  "brand": {
+    "name": "AURA",
+    "tagline": "Trust Before Transport.",
+    "subtitle": "Golden-Hour Ambulance Routing & Hospital Pre-Alert · Mumbai Edition"
+  },
+  "nav": {
+    "landing": "Story",
+    "command": "Command Center",
+    "crew": "Crew App",
+    "hospital": "Hospital Console",
+    "family": "Family Link",
+    "analytics": "Analytics BI",
+    "chaos": "Chaos Lab",
+    "benchmark": "Benchmark Lab",
+    "trust": "Data & Trust",
+    "impact": "Impact & Scale",
+    "about": "About"
+  },
+  "safety": {
+    "decisionSupport": "Decision support. Crew judgement is final.",
+    "footerDisclaimer": "Hospital capability/availability data in this prototype is simulated to a documented schema. Not live hospital data.",
+    "simLabel": "SIM"
+  },
+  "controls": {
+    "weather": {
+      "clear": "Clear",
+      "overcast": "Overcast",
+      "heavyRain": "Heavy Rain",
+      "floodAlert": "Flood Alert",
+      "rainfall": "Rainfall (mm/h)"
+    },
+    "theme": {
+      "dark": "Night Ops",
+      "light": "Daylight Clinic",
+      "toggle": "Switch theme"
+    },
+    "language": "Language",
+    "demo": "Demo",
+    "simple": "Simple",
+    "pro": "Pro",
+    "reduceEffects": "Reduce effects",
+    "textSize": "Text size",
+    "resetDemo": "Reset demo",
+    "tour": "Quick tour",
+    "searchShortcut": "Search / Commands"
+  },
+  "palette": {
+    "placeholder": "Jump to a room, toggle weather or theme, trigger an action...",
+    "noResults": "No matching commands found.",
+    "groups": {
+      "pages": "Pages & Rooms",
+      "controls": "Appearance & Environment",
+      "languages": "Languages"
+    }
+  },
+  "family": {
+    "privacyNotice": "We only show where the patient is going and when they will arrive.",
+    "heading": "Live Ambulance Tracking",
+    "eta": "Estimated arrival",
+    "destination": "Destination Hospital",
+    "statusEnRoute": "Ambulance is safely on the way",
+    "statusArrived": "Arrived safely at hospital",
+    "copyLink": "Copy tracking link",
+    "copied": "Link copied",
+    "shareQr": "Scan to open live tracking"
+  }
+}
