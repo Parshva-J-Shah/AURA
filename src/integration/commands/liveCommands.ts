@@ -6,6 +6,7 @@ import { useLiveReadStore } from '../store/liveReadStore';
 import { useSimStore } from '../../engine/store';
 import type { ConditionType, EmergencyCase, EngineAssumptions, ResourceKey } from '../../engine/schemas';
 import type { ChaosEventId } from '../../engine/chaos';
+import { enqueueOutboxEvent, flushCrewOutbox, readOutbox } from '../offline/crewOutbox';
 
 function pushToast(title: string, detail: string, severity: 'info' | 'success' | 'warn' | 'critical'): void {
   const s = useSimStore.getState();
@@ -48,13 +49,58 @@ function handleApiFailure(err: unknown, contextLabel: string, holdContext?: { ho
 }
 
 export const liveCommands = {
-  async confirmCrewGo(caseId: string): Promise<void> {
-    if (!caseId) return;
+  async confirmCrewGo(caseId: string, ambulanceId = 'amb-108-01'): Promise<{ queued?: boolean }> {
+    if (!caseId) return {};
+    const amb = useSimStore.getState().ambulances.find((a) => a.id === ambulanceId);
+    const isOffline =
+      (typeof navigator !== 'undefined' && navigator.onLine === false) ||
+      useConnectionStore.getState().state === 'OFFLINE' ||
+      Boolean(amb?.offlineMode);
+
+    if (isOffline) {
+      await enqueueOutboxEvent({
+        event_type: 'position',
+        case_id: caseId,
+        ambulance_id: ambulanceId,
+        payload: {
+          action: 'confirm_go',
+          lat: amb?.lat ?? 19.078,
+          lng: amb?.lng ?? 72.899,
+          progress: amb?.progress ?? 0.15,
+          extrapolated: true,
+        },
+      });
+      const list = await readOutbox();
+      useSimStore.setState((s) => ({
+        ambulances: s.ambulances.map((a) =>
+          a.id === ambulanceId ? { ...a, queuedSyncCount: list.length } : a,
+        ),
+      }));
+      return { queued: true };
+    }
+
     try {
       await auraClient.confirmCaseCrew(caseId);
       await syncSnapshotAndEval(caseId);
+      return { queued: false };
     } catch (err) {
+      if (!(err instanceof AuraApiError)) {
+        await enqueueOutboxEvent({
+          event_type: 'position',
+          case_id: caseId,
+          ambulance_id: ambulanceId,
+          payload: { action: 'confirm_go', extrapolated: true },
+        });
+        const list = await readOutbox();
+        useSimStore.setState((s) => ({
+          ambulances: s.ambulances.map((a) =>
+            a.id === ambulanceId ? { ...a, queuedSyncCount: list.length } : a,
+          ),
+        }));
+        return { queued: true };
+      }
       handleApiFailure(err, 'Crew Confirm');
+      return {};
     }
   },
 
@@ -110,6 +156,33 @@ export const liveCommands = {
     caseId?: string,
   ): Promise<void> {
     const targetCaseId = caseId ?? useSimStore.getState().selectedCaseId;
+    const amb = useSimStore.getState().ambulances.find((a) => a.caseId === targetCaseId);
+    const isOffline =
+      (typeof navigator !== 'undefined' && navigator.onLine === false) ||
+      useConnectionStore.getState().state === 'OFFLINE' ||
+      Boolean(amb?.offlineMode);
+
+    if (isOffline) {
+      await enqueueOutboxEvent({
+        event_type: 'arrival_report',
+        case_id: targetCaseId,
+        ambulance_id: amb?.id ?? 'amb-108-01',
+        payload: {
+          hospital_id: hospitalId,
+          resource,
+          was_available_as_expected: ok,
+          close_case: false,
+        },
+      });
+      const list = await readOutbox();
+      useSimStore.setState((s) => ({
+        ambulances: s.ambulances.map((a) =>
+          a.id === (amb?.id ?? 'amb-108-01') ? { ...a, queuedSyncCount: list.length } : a,
+        ),
+      }));
+      return;
+    }
+
     try {
       await auraClient.arriveCase(targetCaseId, {
         resource,
@@ -120,6 +193,26 @@ export const liveCommands = {
       const activeCase = useSimStore.getState().cases.find((c) => c.id === targetCaseId);
       await useLiveReadStore.getState().fetchHospitalTwin(hospitalId, activeCase?.condition ?? 'cardiac');
     } catch (err) {
+      if (!(err instanceof AuraApiError)) {
+        await enqueueOutboxEvent({
+          event_type: 'arrival_report',
+          case_id: targetCaseId,
+          ambulance_id: amb?.id ?? 'amb-108-01',
+          payload: {
+            hospital_id: hospitalId,
+            resource,
+            was_available_as_expected: ok,
+            close_case: false,
+          },
+        });
+        const list = await readOutbox();
+        useSimStore.setState((s) => ({
+          ambulances: s.ambulances.map((a) =>
+            a.id === (amb?.id ?? 'amb-108-01') ? { ...a, queuedSyncCount: list.length } : a,
+          ),
+        }));
+        return;
+      }
       // If case is already ARRIVED/CLOSED, fallback cleanly to resource confirmation/contradiction
       if (err instanceof AuraApiError && err.status === 409) {
         await this.toggleHospitalResource(hospitalId, resource, ok);
@@ -130,6 +223,31 @@ export const liveCommands = {
   },
 
   async overridePrimaryHospital(caseId: string, hospitalId: string, reason?: string): Promise<void> {
+    const amb = useSimStore.getState().ambulances.find((a) => a.caseId === caseId);
+    const isOffline =
+      (typeof navigator !== 'undefined' && navigator.onLine === false) ||
+      useConnectionStore.getState().state === 'OFFLINE' ||
+      Boolean(amb?.offlineMode);
+
+    if (isOffline) {
+      await enqueueOutboxEvent({
+        event_type: 'handshake_override',
+        case_id: caseId,
+        ambulance_id: amb?.id ?? 'amb-108-01',
+        payload: { hospital_id: hospitalId, reason: reason || 'Crew offline override' },
+      });
+      const list = await readOutbox();
+      useSimStore.setState((s) => ({
+        ambulances: s.ambulances.map((a) =>
+          a.id === (amb?.id ?? 'amb-108-01') ? { ...a, queuedSyncCount: list.length } : a,
+        ),
+        cases: s.cases.map((c) =>
+          c.id === caseId ? { ...c, primaryHospitalId: hospitalId } : c,
+        ),
+      }));
+      return;
+    }
+
     try {
       await auraClient.overrideCase(caseId, {
         hospital_id: hospitalId,
@@ -138,6 +256,21 @@ export const liveCommands = {
       useLiveReadStore.getState().setLastConflict409(null);
       await syncSnapshotAndEval(caseId);
     } catch (err) {
+      if (!(err instanceof AuraApiError)) {
+        await enqueueOutboxEvent({
+          event_type: 'handshake_override',
+          case_id: caseId,
+          ambulance_id: amb?.id ?? 'amb-108-01',
+          payload: { hospital_id: hospitalId, reason: reason || 'Crew offline override' },
+        });
+        const list = await readOutbox();
+        useSimStore.setState((s) => ({
+          ambulances: s.ambulances.map((a) =>
+            a.id === (amb?.id ?? 'amb-108-01') ? { ...a, queuedSyncCount: list.length } : a,
+          ),
+        }));
+        return;
+      }
       handleApiFailure(err, 'Override');
     }
   },
@@ -201,13 +334,24 @@ export const liveCommands = {
     }
   },
 
-  async syncOfflineOutbox(ambulanceId: string): Promise<void> {
+  async syncOfflineOutbox(ambulanceId = 'amb-108-01'): Promise<{ syncedCount: number; ok: boolean }> {
     const activeCaseId = useSimStore.getState().selectedCaseId;
     try {
+      const res = await flushCrewOutbox(ambulanceId);
       await auraClient.toggleAmbulanceOffline(ambulanceId, false, 'tunnel');
+      useSimStore.setState((s) => ({
+        ambulances: s.ambulances.map((a) =>
+          a.id === ambulanceId ? { ...a, offlineMode: false, queuedSyncCount: 0 } : a,
+        ),
+      }));
       await syncSnapshotAndEval(activeCaseId);
+      if (res.syncedCount > 0) {
+        pushToast('✅ Crew Outbox Synced', `Reconciled ${res.syncedCount} queued offline event(s).`, 'success');
+      }
+      return res;
     } catch (err) {
       handleApiFailure(err, 'Crew Sync');
+      return { syncedCount: 0, ok: false };
     }
   },
 

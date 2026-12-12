@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { QRCodeSVG } from 'qrcode.react';
@@ -9,6 +9,10 @@ import { FamilyAvatar } from '../../components/characters/FamilyAvatar';
 import { AmbulanceSideSvg } from '../../components/characters/AmbulanceSideSvg';
 import { SimChip } from '../../components/ui/SimChip';
 import { useWeather } from '../../components/weather/WeatherProvider';
+import { useConnectionStore } from '../../integration/connection/connectionStore';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
+import { auraClient } from '../../integration/api/client';
+import type { FamilyTrackResponse } from '../../integration/guards/schemas';
 
 /**
  * Calm, reassuring family tracking page.
@@ -25,6 +29,24 @@ export const FamilyTrackPage: React.FC = () => {
   const evaluateCase = useSimStore((s) => s.evaluateCase);
 
   const [copied, setCopied] = useState(false);
+  const isLiveBackend = useConnectionStore((s) => s.isLiveBackend);
+  const evalGeneration = useLiveReadStore((s) => s.evalGeneration);
+  const simTimeMin = useSimStore((s) => s.simTimeMin);
+  const [liveTrack, setLiveTrack] = useState<FamilyTrackResponse | null>(null);
+
+  useEffect(() => {
+    if (!isLiveBackend) return;
+    let cancelled = false;
+    void auraClient
+      .getFamilyTrack(token)
+      .then((res) => {
+        if (!cancelled) setLiveTrack(res);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isLiveBackend, token, evalGeneration, simTimeMin]);
 
   const targetCase = useMemo(
     () => cases.find((c) => c.tokenId === token || c.id === token) ?? cases[0],
@@ -42,8 +64,18 @@ export const FamilyTrackPage: React.FC = () => {
     hospitals[0];
   const destRanked = evaluation.ranked.find((r) => r.hospital.id === destHospital?.id);
 
-  const arrived = targetCase?.state === 'ARRIVED' || targetCase?.state === 'CLOSED';
-  const progressPct = arrived ? 100 : Math.max(12, Math.min(92, Math.round((linkedAmb?.progress ?? 0.35) * 100)));
+  const arrived =
+    isLiveBackend && liveTrack
+      ? liveTrack.status === 'ARRIVED' || liveTrack.status === 'CLOSED'
+      : targetCase?.state === 'ARRIVED' || targetCase?.state === 'CLOSED';
+  const rawProgress =
+    isLiveBackend && liveTrack ? liveTrack.ambulance_progress : linkedAmb?.progress ?? 0.35;
+  const progressPct = arrived ? 100 : Math.max(12, Math.min(92, Math.round(rawProgress * 100)));
+  const etaLow = isLiveBackend && liveTrack ? liveTrack.eta_range_min[0] : destRanked?.eta.rangeMin[0] ?? 22;
+  const etaHigh = isLiveBackend && liveTrack ? liveTrack.eta_range_min[1] : destRanked?.eta.rangeMin[1] ?? 30;
+  const destName = isLiveBackend && liveTrack ? liveTrack.destination.hospital_name : destHospital?.shortLabel ?? 'Hospital B';
+  const destArea = isLiveBackend && liveTrack ? liveTrack.destination.area : destHospital?.area ?? 'Mumbai';
+  const tokenDisplay = isLiveBackend && liveTrack ? liveTrack.token_id : targetCase?.tokenId ?? token;
   const shareUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/track/${targetCase?.tokenId ?? token}`
@@ -92,12 +124,10 @@ export const FamilyTrackPage: React.FC = () => {
             <div className="font-display text-3xl sm:text-4xl font-bold text-pulse tabular-nums">
               {arrived
                 ? '0 min'
-                : destRanked
-                  ? `${destRanked.eta.rangeMin[0]}–${destRanked.eta.rangeMin[1]} min`
-                  : '22–30 min'}
+                : `${etaLow}–${etaHigh} min`}
             </div>
             <div className="text-[11px] font-mono text-muted">
-              Token #{targetCase?.tokenId ?? token}
+              Token #{tokenDisplay}
             </div>
           </div>
 
@@ -105,9 +135,9 @@ export const FamilyTrackPage: React.FC = () => {
             <div className="text-xs font-medium text-muted">{t('family.destination')}</div>
             <div className="font-display text-xl sm:text-2xl font-bold text-text flex items-center gap-2">
               <MapPin className="w-5 h-5 text-go shrink-0" />
-              <span>{destHospital?.shortLabel ?? 'Hospital B'}</span>
+              <span>{destName}</span>
             </div>
-            <div className="text-xs text-muted">{destHospital?.area ?? 'Mumbai'}</div>
+            <div className="text-xs text-muted">{destArea}</div>
           </div>
         </div>
 
@@ -128,9 +158,9 @@ export const FamilyTrackPage: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center justify-between text-[11px] font-mono text-muted">
-            <span>{targetCase?.locationName ?? 'Pickup Area'}</span>
+            <span>{isLiveBackend ? 'Active Transit Corridor' : targetCase?.locationName ?? 'Pickup Area'}</span>
             <span>{progressPct}%</span>
-            <span>🏥 {destHospital?.shortLabel ?? 'Hospital B'}</span>
+            <span>🏥 {destName}</span>
           </div>
         </div>
       </div>

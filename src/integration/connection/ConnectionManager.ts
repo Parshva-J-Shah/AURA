@@ -140,17 +140,19 @@ class AuraConnectionManager {
         errorNote: null,
       });
 
-      // Hydrate audit chain check silently
-      void auraClient
-        .verifyAuditChain()
-        .then((v) => {
-          useConnectionStore.getState().setMeta({
-            chainVerified: v.ok,
-            chainCheckedCount: v.checked,
-            chainTip: v.chain_tip,
-          });
-        })
-        .catch(() => {});
+      // Hydrate audit chain check silently on operator/judge routes (never fetch role tokens on /track/*)
+      if (this.activeRole !== 'family') {
+        void auraClient
+          .verifyAuditChain()
+          .then((v) => {
+            useConnectionStore.getState().setMeta({
+              chainVerified: v.ok,
+              chainCheckedCount: v.checked,
+              chainTip: v.chain_tip,
+            });
+          })
+          .catch(() => {});
+      }
 
       if (manual) {
         this.pushLocalToast(
