@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class ProblemDetail(BaseModel):
-    """RFC 9457 Problem Details error payload."""
+    """RFC 9457 Problem Details error payload with optional i18n reason fields."""
 
     type: str = "about:blank"
     title: str
@@ -20,6 +20,8 @@ class ProblemDetail(BaseModel):
     detail: str
     instance: str | None = None
     request_id: str | None = None
+    reason_code: str | None = None
+    reason_params: dict[str, Any] = Field(default_factory=dict)
     extra: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -33,6 +35,8 @@ class AuraError(Exception):
         title: str,
         detail: str,
         error_type: str = "https://aura.mumbai/errors/domain",
+        reason_code: str | None = None,
+        reason_params: dict[str, Any] | None = None,
         extra: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(detail)
@@ -40,6 +44,8 @@ class AuraError(Exception):
         self.title = title
         self.detail = detail
         self.error_type = error_type
+        self.reason_code = reason_code
+        self.reason_params = reason_params or {}
         self.extra = extra or {}
 
 
@@ -54,6 +60,8 @@ def register_exception_handlers(app: FastAPI) -> None:
             detail=exc.detail,
             instance=str(request.url.path),
             request_id=req_id,
+            reason_code=exc.reason_code,
+            reason_params=exc.reason_params,
             extra=exc.extra,
         )
         return JSONResponse(

@@ -328,6 +328,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/cases/{case_id}/disclosure": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Advance privacy disclosure tier server-side and emit disclosure.unlocked */
+        post: operations["advance_disclosure_endpoint_v1_cases__case_id__disclosure_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/cases/{case_id}/handshake": {
         parameters: {
             query?: never;
@@ -596,6 +613,40 @@ export interface paths {
         put?: never;
         /** Pause or resume simulation clock */
         post: operations["set_sim_pause_v1_sim_pause_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sim/hour": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set simulated Mumbai time-of-day hour (0..23) and rerank */
+        put: operations["set_sim_hour_v1_sim_hour_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sim/replay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deterministic replay & chain hash verify */
+        post: operations["replay_deterministic_sequence_v1_sim_replay_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1141,6 +1192,14 @@ export interface components {
             /** Case Id */
             case_id?: string | null;
         };
+        /** DisclosureTierRequest */
+        DisclosureTierRequest: {
+            /**
+             * Tier
+             * @enum {integer}
+             */
+            tier: 1 | 2 | 3;
+        };
         /** DivertCaseRequest */
         DivertCaseRequest: {
             /**
@@ -1300,6 +1359,11 @@ export interface components {
          * @enum {string}
          */
         Role: "dispatcher" | "crew" | "hospital" | "family" | "judge" | "admin";
+        /** SimHourRequest */
+        SimHourRequest: {
+            /** Hour Of Day */
+            hour_of_day: number;
+        };
         /** SimPauseRequest */
         SimPauseRequest: {
             /** Paused */
@@ -1961,6 +2025,43 @@ export interface operations {
             };
         };
     };
+    advance_disclosure_endpoint_v1_cases__case_id__disclosure_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                case_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisclosureTierRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     post_handshake_reply_v1_cases__case_id__handshake_post: {
         parameters: {
             query?: never;
@@ -2538,6 +2639,74 @@ export interface operations {
                 "application/json": components["schemas"]["SimPauseRequest"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_sim_hour_v1_sim_hour_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimHourRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replay_deterministic_sequence_v1_sim_replay_post: {
+        parameters: {
+            query?: {
+                seed?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {

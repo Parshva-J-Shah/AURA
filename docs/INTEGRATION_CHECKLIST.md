@@ -5,7 +5,7 @@
 - [x] **Phase 2**: Generated OpenAPI types (`src/integration/api/schema.d.ts`), Zod guards, mappers, contract tests (`contract.spec.ts` 5/5 passed, `tsc --noEmit` 0 errors)
 - [x] **Phase 3**: `ConnectionManager`, `WebSocketBus`, `<ConnectionBadge />`, auto-fallback & manual reconnect (`connection.spec.ts` 2/2 passed; popover contrast verified; cross-window live handshake completes in Phase 5)
 - [x] **Phase 4**: Read models (hospitals, cases, ambulances, weather, sim state, Explain panel, 3D map) + Golden parity test (`sim` vs `live`: `parity.spec.ts` passed, `8/8` integration tests, `4/4` golden tests, `tsc` clean)
-- [ ] **Phase 5**: Mutating commands, soft-hold 409 conflict UI, cross-window updates, audit entries + small additive `backend/` enhancements
+- [x] **Phase 5**: Mutating commands, soft-hold 409 conflict UI, cross-window updates, audit entries + small additive `backend/` enhancements (40 backend tests/ruff/mypy green; cross-window live Accept & 409 banner verified)
 - [ ] **Phase 6**: Weather sync, Chaos cascades (`cause_id` grouping), Sim controls (`speed`, `hour`, `pause`), Scenarios & Replay hash check
 - [ ] **Phase 7**: Analytics (`/v1/kpis`, charts `#1`–`#18`, cross-filter grid), Benchmark Lab, Trust page live data
 - [ ] **Phase 8**: Crew PWA bundle (`/v1/crew/bundle`), IndexedDB offline outbox + `/v1/crew/sync`, Family `/track/:token` DOM redaction checks

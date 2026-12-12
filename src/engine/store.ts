@@ -22,6 +22,8 @@ import { applyCrewArrivalFeedback, applyHospitalHandshake, applyResourceConfirma
 import { createAuditEntry } from './privacy';
 import type { ChaosEventId } from './chaos';
 import { useConnectionStore } from '../integration/connection/connectionStore';
+import { liveCommands } from '../integration/commands/liveCommands';
+import { useLiveReadStore } from '../integration/store/liveReadStore';
 
 export interface CaseEvaluationSnapshot {
   ranked: RankedHospital[];
@@ -235,20 +237,39 @@ export const useSimStore = create<SimStoreState>((set, get) => {
         selectedCaseId,
         selectedHospitalId: c?.primaryHospitalId ?? get().selectedHospitalId,
       });
+      if (useConnectionStore.getState().isLiveBackend) {
+        void useLiveReadStore.getState().fetchCaseEvaluation(selectedCaseId);
+      }
     },
 
     selectHospital: (selectedHospitalId) => set({ selectedHospitalId }),
-    setHourOfDay: (hourOfDay) => set({ hourOfDay, lastUpdatedAt: Date.now(), changedKeys: ['eta', 'ranking', 'hour'] }),
-    updateAssumptions: (patch) =>
+    setHourOfDay: (hourOfDay) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        set({ hourOfDay, lastUpdatedAt: Date.now() });
+        void liveCommands.setHourOfDay(hourOfDay);
+        return;
+      }
+      set({ hourOfDay, lastUpdatedAt: Date.now(), changedKeys: ['eta', 'ranking', 'hour'] });
+    },
+    updateAssumptions: (patch) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.updateAssumptions(patch);
+        return;
+      }
       set((s) => ({
         assumptions: { ...s.assumptions, ...patch },
         lastUpdatedAt: Date.now(),
         changedKeys: ['assumptions', 'ranking'],
-      })),
+      }));
+    },
 
     dismissToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
     acceptPreAlert: (hospitalId, caseId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.sendHandshake(hospitalId, 'ACCEPTED', caseId);
+        return;
+      }
       const s = get();
       const targetCaseId = caseId ?? s.selectedCaseId;
       const nextHospitals = s.hospitals.map((h) =>
@@ -290,6 +311,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     declinePreAlert: (hospitalId, reason, caseId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.sendHandshake(hospitalId, 'DECLINED', caseId, reason);
+        return;
+      }
       const s = get();
       const targetCaseId = caseId ?? s.selectedCaseId;
       const nextHospitals = s.hospitals.map((h) =>
@@ -325,6 +350,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     needFiveMinPreAlert: (hospitalId, caseId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.sendHandshake(hospitalId, 'NEED_5_MIN', caseId);
+        return;
+      }
       const s = get();
       const targetCaseId = caseId ?? s.selectedCaseId;
       const nextHospitals = s.hospitals.map((h) =>
@@ -349,6 +378,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     triggerSilenceTimeout: (hospitalId, caseId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.triggerSilenceTimeout(caseId);
+        return;
+      }
       const s = get();
       const targetCaseId = caseId ?? s.selectedCaseId;
       const nextHospitals = s.hospitals.map((h) =>
@@ -386,6 +419,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     confirmHospitalResource: (hospitalId, resource, available) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.toggleHospitalResource(hospitalId, resource, available);
+        return;
+      }
       const s = get();
       const nextHospitals = s.hospitals.map((h) =>
         h.id === hospitalId
@@ -421,6 +458,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     submitCrewArrivalReport: (hospitalId, resource, ok, caseId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.submitCrewArrivalReport(hospitalId, resource, ok, caseId);
+        return;
+      }
       const s = get();
       const targetCaseId = caseId ?? s.selectedCaseId;
       const nextHospitals = s.hospitals.map((h) =>
@@ -467,6 +508,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     overridePrimaryHospital: (caseId, hospitalId, reason = 'Crew/dispatcher clinical override') => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.overridePrimaryHospital(caseId, hospitalId, reason);
+        return;
+      }
       const s = get();
       const targetCase = s.cases.find((c) => c.id === caseId);
       if (!targetCase) return;
@@ -521,6 +566,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     activateBackupHospital: (caseId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.activateBackupHospital(caseId);
+        return;
+      }
       const s = get();
       const c = s.cases.find((item) => item.id === caseId);
       if (!c || !c.backupHospitalId) return;
@@ -528,6 +577,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     requestGreenCorridor: (caseId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.requestGreenCorridor(caseId);
+        return;
+      }
       const s = get();
       const nextCases = s.cases.map((c) => {
         if (c.id !== caseId) return c;
@@ -563,6 +616,11 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     toggleCrewTunnelMode: (ambulanceId = 'amb-108-01') => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        const current = get().ambulances.find((a) => a.id === ambulanceId);
+        void liveCommands.toggleTunnelMode(ambulanceId, !(current?.offlineMode ?? false));
+        return;
+      }
       const s = get();
       const nextAmbs = s.ambulances.map((a) => {
         if (a.id !== ambulanceId) return a;
@@ -591,6 +649,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     syncOfflineQueue: (ambulanceId = 'amb-108-01') => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.syncOfflineOutbox(ambulanceId);
+        return;
+      }
       const s = get();
       const nextAmbs = s.ambulances.map((a) =>
         a.id === ambulanceId ? { ...a, offlineMode: false, queuedSyncCount: 0 } : a,
@@ -605,6 +667,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     advanceDisclosureTier: (caseId, tier) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.advanceDisclosureTier(caseId, tier);
+        return;
+      }
       const s = get();
       const nextCases = s.cases.map((c) => {
         if (c.id !== caseId) return c;
@@ -637,6 +703,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     createEmergencyCall: ({ condition, locationName, lat, lng, severity }) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.createEmergencyCall({ condition, locationName, lat, lng, severity });
+        return get().selectedCaseId;
+      }
       const s = get();
       const id = `case-${Date.now().toString(36)}`;
       const tokenId = `trk-${Math.random().toString(36).slice(2, 6)}`;
@@ -785,6 +855,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     triggerChaos: (eventId) => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.triggerChaos(eventId);
+        return;
+      }
       const s = get();
       const ui = useUiStore.getState();
 
@@ -1154,6 +1228,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
     },
 
     resetScenario: () => {
+      if (useConnectionStore.getState().isLiveBackend) {
+        void liveCommands.resetScenario();
+        return;
+      }
       const fresh = createInitialSimState();
       useUiStore.getState().setWeatherMode('overcast');
       set({

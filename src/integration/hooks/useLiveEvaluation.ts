@@ -38,8 +38,28 @@ export function useCaseEvaluation(caseId?: string): LiveCaseEvaluationSnapshot {
     [evaluateCase, targetId, hospitals, floodSpots, holds, cases, hourOfDay, weatherMode],
   );
 
-  if (isLive && liveSnap) {
-    return liveSnap;
+  const liveMerged = useMemo<LiveCaseEvaluationSnapshot | null>(() => {
+    if (!isLive || !liveSnap) return null;
+    const hospMap = new Map(hospitals.map((h) => [h.id, h]));
+    const mergedRanked = liveSnap.ranked.map((item) => ({
+      ...item,
+      hospital: hospMap.get(item.hospital.id) ?? item.hospital,
+    }));
+    const findMerged = (id?: string | null) =>
+      id ? mergedRanked.find((r) => r.hospital.id === id) ?? null : null;
+    return {
+      ...liveSnap,
+      ranked: mergedRanked,
+      twinLock: {
+        ...liveSnap.twinLock,
+        primary: findMerged(liveSnap.twinLock.primary?.hospital.id) ?? liveSnap.twinLock.primary,
+        backup: findMerged(liveSnap.twinLock.backup?.hospital.id) ?? liveSnap.twinLock.backup,
+      },
+    };
+  }, [isLive, liveSnap, hospitals]);
+
+  if (liveMerged) {
+    return liveMerged;
   }
   return localFallback;
 }

@@ -22,6 +22,7 @@ import { CityMap3D } from '../../components/map/CityMap3D';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfidenceChip } from '../../components/ui/ConfidenceChip';
 import { ExplainPanel } from '../../components/ui/ExplainPanel';
+import { HoldConflictBanner } from '../../components/ui/HoldConflictBanner';
 import { SimChip } from '../../components/ui/SimChip';
 import { useWeather } from '../../components/weather/WeatherProvider';
 
@@ -404,6 +405,7 @@ export const CommandCenterPage: React.FC = () => {
 
         {/* Right Drawer: FLIP-Animated Candidate Ranking + Explain Panel */}
         <section aria-label="Candidate Hospital Rankings & Explanation" className="lg:col-span-4 flex flex-col gap-3">
+          <HoldConflictBanner />
           <div className="glass-card rounded-2xl p-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">

@@ -48,6 +48,10 @@ class CancelCaseRequest(BaseModel):
     reason: str = "Cancelled by dispatcher"
 
 
+class DisclosureTierRequest(BaseModel):
+    tier: Literal[1, 2, 3]
+
+
 @router.post("", summary="Create new emergency case, filter, rank, alert, and acquire holds")
 async def create_case_endpoint(
     body: CreateCaseRequest,
@@ -310,4 +314,45 @@ async def green_corridor_request(case_id: str, request: Request) -> dict[str, An
         "provenance": Provenance.SIMULATED.value,
         "green_corridor_status": case.green_corridor_status,
         "advisory_only": True,
+    }
+
+
+@router.post(
+    "/{case_id}/disclosure",
+    summary="Advance privacy disclosure tier server-side and emit disclosure.unlocked",
+)
+async def advance_disclosure_endpoint(
+    case_id: str, body: DisclosureTierRequest, request: Request
+) -> dict[str, Any]:
+    container = get_container(request)
+    w = container.world
+    case = w.cases.get(case_id)
+    if case is None:
+        from app.models.errors import AuraError
+
+        raise AuraError(
+            status=404,
+            title="Case not found",
+            detail=case_id,
+            reason_code="CASE_NOT_FOUND",
+            reason_params={"case_id": case_id},
+        )
+    case.disclosure_tier = max(case.disclosure_tier, body.tier)
+    await w.emit(
+        event_type=DomainEventType.DISCLOSURE_UNLOCKED.value,
+        actor_role=Role.HOSPITAL,
+        case_id=case_id,
+        payload={
+            "tier": case.disclosure_tier,
+            "disclosure_tier": case.disclosure_tier,
+            "note": f"Tier {case.disclosure_tier} clinical context unlocked",
+        },
+        provenance=Provenance.DERIVED,
+    )
+    return {
+        "request_id": getattr(request.state, "request_id", None),
+        "sim_ts": w.clock.now_min(),
+        "provenance": Provenance.DERIVED.value,
+        "case_id": case_id,
+        "disclosure_tier": case.disclosure_tier,
     }

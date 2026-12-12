@@ -12,6 +12,10 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { useSimStore } from '../../engine/store';
+import { useCaseEvaluation } from '../../integration/hooks/useLiveEvaluation';
+import { useConnectionStore } from '../../integration/connection/connectionStore';
+import { liveCommands } from '../../integration/commands/liveCommands';
+import { HoldConflictBanner } from '../../components/ui/HoldConflictBanner';
 import { CAPABILITY_MATRIX } from '../../data/capabilityMatrix';
 import { CityMap3D } from '../../components/map/CityMap3D';
 import { ConfidenceChip } from '../../components/ui/ConfidenceChip';
@@ -26,12 +30,12 @@ export const CrewAppPage: React.FC = () => {
   const cases = useSimStore((s) => s.cases);
   const ambulances = useSimStore((s) => s.ambulances);
   const selectedCaseId = useSimStore((s) => s.selectedCaseId);
-  const evaluateCase = useSimStore((s) => s.evaluateCase);
   const overridePrimaryHospital = useSimStore((s) => s.overridePrimaryHospital);
   const activateBackupHospital = useSimStore((s) => s.activateBackupHospital);
   const toggleCrewTunnelMode = useSimStore((s) => s.toggleCrewTunnelMode);
   const syncOfflineQueue = useSimStore((s) => s.syncOfflineQueue);
   const submitCrewArrivalReport = useSimStore((s) => s.submitCrewArrivalReport);
+  const isLiveBackend = useConnectionStore((s) => s.isLiveBackend);
 
   const activeCase = useMemo(
     () => cases.find((c) => c.id === selectedCaseId) ?? cases[0],
@@ -41,7 +45,7 @@ export const CrewAppPage: React.FC = () => {
     () => ambulances.find((a) => a.caseId === activeCase?.id) ?? ambulances[0],
     [ambulances, activeCase],
   );
-  const evaluation = useMemo(() => evaluateCase(activeCase?.id), [evaluateCase, activeCase, hospitals]);
+  const evaluation = useCaseEvaluation(activeCase?.id);
 
   const primaryRanked =
     evaluation.ranked.find((r) => r.hospital.id === activeCase?.primaryHospitalId) ??
@@ -126,6 +130,9 @@ export const CrewAppPage: React.FC = () => {
         )}
 
         {/* Non-blocking PNR Countdown Banner */}
+        <div className="px-3 pt-2 empty:hidden">
+          <HoldConflictBanner />
+        </div>
         {activeCase?.pnrTriggered && backupRanked && (
           <div className="px-4 py-2.5 bg-emergency/15 border-b border-emergency/45 flex items-center justify-between gap-2 text-xs">
             <div className="font-semibold text-text">
@@ -204,7 +211,12 @@ export const CrewAppPage: React.FC = () => {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              onClick={() => setGoConfirmed(true)}
+              onClick={() => {
+                setGoConfirmed(true);
+                if (isLiveBackend && activeCase?.id) {
+                  void liveCommands.confirmCrewGo(activeCase.id);
+                }
+              }}
               className={`col-span-2 min-h-[56px] rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2 transition-all active:scale-95 ${
                 goConfirmed
                   ? 'bg-go text-black shadow-lg'

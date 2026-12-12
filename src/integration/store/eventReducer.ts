@@ -46,6 +46,82 @@ export async function syncSnapshotAndEval(caseId?: string): Promise<void> {
   }
 }
 
+function hospLabel(id: unknown): string {
+  const s = String(id ?? '');
+  const found = useSimStore.getState().hospitals.find((h) => h.id === s);
+  return found?.shortLabel ?? (s === 'hosp-a' ? 'Hospital A' : s === 'hosp-b' ? 'Hospital B' : s === 'hosp-c' ? 'Hospital C' : s);
+}
+
+function formatEventSummary(type: string, payload: Record<string, unknown>): {
+  title: string;
+  detail: string;
+  toast?: { title: string; detail: string; severity: 'info' | 'success' | 'warn' | 'critical' };
+} {
+  if (type === 'case.diverted' || type === 'backup.activated') {
+    const dest = hospLabel(payload.toHospitalId ?? payload.to_hospital ?? 'hosp-c');
+    return {
+      title: `Twin-Lock Failover → Diverted to ${dest}`,
+      detail: typeof payload.reason === 'string'
+        ? payload.reason
+        : `Diverted active case to confirmed backup ${dest} with revised pre-alert.`,
+      toast: {
+        title: `Diverted to ${dest}`,
+        detail: `Twin-Lock failover activated ${dest} with revised pre-alert.`,
+        severity: 'critical',
+      },
+    };
+  }
+  if (type === 'chaos.triggered') {
+    const evName = String(payload.event ?? '');
+    if (evName === 'hindmata_flooded') {
+      return {
+        title: '🌊 Hindmata Flooded — Route & Margin Updated',
+        detail: 'Monsoon flood penalty applied on Parel corridor; PNR evaluated.',
+        toast: {
+          title: '🌊 Hindmata Junction Flooded (SIM)',
+          detail: 'Hospital B ETA widened; PNR margin updated.',
+          severity: 'critical',
+        },
+      };
+    }
+    if (evName === 'second_emergency') {
+      return {
+        title: '🚨 Soft-Hold Conflict → Split to Hospital C',
+        detail: 'Hospital B cathLab slot contested; Soft-Hold Mesh prevented double-booking.',
+        toast: {
+          title: '🚨 Soft-Hold Conflict Blocked Double-Booking',
+          detail: 'Second cardiac emergency split cleanly.',
+          severity: 'warn',
+        },
+      };
+    }
+  }
+  if (type === 'handshake.replied') {
+    const h = hospLabel(payload.hospital_id);
+    const st = String(payload.state ?? 'PENDING');
+    return {
+      title: `${h} Handshake: ${st}`,
+      detail: typeof payload.reason === 'string' && payload.reason
+        ? payload.reason
+        : 'Handshake updates responsiveness only; P_ready untouched.',
+    };
+  }
+  if (type === 'handshake.unconfirmed') {
+    const h = hospLabel(payload.hospital_id);
+    return {
+      title: `${h} Timed Out → Unconfirmed ⚠️`,
+      detail: 'Silence is never acceptance; dispatcher alerted.',
+    };
+  }
+  const detail =
+    typeof payload.note === 'string'
+      ? payload.note
+      : typeof payload.reason === 'string'
+        ? payload.reason
+        : JSON.stringify(payload).slice(0, 140);
+  return { title: type.replace('.', ' · '), detail };
+}
+
 export function applyBackendEnvelope(env: EventEnvelope): void {
   const sim = useSimStore.getState();
   const live = useLiveReadStore.getState();
@@ -57,14 +133,15 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
   // Append non-noisy timeline + audit events incrementally
   if (type !== 'ambulance.position' && type !== 'benchmark.progress') {
     const sev: TimelineEvent['severity'] =
-      type.includes('conflict') || type.includes('contradict') || type.includes('chaos')
+      type.includes('conflict') || type.includes('contradict') || type.includes('chaos') || type.includes('divert')
         ? 'critical'
-        : type.includes('unconfirmed') || type.includes('pnr') || type.includes('flood') || type.includes('divert')
+        : type.includes('unconfirmed') || type.includes('pnr') || type.includes('flood')
           ? 'warn'
           : type.includes('confirm') || type.includes('accept') || type.includes('arrived') || type.includes('completed')
             ? 'success'
             : 'info';
 
+    const formatted = formatEventSummary(type, payload);
     const tlItem: TimelineEvent = {
       id: `tl-be-${env.seq}`,
       simTimeMin: Number(env.sim_ts.toFixed(1)),
@@ -78,12 +155,8 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
             : type.startsWith('disclosure') || type.startsWith('retention')
               ? 'privacy'
               : 'routing',
-      title: type.replace('.', ' · '),
-      detail: typeof payload.note === 'string'
-        ? payload.note
-        : typeof payload.reason === 'string'
-          ? payload.reason
-          : JSON.stringify(payload).slice(0, 140),
+      title: formatted.title,
+      detail: formatted.detail,
       severity: sev,
     };
 
@@ -103,6 +176,18 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
       simTimeMin: env.sim_ts,
       lastUpdatedAt: Date.now(),
       auditLog: [auditEntry, ...s.auditLog].slice(0, 120),
+      toasts: formatted.toast
+        ? [
+            {
+              id: `toast-be-${env.seq}`,
+              title: formatted.toast.title,
+              detail: formatted.toast.detail,
+              severity: formatted.toast.severity,
+              createdAt: Date.now(),
+            },
+            ...s.toasts,
+          ].slice(0, 4)
+        : s.toasts,
       cases: env.case_id
         ? s.cases.map((c) =>
             c.id === env.case_id ? { ...c, timeline: [tlItem, ...c.timeline].slice(0, 40) } : c,
@@ -190,6 +275,7 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
             ].slice(0, 4)
           : s.toasts,
     }));
+    scheduleSyncAndRecommend(env.case_id ?? sim.selectedCaseId);
     return;
   }
 
