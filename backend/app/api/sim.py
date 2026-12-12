@@ -44,6 +44,7 @@ async def reset_simulation(
     w._id_counter = 0
     w.load_defaults_in_memory()
     w.assumptions.seed = next_seed
+    w.last_replay_chain_tip = None
     w.sms_outbox.clear()
     container.replay_buffer.seed([])
 
@@ -206,6 +207,7 @@ async def load_scenario(scenario_id: str, request: Request) -> dict[str, Any]:
         if fid in w.flood_spots:
             w.flood_spots[fid].flooded = True
     apply_hospital_overrides(w.hospitals, spec.get("hospital_overrides", {}))
+    w.last_replay_chain_tip = None
     container.replay_buffer.seed([])
 
     await w.emit(

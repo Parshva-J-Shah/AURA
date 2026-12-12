@@ -3,6 +3,7 @@ import type { EmergencyCase, FloodSpot, Hospital, ResourceKey, SoftHold } from '
 import type { CaseEvaluationSnapshot } from '../../engine/store';
 import type { TwinLockSelection } from '../../engine/twinlock';
 import type { BackendExplainTrace, CaseRecommendResponse } from '../guards/schemas';
+import { parseBackendAgeLabel } from './hospitalMapper';
 
 export interface LiveCaseEvaluationSnapshot extends CaseEvaluationSnapshot {
   explainMeta?: {
@@ -80,9 +81,10 @@ export function mapBackendRecommendToSnapshot(params: {
     ).length;
     const available = cap - used - activeHoldsCount;
 
+    const parsedAge = parseBackendAgeLabel(item.age_label, 40);
     const minAge = checklist.length
       ? Math.min(...checklist.map((c) => c.ageMin))
-      : 40;
+      : parsedAge.ageMin;
 
     return {
       rank: item.rank,
@@ -94,9 +96,9 @@ export function mapBackendRecommendToSnapshot(params: {
         readinessProbabilityEquivalent: item.p_ready,
         confidence: item.confidence,
         confidenceBand: item.confidence_band,
-        dataAgeMin: isRecommended ? minAge : 15,
+        dataAgeMin: isRecommended ? minAge : parsedAge.ageMin,
         primarySource: (isRecommended ? explain.primary_source : 'hospitalReply') as RankedHospital['evaluation']['primarySource'],
-        sourceHumanLabel: item.age_label,
+        sourceHumanLabel: parsedAge.cleanSourceLabel,
         bottleneckConfirmed: checklist.length ? checklist.every((c) => c.confirmedAvailable) : item.readiness_score >= 70,
         bottleneckStale: checklist.length ? checklist.some((c) => !c.confirmedAvailable || c.ageMin >= 20) : item.confidence_band === 'low',
         eligible: item.eligible,

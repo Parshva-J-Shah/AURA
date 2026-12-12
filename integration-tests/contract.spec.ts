@@ -231,11 +231,163 @@ describe('Backend <-> Frontend Contract & Schema Parity', () => {
     expect(mapped.ranked[0].expectedTimeMin).toBe(42.2);
     expect(mapped.ranked[0].evaluation.readinessScore).toBe(92);
     expect(mapped.ranked[0].evaluation.confidence).toBe(0.79);
+    expect(mapped.ranked[0].evaluation.dataAgeMin).toBe(4);
+    expect(mapped.ranked[0].evaluation.sourceHumanLabel).toBe('hospital reply');
     expect(mapped.ranked[1].expectedTimeMin).toBe(50.8);
     expect(mapped.ranked[1].evaluation.readinessScore).toBe(37);
+    expect(mapped.ranked[1].evaluation.dataAgeMin).toBe(40);
+    expect(mapped.ranked[1].evaluation.sourceHumanLabel).toBe('crew report');
     expect(mapped.ranked[2].expectedTimeMin).toBe(53.0);
     expect(mapped.ranked[2].evaluation.confidenceBand).toBe('medium');
+    expect(mapped.ranked[2].evaluation.dataAgeMin).toBe(9);
+    expect(mapped.ranked[2].evaluation.sourceHumanLabel).toBe('hospital reply');
     expect(mapped.timeSavedVsNearestMin).toBe(8.6);
+  });
+
+  it('S1-02 parses distinct data ages and strips duplicated "last confirmed" prefixes', () => {
+    const mapped = mapBackendRecommendToSnapshot({
+      recommend: {
+        sim_ts: 100,
+        degraded: false,
+        provenance: 'derived',
+        ranked: [
+          {
+            rank: 1,
+            distance_rank: 2,
+            hospital_id: 'hosp-b',
+            short_label: 'Hospital B',
+            eligible: true,
+            readiness_score: 92,
+            p_ready: 0.92,
+            confidence: 0.79,
+            confidence_band: 'high',
+            age_label: 'last confirmed 4 min ago · hospital reply',
+            responsiveness: 'pending',
+            eta_range_min: [22, 30],
+            eta_mid_min: 26,
+            expected_time_min: 42.2,
+          },
+          {
+            rank: 2,
+            distance_rank: 1,
+            hospital_id: 'hosp-a',
+            short_label: 'Hospital A',
+            eligible: true,
+            readiness_score: 37,
+            p_ready: 0.37,
+            confidence: 0.13,
+            confidence_band: 'low',
+            age_label: 'last confirmed 40 min ago · crew report',
+            responsiveness: 'pending',
+            eta_range_min: [15, 25],
+            eta_mid_min: 20,
+            expected_time_min: 50.8,
+          },
+          {
+            rank: 3,
+            distance_rank: 3,
+            hospital_id: 'hosp-c',
+            short_label: 'Hospital C',
+            eligible: true,
+            readiness_score: 79,
+            p_ready: 0.79,
+            confidence: 0.67,
+            confidence_band: 'medium',
+            age_label: 'last confirmed 9 min ago · hospital reply',
+            responsiveness: 'pending',
+            eta_range_min: [26, 36],
+            eta_mid_min: 31,
+            expected_time_min: 53.0,
+          },
+        ],
+        explain: {
+          case_id: 'case-demo-01',
+          condition: 'cardiac',
+          operational_chip: 'Operational ranking score, not a clinical probability.',
+          responsiveness_rule_note: 'Accept never raises P_ready.',
+          recommended_hospital_id: 'hosp-b',
+          recommended_short_label: 'Hospital B',
+          readiness_score: 92,
+          p_ready: 0.92,
+          confidence: 0.79,
+          confidence_band: 'high',
+          age_label: '4m ago',
+          primary_source: 'hospitalReply',
+          aggregation_method: 'minimum',
+          responsiveness_state: 'pending',
+          responsiveness_score: 0.85,
+          eta_range_min: [22, 30],
+          eta_mid_min: 26,
+          formula: 'E[T_h] = ETA_h + (1 - p_ready_h) * D_h + W_h',
+          substituted_math: '26 + (1 - 0.92) * 15 + 15 = 42.2 min',
+          expected_time_min: 42.2,
+          margin_to_next_best_min: 8.6,
+          time_saved_vs_nearest_min: 8.6,
+          resource_checklist: [],
+          alternatives: [],
+          rejections: [],
+          provenance: 'derived',
+        },
+      },
+      targetCase: {
+        id: 'case-demo-01',
+        tokenId: 'TKN-1',
+        condition: 'cardiac',
+        ageBand: '50-59 yrs',
+        severity: 'critical',
+        locationName: 'Ghatkopar East',
+        lat: 19.086,
+        lng: 72.9082,
+        state: 'AWAITING_REPLY',
+        primaryHospitalId: 'hosp-b',
+        backupHospitalId: 'hosp-c',
+        baselineNearestHospitalId: 'hosp-a',
+        pnrJunctionName: 'Dadar TT Flyover',
+        pnrTimeRemainingMin: 5,
+        pnrMarginMin: 1.6,
+        pnrTriggered: false,
+        disclosureTier: 1,
+        autoExpiryHours: 24,
+        greenCorridorStatus: 'none',
+        playbook: {},
+        timeline: [],
+        createdAtMin: 100,
+        isGoldenScenario: true,
+      },
+      hospitals: ['hosp-b', 'hosp-a', 'hosp-c'].map((id) => ({
+        id,
+        name: id,
+        shortLabel: id,
+        area: 'Mumbai',
+        lat: 19,
+        lng: 72.85,
+        type: 'private' as const,
+        isIllustrativeScenario: true,
+        capabilities: {} as Hospital['capabilities'],
+        capacity: { cathLab: 1 },
+        confirmedUse: { cathLab: 0 },
+        feedStatus: 'live' as const,
+        responsiveness: 'pending' as const,
+        claims: [],
+        reliabilityStats: { confirmed: 5, contradicted: 0 },
+        doorToTreatmentMin: 15,
+        detourPenaltyMin: 15,
+      })),
+      holds: [],
+      floodSpots: [],
+      simTimeMin: 100,
+      bottleneckResource: 'cathLab',
+      pnrThresholdMin: 3,
+    });
+
+    for (const row of mapped.ranked) {
+      expect(row.evaluation.sourceHumanLabel.toLowerCase()).not.toContain('last confirmed');
+    }
+    expect(mapped.ranked.map((r) => [r.hospital.id, r.evaluation.dataAgeMin])).toEqual([
+      ['hosp-b', 4],
+      ['hosp-a', 40],
+      ['hosp-c', 9],
+    ]);
   });
 
   it('keeps Accept separate from claims/readiness and maps 409 conflicts and enums', () => {

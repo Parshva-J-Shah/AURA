@@ -197,6 +197,15 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
   }
 
   // Specific fast-path mutations
+  if (type === 'sim.reset') {
+    const note = String(payload.note ?? '').toLowerCase();
+    if (!note.includes('replay')) {
+      live.setReplayStatus(null);
+    }
+    scheduleSyncAndRecommend(env.case_id ?? sim.selectedCaseId);
+    return;
+  }
+
   if (type === 'ambulance.position') {
     const ambId = String(payload.ambulance_id ?? '');
     if (ambId) {

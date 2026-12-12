@@ -863,6 +863,29 @@ class WorldService:
                 released.append(h)
         return released
 
+    def release_holds_for_hospital_resource(
+        self,
+        hospital_id: str,
+        resource: ResourceKey,
+        reason: str,
+        *,
+        include_overrides: bool = False,
+    ) -> list[SoftHoldModel]:
+        released: list[SoftHoldModel] = []
+        for h in self.holds:
+            if (
+                h.hospital_id == hospital_id
+                and h.resource == resource
+                and h.status == SoftHoldStatus.ACTIVE
+            ):
+                is_override_hold = bool(h.released_reason)
+                if is_override_hold and not include_overrides:
+                    continue
+                h.status = SoftHoldStatus.RELEASED
+                h.released_reason = reason
+                released.append(h)
+        return released
+
     async def crew_confirm(self, case_id: str) -> CaseModel:
         case = self.cases.get(case_id)
         if case is None:
@@ -1226,24 +1249,43 @@ class WorldService:
             p_prior=p_prior,
             status="CONFIRMED" if available else "CONTRADICTED",
         )
-        hosp.claims = [c for c in hosp.claims if c.resource != resource]
-        hosp.claims.append(claim)
+        released_holds: list[SoftHoldModel] = []
+        async with self._get_hold_lock(hospital_id, resource.value):
+            hosp.claims = [c for c in hosp.claims if c.resource != resource]
+            hosp.claims.append(claim)
 
-        cap = hosp.capacity.get(resource.value, 1)
-        prev_used = hosp.confirmed_use.get(resource.value, 0)
-        hosp.confirmed_use[resource.value] = min(prev_used, max(0, cap - 1)) if available else cap
+            cap = hosp.capacity.get(resource.value, 1)
+            prev_used = hosp.confirmed_use.get(resource.value, 0)
+            if not available:
+                released_holds = self.release_holds_for_hospital_resource(
+                    hospital_id,
+                    resource,
+                    f"{hospital_id}_{resource.value}_unavailable",
+                )
+            hosp.confirmed_use[resource.value] = (
+                min(prev_used, max(0, cap - 1)) if available else cap
+            )
 
-        rc = ResourceConfirmRecord(
-            id=self.next_seq_id("rc"),
-            hospital_id=hospital_id,
-            resource=resource,
-            available=available,
-            state="CONFIRMED" if available else "CONTRADICTED",
-            confirmed_by_role=role.value,
-            confirmed_at_sim=now,
-            expires_at_sim=now + self.assumptions.tau_minutes,
-        )
-        self.resource_confirmations[(hospital_id, resource.value)] = rc
+            rc = ResourceConfirmRecord(
+                id=self.next_seq_id("rc"),
+                hospital_id=hospital_id,
+                resource=resource,
+                available=available,
+                state="CONFIRMED" if available else "CONTRADICTED",
+                confirmed_by_role=role.value,
+                confirmed_at_sim=now,
+                expires_at_sim=now + self.assumptions.tau_minutes,
+            )
+            self.resource_confirmations[(hospital_id, resource.value)] = rc
+
+        for h in released_holds:
+            await self.emit(
+                event_type=DomainEventType.HOLD_RELEASED.value,
+                actor_role=role,
+                case_id=h.case_id,
+                cause_id=cause_id,
+                payload={"hold_id": h.id, "hospital_id": hospital_id, "reason": h.released_reason},
+            )
 
         ev_type = (
             DomainEventType.RESOURCE_CONFIRMED.value

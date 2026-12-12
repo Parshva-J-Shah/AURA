@@ -484,11 +484,20 @@ export const useSimStore = create<SimStoreState>((set, get) => {
           : 'Contradiction recorded; hospital trust reliability lowered for subsequent ambulances.',
         ok ? 'success' : 'critical',
       );
-      const nextCases = s.cases.map((c) => (c.id === targetCaseId ? { ...c, timeline: [tl, ...c.timeline] } : c));
+      const nextCases = s.cases.map((c) =>
+        c.id === targetCaseId
+          ? {
+              ...c,
+              state: (ok ? 'CLOSED' : 'ARRIVED') as EmergencyCase['state'],
+              timeline: [tl, ...c.timeline],
+            }
+          : c,
+      );
+      const nextHolds = ok ? releaseHoldsForCase(s.holds, targetCaseId) : s.holds;
       const audit = createAuditEntry({
         simTimeMin: s.simTimeMin,
         actor: 'crew',
-        action: 'CREW_ARRIVAL_FEEDBACK',
+        action: ok ? 'CREW_ARRIVAL_CLOSED' : 'CREW_ARRIVAL_FEEDBACK',
         caseId: targetCaseId,
         hospitalId,
         details: `Crew reported ${resource} ${ok ? 'available' : 'full'} at ${hospName}.`,
@@ -496,6 +505,7 @@ export const useSimStore = create<SimStoreState>((set, get) => {
       set({
         hospitals: nextHospitals,
         cases: nextCases,
+        holds: nextHolds,
         auditLog: [audit, ...s.auditLog],
         lastUpdatedAt: Date.now(),
         changedKeys: ['readiness', 'trust', hospitalId],

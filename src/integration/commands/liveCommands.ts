@@ -171,7 +171,7 @@ export const liveCommands = {
           hospital_id: hospitalId,
           resource,
           was_available_as_expected: ok,
-          close_case: false,
+          close_case: ok,
         },
       });
       const list = await readOutbox();
@@ -187,7 +187,7 @@ export const liveCommands = {
       await auraClient.arriveCase(targetCaseId, {
         resource,
         was_available_as_expected: ok,
-        close_case: false,
+        close_case: ok,
       });
       await syncSnapshotAndEval(targetCaseId);
       const activeCase = useSimStore.getState().cases.find((c) => c.id === targetCaseId);
@@ -202,7 +202,7 @@ export const liveCommands = {
             hospital_id: hospitalId,
             resource,
             was_available_as_expected: ok,
-            close_case: false,
+            close_case: ok,
           },
         });
         const list = await readOutbox();
@@ -435,6 +435,7 @@ export const liveCommands = {
     const seed = useConnectionStore.getState().seed ?? useSimStore.getState().assumptions.seed;
     try {
       useLiveReadStore.getState().setLastConflict409(null);
+      useLiveReadStore.getState().setReplayStatus(null);
       await auraClient.resetSim(seed);
       await syncSnapshotAndEval('case-demo-01');
       pushToast('Demo Scenario Reset', 'Restored backend baseline cleanly.', 'info');
@@ -494,6 +495,7 @@ export const liveCommands = {
   async loadScenario(scenarioId: string): Promise<void> {
     try {
       useLiveReadStore.getState().setLastConflict409(null);
+      useLiveReadStore.getState().setReplayStatus(null);
       const res = await auraClient.loadScenario(scenarioId);
       useConnectionStore.getState().setMeta({ seed: res.seed, chainTip: res.chain_tip });
       await syncSnapshotAndEval('case-demo-01');
@@ -507,6 +509,7 @@ export const liveCommands = {
     const seed = useConnectionStore.getState().seed ?? useSimStore.getState().assumptions.seed;
     try {
       useLiveReadStore.getState().setLastConflict409(null);
+      useLiveReadStore.getState().setReplayStatus(null);
       const res = await auraClient.replaySim(seed);
       useLiveReadStore.getState().setReplayStatus({
         seed: res.seed,

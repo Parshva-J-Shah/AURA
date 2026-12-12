@@ -125,7 +125,6 @@ async def execute_chaos_cascade(
         hosp = w.hospitals.get(target)
         if hosp is None:
             raise AuraError(status=404, title="Hospital not found", detail=target)
-        hosp.confirmed_use["ICU"] = hosp.capacity.get("ICU", 4)
         await w.set_resource_confirmation(
             hospital_id=target,
             resource=ResourceKey.ICU,
@@ -136,6 +135,23 @@ async def execute_chaos_cascade(
 
     elif event_name in ("hospital_cath_lab_unavailable", "hospital_b_cath_unavailable"):
         target = hospital_id or "hosp-b"
+        case = w.cases.get("case-demo-01")
+        diverting = case is not None and case.primary_hospital_id == target
+        released_case_holds = (
+            w.release_holds_for_case(case.id, f"{target}_cath_unavailable")
+            if diverting and case is not None
+            else []
+        )
+        for rel_h in released_case_holds:
+            await _emit(
+                DomainEventType.HOLD_RELEASED.value,
+                case_id=case.id if case is not None else None,
+                payload={
+                    "hold_id": rel_h.id,
+                    "hospital_id": rel_h.hospital_id,
+                    "reason": rel_h.released_reason,
+                },
+            )
         await w.set_resource_confirmation(
             hospital_id=target,
             resource=ResourceKey.CATH_LAB,
@@ -144,9 +160,7 @@ async def execute_chaos_cascade(
             reliability=0.95,
         )
         emitted_types.append(DomainEventType.RESOURCE_CONTRADICTED.value)
-        case = w.cases.get("case-demo-01")
-        if case is not None and case.primary_hospital_id == target:
-            w.release_holds_for_case(case.id, f"{target}_cath_unavailable")
+        if diverting and case is not None:
             backup_id = case.backup_hospital_id or "hosp-c"
             # Check whether backup has its own non-stale confirmation
             bkp_eval = w.evaluate_case(case.id)[0]
