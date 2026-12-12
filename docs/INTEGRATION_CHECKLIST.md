@@ -9,7 +9,7 @@
 - [x] **Phase 6**: Weather sync, Chaos cascades (`cause_id` grouping), Sim controls (`speed`, `hour`, `pause`), Scenarios & Replay hash check (`Replay matched ✅`, chain tip `b830ee35...`)
 - [x] **Phase 7**: Analytics (`/v1/kpis`, charts `#1`–`#18`, cross-filter grid), Benchmark Lab, Trust page live data (`filterText: true`, `honestLossVisible: true`, `Audit chain ✅ verified (1154 events)`, 0 page errors)
 - [x] **Phase 8**: Crew PWA bundle (`/v1/crew/bundle`), IndexedDB offline outbox + `/v1/crew/sync`, Family `/track/:token` DOM redaction checks (`queued: true`, `synced: true`, `loginCalledOnFamily: false`, `forbiddenMedicalLeaked: false`)
-- [ ] **Phase 9**: Failure drills (kill backend, restart no auto-switch, network drop, degraded `OSRM`/DB, malformed/duplicate/OOO frames, `resync_required`)
+- [x] **Phase 9**: Failure drills (`run-drills.mjs` 0 pageErrors: kill backend → `RECONNECTING` → `FALLBACK_SIM` at 12,382 ms; restart does not auto-switch; manual reconnect → `🟡 Live (degraded)`; network drop → `📴 Offline`; forced `ws_resync_required` snapshot rebuild; `DB_SIMULATED_DOWN` `degraded: true` + `POST /v1/crew/confirm` 200 OK; cold-load `healthCheckTimeoutMs` bumped 2500→4500 ms)
 - [ ] **Phase 10**: Playwright E2E live suite, FPS/latency/bundle measurements, `docs/INTEGRATION.md`, `docs/INTEGRATION_REPORT.md`, final `git diff --stat` audit
 
 ## Section 13 Acceptance Criteria (Evidence-Backed)

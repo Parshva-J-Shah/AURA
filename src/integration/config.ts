@@ -6,7 +6,7 @@ export const INTEGRATION_CONFIG = {
   backendMode: ((import.meta.env.VITE_BACKEND_MODE as string | undefined) || 'auto').toLowerCase() as BackendMode,
   apiBaseUrl: (import.meta.env.VITE_API_BASE_URL as string | undefined) || '/api',
   wsUrl: (import.meta.env.VITE_WS_URL as string | undefined) || '/ws',
-  healthCheckTimeoutMs: 2500,
+  healthCheckTimeoutMs: 4500,
   heartbeatIntervalMs: 15000,
   heartbeatMissThreshold: 2,
   demoFallbackWindowMs: 8000,
