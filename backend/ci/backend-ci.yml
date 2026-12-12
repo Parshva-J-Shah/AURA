@@ -1,0 +1,27 @@
+# Draft CI workflow for AURA Backend (kept under backend/ci/ per repository rules).
+# Copy to .github/workflows/ only if repository maintainers choose to enable GitHub Actions.
+name: AURA Backend CI
+
+on:
+  push:
+    paths:
+      - "backend/**"
+  pull_request:
+    paths:
+      - "backend/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check app tests scripts
+      - run: mypy app
+      - run: pytest

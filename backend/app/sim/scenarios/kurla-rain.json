@@ -1,0 +1,12 @@
+{
+  "scenario_id": "kurla-rain",
+  "title": "Kurla Evening Monsoon Heavy Rain Corridor",
+  "seed": 202611,
+  "sim_time_min": 100.0,
+  "hour_of_day": 19,
+  "weather_mode": "heavyRain",
+  "rainfall_mm_hr": 65.0,
+  "flooded_ids": ["flood-sion", "flood-milan", "flood-kurla"],
+  "hospital_overrides": {},
+  "scripted_events": ["heavy_rain"]
+}

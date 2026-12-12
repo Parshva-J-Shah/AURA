@@ -1,0 +1,204 @@
+# Greater Mumbai City-Pack Configuration
+# All congestion multipliers, flood penalties, and reliability starting values are
+# documented assumptions calibrated for simulation; real geo layers live in snapshots.
+
+city_id: "mumbai"
+city_name: "Greater Mumbai (MMR)"
+country: "IN"
+abdm_hfr_ready: true
+demo_only: false
+
+operators:
+  - "MEMS108"
+  - "private"
+  - "NGO"
+
+languages:
+  - "en"
+  - "hi"
+  - "mr"
+
+assumptions:
+  # Assumption, tuned in simulator
+  r_live_feed: 0.95
+  r_hospital_reply: 0.90
+  r_crew_report: 0.70
+  tau_minutes: 30.0
+  pnr_threshold_min: 3.0
+  soft_hold_duration_min: 10.0
+  ambulance_speed_factor: 1.0
+  seed: 202604
+
+base_free_flow_kmh: 38.0
+
+# Hourly congestion calibrated loosely to public Mumbai rush-hour statistics (~17.6 km/h evening rush)
+# Labelled SIM / assumption everywhere.
+hourly_congestion:
+  - { hour: 0, label: "00:00", multiplier: 1.05, congestion_pct: 8 }
+  - { hour: 1, label: "01:00", multiplier: 1.02, congestion_pct: 5 }
+  - { hour: 2, label: "02:00", multiplier: 1.00, congestion_pct: 4 }
+  - { hour: 3, label: "03:00", multiplier: 1.00, congestion_pct: 4 }
+  - { hour: 4, label: "04:00", multiplier: 1.02, congestion_pct: 6 }
+  - { hour: 5, label: "05:00", multiplier: 1.08, congestion_pct: 12 }
+  - { hour: 6, label: "06:00", multiplier: 1.18, congestion_pct: 22 }
+  - { hour: 7, label: "07:00", multiplier: 1.35, congestion_pct: 38 }
+  - { hour: 8, label: "08:00", multiplier: 1.68, congestion_pct: 68 }
+  - { hour: 9, label: "09:00", multiplier: 1.88, congestion_pct: 86 }
+  - { hour: 10, label: "10:00", multiplier: 1.92, congestion_pct: 92 }
+  - { hour: 11, label: "11:00", multiplier: 1.78, congestion_pct: 78 }
+  - { hour: 12, label: "12:00", multiplier: 1.66, congestion_pct: 66 }
+  - { hour: 13, label: "13:00", multiplier: 1.62, congestion_pct: 62 }
+  - { hour: 14, label: "14:00", multiplier: 1.58, congestion_pct: 58 }
+  - { hour: 15, label: "15:00", multiplier: 1.64, congestion_pct: 64 }
+  - { hour: 16, label: "16:00", multiplier: 1.76, congestion_pct: 76 }
+  - { hour: 17, label: "17:00", multiplier: 1.94, congestion_pct: 94 }
+  - { hour: 18, label: "18:00", multiplier: 2.03, congestion_pct: 103 }
+  - { hour: 19, label: "19:00", multiplier: 2.08, congestion_pct: 108 }
+  - { hour: 20, label: "20:00", multiplier: 1.95, congestion_pct: 95 }
+  - { hour: 21, label: "21:00", multiplier: 1.65, congestion_pct: 65 }
+  - { hour: 22, label: "22:00", multiplier: 1.38, congestion_pct: 38 }
+  - { hour: 23, label: "23:00", multiplier: 1.18, congestion_pct: 18 }
+
+# Flood spots: approximate locations from BMC chronic waterlogging list, snapped to arterial corridors.
+# Note: Hindmata weight=1.0 produces exactly +7m mid (+7 low, +10 high) in the Ghatkopar golden scenario.
+flood_spots:
+  - id: "flood-hindmata"
+    name: "Hindmata Junction (Dadar East)"
+    ward: "F/South"
+    lat: 19.0067
+    lng: 72.8479
+    radius_meters: 520
+    severity_weight: 1.0
+    sim_penalty_min: 7.0
+    approximate: true
+    snapped_to_osm: true
+  - id: "flood-dadar-tt"
+    name: "Dadar TT / King's Circle"
+    ward: "F/North"
+    lat: 19.0222
+    lng: 72.8535
+    radius_meters: 450
+    severity_weight: 0.85
+    sim_penalty_min: 5.0
+    approximate: true
+    snapped_to_osm: true
+  - id: "flood-sion"
+    name: "Sion Gandhi Market"
+    ward: "F/North"
+    lat: 19.0402
+    lng: 72.8630
+    radius_meters: 500
+    severity_weight: 0.90
+    sim_penalty_min: 6.0
+    approximate: true
+    snapped_to_osm: true
+  - id: "flood-wadala"
+    name: "Wadala TT / Antop Hill"
+    ward: "F/North"
+    lat: 19.0176
+    lng: 72.8669
+    radius_meters: 440
+    severity_weight: 0.78
+    sim_penalty_min: 5.0
+    approximate: true
+    snapped_to_osm: true
+  - id: "flood-milan"
+    name: "Milan Subway (Santacruz)"
+    ward: "H/West"
+    lat: 19.0853
+    lng: 72.8404
+    radius_meters: 480
+    severity_weight: 0.95
+    sim_penalty_min: 8.0
+    approximate: true
+    snapped_to_osm: true
+  - id: "flood-kurla"
+    name: "Kurla LBS / Kalpana"
+    ward: "L"
+    lat: 19.0728
+    lng: 72.8806
+    radius_meters: 460
+    severity_weight: 0.82
+    sim_penalty_min: 5.0
+    approximate: true
+    snapped_to_osm: true
+  - id: "flood-andheri"
+    name: "Andheri Subway"
+    ward: "K/West"
+    lat: 19.1197
+    lng: 72.8465
+    radius_meters: 430
+    severity_weight: 0.88
+    sim_penalty_min: 6.0
+    approximate: true
+    snapped_to_osm: true
+  - id: "flood-chembur"
+    name: "Chembur Shell Colony"
+    ward: "M/West"
+    lat: 19.0620
+    lng: 72.8935
+    radius_meters: 400
+    severity_weight: 0.70
+    sim_penalty_min: 4.0
+    approximate: true
+    snapped_to_osm: true
+
+capability_matrix:
+  stroke:
+    label: "Acute Stroke"
+    emoji: "🧠"
+    required: ["ct", "thrombolysis", "strokeTeam"]
+    preferred: ["neurologist", "ICU"]
+    primary_bottleneck: "ct"
+    checklist_note: "CT available now + thrombolysis + neurologist or stroke team"
+    default_playbook:
+      lastKnownWellMin: "45 min ago"
+      fastPositive: true
+      glucoseMgDl: "118 mg/dL"
+      ctStandbyRequested: true
+  cardiac:
+    label: "Cardiac Emergency (STEMI)"
+    emoji: "🫀"
+    required: ["cathLab", "cardiologist", "CCU"]
+    preferred: ["ICU", "ventilator"]
+    primary_bottleneck: "cathLab"
+    checklist_note: "24x7 Cath lab + cardiologist + CCU bed"
+    default_playbook:
+      ecgFinding: "Anterior ST-elevation (illustrative)"
+      aspirinGiven: true
+      onsetMin: "35 min ago"
+      cathStandbyRequested: true
+  trauma:
+    label: "Major Trauma"
+    emoji: "🩸"
+    required: ["traumaTeam", "OT", "blood", "ct"]
+    preferred: ["neurosurgeon", "ICU"]
+    primary_bottleneck: "OT"
+    checklist_note: "Trauma team + emergency OT + blood + CT (+ neurosurgeon if head injury)"
+    default_playbook:
+      mechanism: "Road traffic collision"
+      airwayClear: true
+      bleedingControlled: true
+      bloodTypeRequested: "O-negative standby"
+  obstetric:
+    label: "Obstetric Emergency"
+    emoji: "🤰"
+    required: ["obstetrician", "bloodBank", "OT"]
+    preferred: ["NICU", "ICU"]
+    primary_bottleneck: "obstetrician"
+    checklist_note: "Obstetrician + blood bank + NICU if premature"
+    default_playbook:
+      gestationWeeks: "36 weeks"
+      bleedingAlert: true
+      nicuNeeded: true
+  breathing:
+    label: "Acute Respiratory Failure"
+    emoji: "🫁"
+    required: ["ICU", "ventilator"]
+    preferred: ["blood"]
+    primary_bottleneck: "ventilator"
+    checklist_note: "ICU bed + functional invasive/NIV ventilator"
+    default_playbook:
+      spo2Pct: "84% on O2 (illustrative)"
+      oxygenFlowLpm: "12 L/min"
+      ventilatorStandby: true

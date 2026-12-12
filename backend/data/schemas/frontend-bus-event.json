@@ -1,0 +1,31 @@
+{
+  "description": "Exact frozen BusEvent shape from src/engine/eventBus.ts.",
+  "properties": {
+    "type": {
+      "title": "Type",
+      "type": "string"
+    },
+    "senderTabId": {
+      "default": "aura-backend",
+      "title": "Sendertabid",
+      "type": "string"
+    },
+    "timestamp": {
+      "title": "Timestamp",
+      "type": "integer"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "timestamp",
+    "payload"
+  ],
+  "title": "FrontendBusEvent",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

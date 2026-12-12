@@ -1,0 +1,61 @@
+{
+  "scenario_id": "ghatkopar-golden",
+  "description": "Ghatkopar 6 pm STEMI (cardiac) Golden Test benchmark with deterministic ROUND_HALF_UP expectations.",
+  "sim_time_min": 100.0,
+  "hour_of_day": 18,
+  "condition": "cardiac",
+  "origin": {
+    "area": "Ghatkopar East (LBS / Pant Nagar)",
+    "lat": 19.086,
+    "lng": 72.9082
+  },
+  "baseline": {
+    "weather_mode": "overcast",
+    "rainfall_mm_hr": 0.0,
+    "recommended": "hosp-b",
+    "nearest": "hosp-a",
+    "time_saved_vs_nearest_min": 8.6,
+    "hospitals": {
+      "hosp-a": {
+        "c": 0.13,
+        "p_ready": 0.37,
+        "readiness_score": 37,
+        "eta_range": [12.0, 18.0],
+        "eta_mid": 15.0,
+        "detour_d": 25.0,
+        "door_w": 20.0,
+        "expected_t": 50.8
+      },
+      "hosp-b": {
+        "c": 0.79,
+        "p_ready": 0.92,
+        "readiness_score": 92,
+        "eta_range": [22.0, 30.0],
+        "eta_mid": 26.0,
+        "detour_d": 15.0,
+        "door_w": 15.0,
+        "expected_t": 42.2
+      },
+      "hosp-c": {
+        "c": 0.67,
+        "p_ready": 0.80,
+        "readiness_score": 80,
+        "eta_range": [26.0, 38.0],
+        "eta_mid": 32.0,
+        "detour_d": 15.0,
+        "door_w": 18.0,
+        "expected_t": 53.0
+      }
+    }
+  },
+  "after_hindmata_flood": {
+    "weather_mode": "floodAlert",
+    "rainfall_mm_hr": 86.0,
+    "hosp-b": {
+      "eta_range": [29.0, 40.0],
+      "eta_mid": 33.0,
+      "expected_t": 49.2
+    },
+    "margin_to_hosp_a": 1.6
+  }
+}

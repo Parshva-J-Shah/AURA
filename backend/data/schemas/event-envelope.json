@@ -1,0 +1,165 @@
+{
+  "$defs": {
+    "DomainEventType": {
+      "enum": [
+        "case.created",
+        "case.ranked",
+        "case.alerted",
+        "case.state_changed",
+        "case.confirmed",
+        "case.overridden",
+        "case.diverted",
+        "case.arrived",
+        "case.closed",
+        "hospital.twin_updated",
+        "hospital.confidence_changed",
+        "handshake.requested",
+        "handshake.replied",
+        "handshake.unconfirmed",
+        "resource.confirmed",
+        "resource.contradicted",
+        "hold.placed",
+        "hold.conflict",
+        "hold.released",
+        "hold.expired",
+        "route.updated",
+        "eta.widened",
+        "ranking.changed",
+        "pnr.approaching",
+        "backup.activated",
+        "ambulance.position",
+        "ambulance.offline",
+        "ambulance.reconnected",
+        "weather.changed",
+        "flood.zone_activated",
+        "disclosure.unlocked",
+        "retention.expired",
+        "chaos.triggered",
+        "sim.reset",
+        "sim.speed_changed",
+        "benchmark.progress",
+        "benchmark.completed",
+        "audit.chain_verified"
+      ],
+      "title": "DomainEventType",
+      "type": "string"
+    },
+    "Provenance": {
+      "enum": [
+        "real",
+        "simulated",
+        "assumption",
+        "derived"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "dispatcher",
+        "crew",
+        "hospital",
+        "family",
+        "judge",
+        "admin"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "description": "Canonical Section 10 realtime + event-store envelope.",
+  "properties": {
+    "seq": {
+      "title": "Seq",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DomainEventType"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Type"
+    },
+    "sim_ts": {
+      "title": "Sim Ts",
+      "type": "number"
+    },
+    "wall_ts": {
+      "title": "Wall Ts",
+      "type": "string"
+    },
+    "cause_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cause Id"
+    },
+    "actor_role": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Role"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "default": "admin",
+      "title": "Actor Role"
+    },
+    "case_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Id"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance",
+      "default": "simulated"
+    },
+    "prev_hash": {
+      "default": "",
+      "title": "Prev Hash",
+      "type": "string"
+    },
+    "hash": {
+      "default": "",
+      "title": "Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "seq",
+    "id",
+    "type",
+    "sim_ts",
+    "wall_ts"
+  ],
+  "title": "EventEnvelope",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,290 @@
+{
+  "snapshot_meta": {
+    "source": "OpenStreetMap Overpass extract + illustrative scenario anchors (offline demo snapshot)",
+    "bbox_mumbai_mmr": [18.88, 72.77, 19.29, 73.02],
+    "geo_provenance": "real",
+    "capability_provenance": "simulated",
+    "note": "Real hospital names/coordinates are map locations only; scenario uses Hospital A/B/C (illustrative); all readiness/bed statuses are simulated."
+  },
+  "hospitals": [
+    {
+      "id": "hosp-a",
+      "name": "Hospital A (Illustrative · Nearest Kurla/Ghatkopar)",
+      "shortLabel": "Hospital A",
+      "area": "Kurla West",
+      "zone": "Central Suburbs",
+      "ward": "L",
+      "lat": 19.0764,
+      "lng": 72.8861,
+      "type": "trust",
+      "isIllustrativeScenario": true,
+      "persona": "silent",
+      "capabilities": {
+        "ct": true, "cathLab": true, "neurologist": false, "strokeTeam": true,
+        "thrombolysis": true, "cardiologist": true, "traumaTeam": true, "OT": true,
+        "blood": true, "bloodBank": false, "neurosurgeon": false, "obstetrician": true,
+        "NICU": false, "ICU": true, "CCU": true, "ventilator": true
+      },
+      "capacity": { "cathLab": 1, "ICU": 4, "CCU": 2, "ct": 1, "OT": 1, "ventilator": 3 },
+      "confirmedUse": { "cathLab": 0, "ICU": 3, "CCU": 1, "ct": 0, "OT": 0, "ventilator": 2 },
+      "feedStatus": "none",
+      "responsiveness": "pending",
+      "claims": [
+        {
+          "id": "claim-a-cath",
+          "resource": "cathLab",
+          "available": true,
+          "value": 0.8,
+          "source": "crewReport",
+          "timestampMin": 60,
+          "reliability": 0.5,
+          "tauMinutes": 30,
+          "pPrior": 0.3
+        },
+        {
+          "id": "claim-a-icu",
+          "resource": "ICU",
+          "available": true,
+          "value": 0.5,
+          "source": "crewReport",
+          "timestampMin": 60,
+          "reliability": 0.5,
+          "tauMinutes": 30,
+          "pPrior": 0.35
+        }
+      ],
+      "reliabilityStats": { "confirmed": 4, "contradicted": 3 },
+      "doorToTreatmentMin": 20,
+      "detourPenaltyMin": 25,
+      "baseEtaMinRange": [12, 18],
+      "baseEtaMidMin": 15,
+      "geoProvenance": "simulated"
+    },
+    {
+      "id": "hosp-b",
+      "name": "Hospital B (Illustrative · Central Parel Corridor)",
+      "shortLabel": "Hospital B",
+      "area": "Parel / Dadar",
+      "zone": "Central",
+      "ward": "F/South",
+      "lat": 19.0092,
+      "lng": 72.8452,
+      "type": "BMC",
+      "isIllustrativeScenario": true,
+      "persona": "reliable",
+      "capabilities": {
+        "ct": true, "cathLab": true, "neurologist": true, "strokeTeam": true,
+        "thrombolysis": true, "cardiologist": true, "traumaTeam": true, "OT": true,
+        "blood": true, "bloodBank": true, "neurosurgeon": true, "obstetrician": true,
+        "NICU": true, "ICU": true, "CCU": true, "ventilator": true
+      },
+      "capacity": { "cathLab": 1, "ICU": 6, "CCU": 3, "ct": 2, "OT": 2, "ventilator": 5 },
+      "confirmedUse": { "cathLab": 0, "ICU": 3, "CCU": 1, "ct": 1, "OT": 1, "ventilator": 2 },
+      "feedStatus": "live",
+      "responsiveness": "pending",
+      "claims": [
+        {
+          "id": "claim-b-cath",
+          "resource": "cathLab",
+          "available": true,
+          "value": 1.0,
+          "source": "hospitalReply",
+          "timestampMin": 96,
+          "reliability": 0.9,
+          "tauMinutes": 30,
+          "pPrior": 0.6
+        },
+        {
+          "id": "claim-b-ct",
+          "resource": "ct",
+          "available": true,
+          "value": 0.95,
+          "source": "liveFeed",
+          "timestampMin": 98,
+          "reliability": 0.95,
+          "tauMinutes": 25,
+          "pPrior": 0.65
+        }
+      ],
+      "reliabilityStats": { "confirmed": 18, "contradicted": 1 },
+      "doorToTreatmentMin": 15,
+      "detourPenaltyMin": 15,
+      "baseEtaMinRange": [22, 30],
+      "baseEtaMidMin": 26,
+      "geoProvenance": "simulated"
+    },
+    {
+      "id": "hosp-c",
+      "name": "Hospital C (Illustrative · Sion / Chembur Hub)",
+      "shortLabel": "Hospital C",
+      "area": "Chembur / Sion",
+      "zone": "Eastern Suburbs",
+      "ward": "M/West",
+      "lat": 19.0468,
+      "lng": 72.8856,
+      "type": "private",
+      "isIllustrativeScenario": true,
+      "persona": "slow",
+      "capabilities": {
+        "ct": true, "cathLab": true, "neurologist": true, "strokeTeam": true,
+        "thrombolysis": true, "cardiologist": true, "traumaTeam": true, "OT": true,
+        "blood": true, "bloodBank": true, "neurosurgeon": true, "obstetrician": true,
+        "NICU": true, "ICU": true, "CCU": true, "ventilator": true
+      },
+      "capacity": { "cathLab": 2, "ICU": 5, "CCU": 3, "ct": 1, "OT": 2, "ventilator": 4 },
+      "confirmedUse": { "cathLab": 0, "ICU": 2, "CCU": 1, "ct": 0, "OT": 1, "ventilator": 1 },
+      "feedStatus": "none",
+      "responsiveness": "pending",
+      "claims": [
+        {
+          "id": "claim-c-cath",
+          "resource": "cathLab",
+          "available": true,
+          "value": 1.0,
+          "source": "hospitalReply",
+          "timestampMin": 91,
+          "reliability": 0.9,
+          "tauMinutes": 30,
+          "pPrior": 0.4
+        }
+      ],
+      "reliabilityStats": { "confirmed": 14, "contradicted": 2 },
+      "doorToTreatmentMin": 18,
+      "detourPenaltyMin": 15,
+      "baseEtaMinRange": [26, 38],
+      "baseEtaMidMin": 32,
+      "geoProvenance": "simulated"
+    },
+    {
+      "id": "hosp-kem",
+      "name": "KEM Hospital (Map Pin · SIM status)",
+      "shortLabel": "KEM Parel",
+      "area": "Parel",
+      "zone": "Central",
+      "ward": "F/South",
+      "lat": 18.9968,
+      "lng": 72.8388,
+      "type": "BMC",
+      "isIllustrativeScenario": false,
+      "persona": "flaky",
+      "capabilities": {
+        "ct": true, "cathLab": true, "neurologist": true, "strokeTeam": true,
+        "thrombolysis": true, "cardiologist": true, "traumaTeam": true, "OT": true,
+        "blood": true, "bloodBank": true, "neurosurgeon": true, "obstetrician": true,
+        "NICU": true, "ICU": true, "CCU": true, "ventilator": true
+      },
+      "capacity": { "cathLab": 2, "ICU": 8, "CCU": 4, "ct": 2, "OT": 4, "ventilator": 8 },
+      "confirmedUse": { "cathLab": 1, "ICU": 6, "CCU": 3, "ct": 1, "OT": 2, "ventilator": 6 },
+      "feedStatus": "stale",
+      "responsiveness": "pending",
+      "claims": [
+        {
+          "id": "claim-kem-ct",
+          "resource": "ct",
+          "available": true,
+          "value": 0.85,
+          "source": "liveFeed",
+          "timestampMin": 78,
+          "reliability": 0.85,
+          "tauMinutes": 25,
+          "pPrior": 0.55
+        }
+      ],
+      "reliabilityStats": { "confirmed": 11, "contradicted": 2 },
+      "doorToTreatmentMin": 19,
+      "detourPenaltyMin": 18,
+      "geoProvenance": "real"
+    },
+    {
+      "id": "hosp-lilavati",
+      "name": "Lilavati Hospital (Map Pin · SIM status)",
+      "shortLabel": "Lilavati Bandra",
+      "area": "Bandra West",
+      "zone": "Western Suburbs",
+      "ward": "H/West",
+      "lat": 19.0512,
+      "lng": 72.8292,
+      "type": "trust",
+      "isIllustrativeScenario": false,
+      "persona": "reliable",
+      "capabilities": {
+        "ct": true, "cathLab": true, "neurologist": true, "strokeTeam": true,
+        "thrombolysis": true, "cardiologist": true, "traumaTeam": true, "OT": true,
+        "blood": true, "bloodBank": true, "neurosurgeon": true, "obstetrician": true,
+        "NICU": true, "ICU": true, "CCU": true, "ventilator": true
+      },
+      "capacity": { "cathLab": 2, "ICU": 6, "CCU": 4, "ct": 2, "OT": 3, "ventilator": 6 },
+      "confirmedUse": { "cathLab": 1, "ICU": 4, "CCU": 2, "ct": 0, "OT": 1, "ventilator": 3 },
+      "feedStatus": "live",
+      "responsiveness": "accepted",
+      "claims": [
+        {
+          "id": "claim-lil-ct",
+          "resource": "ct",
+          "available": true,
+          "value": 0.95,
+          "source": "hospitalReply",
+          "timestampMin": 95,
+          "reliability": 0.92,
+          "tauMinutes": 30,
+          "pPrior": 0.65
+        },
+        {
+          "id": "claim-lil-cath",
+          "resource": "cathLab",
+          "available": true,
+          "value": 0.9,
+          "source": "hospitalReply",
+          "timestampMin": 92,
+          "reliability": 0.92,
+          "tauMinutes": 30,
+          "pPrior": 0.6
+        }
+      ],
+      "reliabilityStats": { "confirmed": 16, "contradicted": 1 },
+      "doorToTreatmentMin": 14,
+      "detourPenaltyMin": 16,
+      "geoProvenance": "real"
+    },
+    {
+      "id": "hosp-fortis",
+      "name": "Fortis Mulund (Map Pin · SIM status)",
+      "shortLabel": "Fortis Mulund",
+      "area": "Mulund West",
+      "zone": "Eastern Suburbs",
+      "ward": "T",
+      "lat": 19.1604,
+      "lng": 72.9412,
+      "type": "private",
+      "isIllustrativeScenario": false,
+      "persona": "overclaimer",
+      "capabilities": {
+        "ct": true, "cathLab": true, "neurologist": true, "strokeTeam": true,
+        "thrombolysis": true, "cardiologist": true, "traumaTeam": true, "OT": true,
+        "blood": true, "bloodBank": true, "neurosurgeon": true, "obstetrician": true,
+        "NICU": true, "ICU": true, "CCU": true, "ventilator": true
+      },
+      "capacity": { "cathLab": 2, "ICU": 5, "CCU": 3, "ct": 1, "OT": 2, "ventilator": 5 },
+      "confirmedUse": { "cathLab": 0, "ICU": 2, "CCU": 1, "ct": 0, "OT": 0, "ventilator": 2 },
+      "feedStatus": "none",
+      "responsiveness": "pending",
+      "claims": [
+        {
+          "id": "claim-for-ot",
+          "resource": "OT",
+          "available": true,
+          "value": 0.75,
+          "source": "crewReport",
+          "timestampMin": 72,
+          "reliability": 0.7,
+          "tauMinutes": 30,
+          "pPrior": 0.5
+        }
+      ],
+      "reliabilityStats": { "confirmed": 9, "contradicted": 2 },
+      "doorToTreatmentMin": 16,
+      "detourPenaltyMin": 18,
+      "geoProvenance": "real"
+    }
+  ]
+}

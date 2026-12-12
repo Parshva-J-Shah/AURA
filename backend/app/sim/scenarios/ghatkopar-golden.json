@@ -1,0 +1,12 @@
+{
+  "scenario_id": "ghatkopar-golden",
+  "title": "Ghatkopar 6 pm Cardiac Golden Baseline",
+  "seed": 202604,
+  "sim_time_min": 100.0,
+  "hour_of_day": 18,
+  "weather_mode": "overcast",
+  "rainfall_mm_hr": 0.0,
+  "flooded_ids": [],
+  "hospital_overrides": {},
+  "scripted_events": []
+}

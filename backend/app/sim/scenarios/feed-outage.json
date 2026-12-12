@@ -1,0 +1,15 @@
+{
+  "scenario_id": "feed-outage",
+  "title": "Live-Feed Outage & Confidence Decay Across Corridors",
+  "seed": 202644,
+  "sim_time_min": 128.0,
+  "hour_of_day": 18,
+  "weather_mode": "overcast",
+  "rainfall_mm_hr": 0.0,
+  "flooded_ids": [],
+  "hospital_overrides": {
+    "hosp-b": { "feed_status": "stale" },
+    "hosp-kem": { "feed_status": "none" }
+  },
+  "scripted_events": []
+}

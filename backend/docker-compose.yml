@@ -1,0 +1,43 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - AURA_ENV=development
+      - AURA_DATABASE_URL=${AURA_DATABASE_URL:-sqlite+aiosqlite:///./data/aura.db}
+      - AURA_BUS_BACKEND=${AURA_BUS_BACKEND:-memory}
+      - AURA_OSRM_URL=${AURA_OSRM_URL:-}
+    volumes:
+      - aura_data:/app/data
+
+  postgres:
+    profiles: ["postgres"]
+    image: postgis/postgis:16-3.4-alpine
+    environment:
+      POSTGRES_USER: aura
+      POSTGRES_PASSWORD: aura_dev_password
+      POSTGRES_DB: aura
+    ports:
+      - "5432:5432"
+    volumes:
+      - aura_pg:/var/lib/postgresql/data
+
+  redis:
+    profiles: ["redis"]
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  osrm:
+    profiles: ["osrm"]
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data/osrm:/data
+    command: osrm-routed --algorithm mld /data/maharashtra-latest.osrm
+
+volumes:
+  aura_data:
+  aura_pg:

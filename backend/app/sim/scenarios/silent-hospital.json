@@ -1,0 +1,14 @@
+{
+  "scenario_id": "silent-hospital",
+  "title": "Silent Hospital Handshake Timeout -> UNCONFIRMED Escalation",
+  "seed": 202633,
+  "sim_time_min": 105.0,
+  "hour_of_day": 18,
+  "weather_mode": "overcast",
+  "rainfall_mm_hr": 0.0,
+  "flooded_ids": [],
+  "hospital_overrides": {
+    "hosp-b": { "persona": "silent" }
+  },
+  "scripted_events": ["handshake_timeout"]
+}

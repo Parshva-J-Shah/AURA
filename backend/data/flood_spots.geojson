@@ -1,0 +1,124 @@
+{
+  "type": "FeatureCollection",
+  "name": "Mumbai_BMC_Chronic_Waterlogging_Spots_Approx",
+  "metadata": {
+    "source": "BMC chronic waterlogging list (approximate points snapped to road corridors)",
+    "geo_provenance": "real",
+    "penalty_provenance": "assumption",
+    "approximate": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-hindmata",
+        "name": "Hindmata Junction (Dadar East)",
+        "ward": "F/South",
+        "radiusMeters": 520,
+        "severityWeight": 1.0,
+        "simPenaltyMin": 7,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8479, 19.0067] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-dadar-tt",
+        "name": "Dadar TT / King's Circle",
+        "ward": "F/North",
+        "radiusMeters": 450,
+        "severityWeight": 0.85,
+        "simPenaltyMin": 5,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8535, 19.0222] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-sion",
+        "name": "Sion Gandhi Market",
+        "ward": "F/North",
+        "radiusMeters": 500,
+        "severityWeight": 0.9,
+        "simPenaltyMin": 6,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8630, 19.0402] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-wadala",
+        "name": "Wadala TT / Antop Hill",
+        "ward": "F/North",
+        "radiusMeters": 440,
+        "severityWeight": 0.78,
+        "simPenaltyMin": 5,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8669, 19.0176] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-milan",
+        "name": "Milan Subway (Santacruz)",
+        "ward": "H/West",
+        "radiusMeters": 480,
+        "severityWeight": 0.95,
+        "simPenaltyMin": 8,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8404, 19.0853] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-kurla",
+        "name": "Kurla LBS / Kalpana",
+        "ward": "L",
+        "radiusMeters": 460,
+        "severityWeight": 0.82,
+        "simPenaltyMin": 5,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8806, 19.0728] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-andheri",
+        "name": "Andheri Subway",
+        "ward": "K/West",
+        "radiusMeters": 430,
+        "severityWeight": 0.88,
+        "simPenaltyMin": 6,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8465, 19.1197] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "flood-chembur",
+        "name": "Chembur Shell Colony",
+        "ward": "M/West",
+        "radiusMeters": 400,
+        "severityWeight": 0.7,
+        "simPenaltyMin": 4,
+        "approximate": true,
+        "snapped_to_osm": true
+      },
+      "geometry": { "type": "Point", "coordinates": [72.8935, 19.0620] }
+    }
+  ]
+}

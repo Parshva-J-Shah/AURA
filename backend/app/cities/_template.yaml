@@ -1,0 +1,44 @@
+# AURA City-Pack Template
+# Adding a new city requires ONLY configuration here (ABDM HFR-compatible metadata);
+# the decision engine, eligibility filter, readiness decay, and Soft-Hold mesh stay unchanged.
+
+city_id: "<city-slug>"
+city_name: "<Display Name>"
+country: "IN"
+abdm_hfr_ready: true
+demo_only: true
+
+operators:
+  - "MEMS108"
+  - "private"
+  - "NGO"
+
+languages:
+  - "en"
+
+assumptions:
+  r_live_feed: 0.95
+  r_hospital_reply: 0.90
+  r_crew_report: 0.70
+  tau_minutes: 30.0
+  pnr_threshold_min: 3.0
+  soft_hold_duration_min: 10.0
+  ambulance_speed_factor: 1.0
+  seed: 202604
+
+base_free_flow_kmh: 38.0
+
+hourly_congestion:
+  - { hour: 0, label: "00:00", multiplier: 1.05, congestion_pct: 8 }
+
+flood_spots:
+  - id: "flood-sample"
+    name: "Sample Junction"
+    ward: "Zone-1"
+    lat: 19.0
+    lng: 72.8
+    radius_meters: 450
+    severity_weight: 0.8
+    sim_penalty_min: 5.0
+    approximate: true
+    snapped_to_osm: true

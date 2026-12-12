@@ -1,0 +1,6 @@
+hospital_id,bmc_name,ward,ownership,lat,lng,live_availability_note
+hosp-kem,King Edward Memorial (KEM) Hospital,F/South,BMC,18.9968,72.8388,"Public BMC reference pin; bed/specialist status simulated in prototype"
+hosp-lilavati,Lilavati Hospital & Research Centre,H/West,Trust,19.0512,72.8292,"OSM pin; live availability not public (simulated)"
+hosp-fortis,Fortis Hospital Mulund,T,Private,19.1604,72.9412,"OSM pin; live availability not public (simulated)"
+hosp-sion-ref,Lokmanya Tilak Municipal General Hospital (Sion),F/North,BMC,19.0369,72.8602,"Reference ward metadata only; not in active 6-hospital demo routing subset"
+hosp-nair-ref,B.Y.L. Nair Charitable Hospital,E,BMC,18.9749,72.8226,"Reference ward metadata only; not in active 6-hospital demo routing subset"

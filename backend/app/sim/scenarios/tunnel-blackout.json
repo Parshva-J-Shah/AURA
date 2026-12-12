@@ -1,0 +1,12 @@
+{
+  "scenario_id": "tunnel-blackout",
+  "title": "Underpass Tunnel Connectivity Loss + Offline Extrapolation",
+  "seed": 202655,
+  "sim_time_min": 102.0,
+  "hour_of_day": 18,
+  "weather_mode": "heavyRain",
+  "rainfall_mm_hr": 54.0,
+  "flooded_ids": ["flood-hindmata"],
+  "hospital_overrides": {},
+  "scripted_events": ["signal_lost"]
+}
