@@ -21,6 +21,7 @@ import { releaseHoldsForCase, tryAcquireSoftHold } from './softhold';
 import { applyCrewArrivalFeedback, applyHospitalHandshake, applyResourceConfirmation } from './prealert';
 import { createAuditEntry } from './privacy';
 import type { ChaosEventId } from './chaos';
+import { useConnectionStore } from '../integration/connection/connectionStore';
 
 export interface CaseEvaluationSnapshot {
   ranked: RankedHospital[];
@@ -185,7 +186,9 @@ const initial = createInitialSimState();
 export const useSimStore = create<SimStoreState>((set, get) => {
   const broadcast = (toast?: Omit<ToastNotice, 'id' | 'createdAt'>) => {
     const state = get();
-    simBus.publish({ type: 'STATE_SYNC', payload: buildSyncPayload(state) });
+    if (!useConnectionStore.getState().isLiveBackend) {
+      simBus.publish({ type: 'STATE_SYNC', payload: buildSyncPayload(state) });
+    }
     if (toast) {
       const nextToast: ToastNotice = {
         ...toast,
@@ -1170,8 +1173,9 @@ export const useSimStore = create<SimStoreState>((set, get) => {
   };
 });
 
-// Wire cross-tab BroadcastChannel listener once at module load
+// Wire cross-tab BroadcastChannel listener once at module load (sim mode only)
 simBus.subscribe((ev) => {
+  if (useConnectionStore.getState().isLiveBackend) return;
   if (ev.type === 'STATE_SYNC' && ev.payload && typeof ev.payload === 'object') {
     useSimStore.getState().hydrateFromSync(ev.payload as Partial<SyncableState>);
   }

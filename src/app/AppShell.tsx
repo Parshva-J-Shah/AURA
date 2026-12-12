@@ -30,6 +30,7 @@ import {
 import { useUiStore, type WeatherMode } from '../design/themes';
 import { setAppLanguage, type SupportedLang } from '../i18n';
 import { SimChip } from '../components/ui/SimChip';
+import { ConnectionBadge } from '../components/ui/ConnectionBadge';
 import { ToastLayer } from '../components/ui/ToastLayer';
 import { LivingBackground } from '../components/weather/LivingBackground';
 import { MonsoonBanner } from '../components/weather/MonsoonBanner';
@@ -233,6 +234,9 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   {theme === 'dark' ? <Moon className="w-4 h-4 text-twin" /> : <Sun className="w-4 h-4 text-warn" />}
                 </motion.span>
               </button>
+
+              {/* Backend Connection Badge */}
+              <ConnectionBadge />
 
               {/* Demo CTA */}
               <button

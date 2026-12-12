@@ -11,6 +11,7 @@ import { JudgePanel } from '../components/demo/JudgePanel';
 import { ShotModeToolbar } from '../components/demo/ShotModeToolbar';
 import { OnboardingModal } from '../components/ui/OnboardingModal';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary';
+import { BusProvider } from '../integration/BusProvider';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -30,13 +31,15 @@ export const App: React.FC = () => {
         <MotionConfig reducedMotion={reduceEffects ? 'always' : 'user'}>
           <WeatherProvider>
             <BrowserRouter>
-              <AppShell>
-                <AppRoutes />
-              </AppShell>
-              <DemoController />
-              <JudgePanel />
-              <ShotModeToolbar />
-              <OnboardingModal />
+              <BusProvider>
+                <AppShell>
+                  <AppRoutes />
+                </AppShell>
+                <DemoController />
+                <JudgePanel />
+                <ShotModeToolbar />
+                <OnboardingModal />
+              </BusProvider>
             </BrowserRouter>
           </WeatherProvider>
         </MotionConfig>
