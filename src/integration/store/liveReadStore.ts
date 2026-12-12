@@ -58,6 +58,13 @@ interface LiveReadStoreState {
     total: number;
     records: ReturnType<typeof mapBackendBenchmarkResult>['records'];
     activeFilters: Record<string, unknown>;
+    summaryStats?: {
+      count: number;
+      aura_sum_min: number;
+      aura_avg_min: number;
+      aura_min: number;
+      aura_max: number;
+    };
   } | null;
   liveBenchmark: BackendBenchmarkResultWithMeta | null;
   benchmarkProgressPct: number | null;
@@ -210,11 +217,22 @@ export const useLiveReadStore = create<LiveReadStoreState>((set, get) => ({
   fetchAnalyticsBundle: async (params = {}) => {
     try {
       const chartIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
-      const [kpiRaw, casesRaw, ...chartsRaw] = await Promise.all([
+      const existingBench = get().liveBenchmark;
+      const benchPromise = existingBench
+        ? Promise.resolve(existingBench)
+        : get().runLiveBenchmark({
+            totalCases: 240,
+            prealertDoorSavingMin: 3.0,
+            trueReadyLiveProb: 0.84,
+            trueReadyStaleProb: 0.62,
+          });
+      const [kpiRaw, casesRaw, benchRes, ...chartsRaw] = await Promise.all([
         auraClient.getKpis(params),
         auraClient.getAnalyticsCases({ ...params, limit: params.limit ?? 300 }),
+        benchPromise,
         ...chartIds.map((id) => auraClient.getChart(id, params)),
       ]);
+      void benchRes;
       const mappedCharts: Record<number, BackendChartPayload> = {};
       for (const ch of chartsRaw) {
         const mapped = mapBackendChart(ch);
@@ -231,6 +249,15 @@ export const useLiveReadStore = create<LiveReadStoreState>((set, get) => ({
               ? (casesRaw.records as ReturnType<typeof mapBackendBenchmarkResult>['records'])
               : [],
           activeFilters: (casesRaw.active_filters as Record<string, unknown>) ?? {},
+          summaryStats: casesRaw.summary_stats as
+            | {
+                count: number;
+                aura_sum_min: number;
+                aura_avg_min: number;
+                aura_min: number;
+                aura_max: number;
+              }
+            | undefined,
         },
       });
     } catch {

@@ -26,6 +26,8 @@ import { AmbulanceSideSvg } from '../../components/characters/AmbulanceSideSvg';
 import { SimChip } from '../../components/ui/SimChip';
 import { useWeather } from '../../components/weather/WeatherProvider';
 import { useDemoStore } from '../../components/demo/demoStore';
+import { useConnectionStore } from '../../integration/connection/connectionStore';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,10 +53,13 @@ export const LandingPage: React.FC = () => {
   const assumptions = useSimStore((s) => s.assumptions);
 
   const goldenSnap = useCaseEvaluation('case-demo-01');
-  const benchProof = useMemo(
+  const isLiveBackend = useConnectionStore((s) => s.isLiveBackend);
+  const liveBenchmark = useLiveReadStore((s) => s.liveBenchmark);
+  const localBenchProof = useMemo(
     () => runSeededBenchmark({ totalCases: 240, assumptions }),
     [assumptions],
   );
+  const benchProof = isLiveBackend && liveBenchmark ? liveBenchmark : localBenchProof;
 
   const liveFeedCount = hospitals.filter((h) => h.feedStatus === 'live').length;
   const auraBench = benchProof.policies.find((p) => p.policy === 'aura');

@@ -7,6 +7,7 @@ import { computeConfidence } from '../../engine/twin';
 import { CONGESTION_BY_HOUR } from '../../data/congestionByHour';
 import { SimChip } from '../../components/ui/SimChip';
 import { useWeather } from '../../components/weather/WeatherProvider';
+import type { BackendChartPayload } from '../../integration/mappers';
 
 export interface AnalyticsCrossFilter {
   condition: ConditionType | null;
@@ -26,6 +27,7 @@ interface ChartCatalogueProps {
   auditLog: AuditEntry[];
   simTimeMin: number;
   crossFilter: AnalyticsCrossFilter;
+  liveCharts?: Record<number, BackendChartPayload>;
   onToggleFilter: <K extends keyof AnalyticsCrossFilter>(key: K, value: AnalyticsCrossFilter[K]) => void;
 }
 
@@ -65,6 +67,7 @@ export const ChartCatalogue: React.FC<ChartCatalogueProps> = ({
   auditLog,
   simTimeMin,
   crossFilter,
+  liveCharts,
   onToggleFilter,
 }) => {
   const theme = useUiStore((s) => s.theme);
@@ -86,8 +89,23 @@ export const ChartCatalogue: React.FC<ChartCatalogueProps> = ({
     textStyle: { color: textCol, fontSize: 11 },
   };
 
-  // Compute filtered policy means/P90 dynamically from filteredRecords
+  // Compute filtered policy means/P90 from backend /v1/analytics/charts/1 when live, or filteredRecords
   const filteredMetrics = useMemo(() => {
+    const ch1 = liveCharts?.[1]?.series;
+    if (Array.isArray(ch1) && ch1.length >= 3) {
+      const findPol = (name: string) =>
+        (ch1 as Array<{ policy?: string; mean?: number; p90?: number }>).find((p) =>
+          String(p.policy ?? '').toLowerCase().includes(name),
+        );
+      const nearest = findPol('nearest') ?? { mean: 0, p90: 0 };
+      const nearestCheck = findPol('stale') ?? { mean: 0, p90: 0 };
+      const aura = findPol('aura') ?? { mean: 0, p90: 0 };
+      return {
+        nearest: { mean: Number(nearest.mean ?? 0), p90: Number(nearest.p90 ?? 0) },
+        nearestCheck: { mean: Number(nearestCheck.mean ?? 0), p90: Number(nearestCheck.p90 ?? 0) },
+        aura: { mean: Number(aura.mean ?? 0), p90: Number(aura.p90 ?? 0) },
+      };
+    }
     const src = filteredRecords.length > 0 ? filteredRecords : benchmark.records;
     const calc = (arr: number[]) => {
       const sorted = [...arr].sort((a, b) => a - b);
@@ -100,7 +118,7 @@ export const ChartCatalogue: React.FC<ChartCatalogueProps> = ({
       nearestCheck: calc(src.map((r) => r.nearestCheckTimeMin)),
       aura: calc(src.map((r) => r.auraTimeMin)),
     };
-  }, [filteredRecords, benchmark.records]);
+  }, [liveCharts, filteredRecords, benchmark.records]);
 
   // #1 Grouped Bars + P90 Whisker Markers
   const opt1 = {

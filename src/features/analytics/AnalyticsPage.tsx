@@ -19,6 +19,8 @@ import { SimChip } from '../../components/ui/SimChip';
 import { useUiStore } from '../../design/themes';
 import { ChartCatalogue, type AnalyticsCrossFilter } from './ChartCatalogue';
 import { useWeather } from '../../components/weather/WeatherProvider';
+import { useConnectionStore } from '../../integration/connection/connectionStore';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
 
 type RibbonTab = 'Home' | 'Insert' | 'Data' | 'View';
 type SheetTab = 'Readiness' | 'Cases' | 'Holds' | 'Benchmark' | 'Audit';
@@ -36,6 +38,13 @@ export const AnalyticsPage: React.FC = () => {
   const lastUpdatedAt = useSimStore((s) => s.lastUpdatedAt);
   const triggerChaos = useSimStore((s) => s.triggerChaos);
   const resetScenario = useSimStore((s) => s.resetScenario);
+  const isLiveBackend = useConnectionStore((s) => s.isLiveBackend);
+  const evalGeneration = useLiveReadStore((s) => s.evalGeneration);
+  const liveKpis = useLiveReadStore((s) => s.liveKpis);
+  const liveCharts = useLiveReadStore((s) => s.liveCharts);
+  const liveCasesGrid = useLiveReadStore((s) => s.liveCasesGrid);
+  const liveBenchmark = useLiveReadStore((s) => s.liveBenchmark);
+  const fetchAnalyticsBundle = useLiveReadStore((s) => s.fetchAnalyticsBundle);
 
   const [ribbonTab, setRibbonTab] = useState<RibbonTab>('Home');
   const [sheetTab, setSheetTab] = useState<SheetTab>('Cases');
@@ -59,11 +68,27 @@ export const AnalyticsPage: React.FC = () => {
     coveragePct: null,
   });
 
-  // Run seeded cohort (240 cases synchronously for ultra-snappy interactive analytics + synced with store weather/assumptions)
-  const benchmark = useMemo(
+  // Run seeded cohort (240 cases locally in sim mode; or read live backend benchmark + grid/KPIs when live)
+  const localBenchmark = useMemo(
     () => runSeededBenchmark({ totalCases: 240, assumptions }),
     [assumptions],
   );
+  const benchmark = isLiveBackend && liveBenchmark ? liveBenchmark : localBenchmark;
+
+  React.useEffect(() => {
+    if (!isLiveBackend) return;
+    void fetchAnalyticsBundle({
+      condition: crossFilter.condition,
+      cityState: crossFilter.cityState,
+      hospitalLabel: crossFilter.hospitalLabel,
+      floodZone: crossFilter.floodZone,
+      coveragePct: crossFilter.coveragePct,
+      search: searchText.trim() || undefined,
+      sortBy: sorting[0]?.id ?? 'id',
+      sortDir: sorting[0]?.desc ? 'desc' : 'asc',
+      limit: 500,
+    });
+  }, [isLiveBackend, evalGeneration, crossFilter, searchText, sorting, fetchAnalyticsBundle]);
 
   // Reflect live Hindmata / flood store state into monsoon filter badge & records
   const floodedNames = useMemo(
@@ -82,7 +107,7 @@ export const AnalyticsPage: React.FC = () => {
     });
   }, [benchmark.records, isRaining, floodedNames]);
 
-  const filteredRecords = useMemo(() => {
+  const localFilteredRecords = useMemo(() => {
     const q = searchText.trim().toLowerCase();
     return enrichedRecords.filter((r) => {
       if (crossFilter.condition && r.condition !== crossFilter.condition) return false;
@@ -101,6 +126,7 @@ export const AnalyticsPage: React.FC = () => {
       return true;
     });
   }, [enrichedRecords, crossFilter, searchText]);
+  const filteredRecords = isLiveBackend && liveCasesGrid ? liveCasesGrid.records : localFilteredRecords;
 
   const toggleFilter = <K extends keyof AnalyticsCrossFilter>(key: K, val: AnalyticsCrossFilter[K]) => {
     setCrossFilter((prev) => ({ ...prev, [key]: prev[key] === val ? null : val }));
@@ -117,9 +143,31 @@ export const AnalyticsPage: React.FC = () => {
     setSearchText('');
   };
 
-  const activeFilterEntries = (Object.entries(crossFilter) as [keyof AnalyticsCrossFilter, unknown][]).filter(
-    ([, v]) => v !== null,
-  );
+  const activeFilterEntries = useMemo(() => {
+    if (isLiveBackend && liveCasesGrid?.activeFilters) {
+      const af = liveCasesGrid.activeFilters;
+      const mapped: [keyof AnalyticsCrossFilter, unknown][] = [];
+      if (af.condition) mapped.push(['condition', af.condition]);
+      if (af.city_state) mapped.push(['cityState', af.city_state]);
+      if (af.hospital_label) mapped.push(['hospitalLabel', af.hospital_label]);
+      if (af.flood_zone) mapped.push(['floodZone', af.flood_zone]);
+      if (af.coverage_pct !== null && af.coverage_pct !== undefined) mapped.push(['coveragePct', af.coverage_pct]);
+      return mapped;
+    }
+    return (Object.entries(crossFilter) as [keyof AnalyticsCrossFilter, unknown][]).filter(
+      ([, v]) => v !== null,
+    );
+  }, [isLiveBackend, liveCasesGrid, crossFilter]);
+
+  const kpiById = useMemo(() => {
+    const m = new Map<string, { value: number; formula: string; source: string; provenance: string; label: string }>();
+    if (isLiveBackend && liveKpis) {
+      for (const item of liveKpis.kpis) {
+        m.set(item.id, item);
+      }
+    }
+    return m;
+  }, [isLiveBackend, liveKpis]);
 
   // 10 KPI metrics computed strictly from filteredRecords + store
   const kpiStats = useMemo(() => {
@@ -284,6 +332,16 @@ export const AnalyticsPage: React.FC = () => {
   }, [filteredRecords, selectedRowIds]);
 
   const statusBarStats = useMemo(() => {
+    if (isLiveBackend && liveCasesGrid?.summaryStats && selectedRowIds.length === 0) {
+      const st = liveCasesGrid.summaryStats;
+      return {
+        count: st.count,
+        sum: st.aura_sum_min,
+        avg: st.aura_avg_min,
+        min: st.aura_min,
+        max: st.aura_max,
+      };
+    }
     const nums = selectedRecords.map((r) => r.auraTimeMin);
     if (nums.length === 0) return { count: 0, sum: 0, avg: 0, min: 0, max: 0 };
     const sum = nums.reduce((a, b) => a + b, 0);
@@ -294,7 +352,7 @@ export const AnalyticsPage: React.FC = () => {
       min: Math.min(...nums),
       max: Math.max(...nums),
     };
-  }, [selectedRecords]);
+  }, [isLiveBackend, liveCasesGrid, selectedRowIds.length, selectedRecords]);
 
   const handleRowClick = (rec: SyntheticCaseRecord, rowIdx: number, shift: boolean) => {
     setSelectedRowIds((prev) =>
@@ -446,16 +504,95 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* 10 KPI Cards Row */}
       <section aria-label="Analytics KPIs" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-        <KpiCard title="Mean Time-to-Treat" value={kpiStats.meanAura} unit="m" formula="AVG(auraTimeMin)" flashKey={lastUpdatedAt} />
-        <KpiCard title="P90 Time-to-Treat" value={kpiStats.p90Aura} unit="m" formula="PERCENTILE.INC(0.90)" flashKey={lastUpdatedAt} />
-        <KpiCard title="Cases Redirected" value={kpiStats.redirectPct} unit="%" formula="COUNTIF(redirected)/N" deltaGood={kpiStats.redirectPct < 15} flashKey={lastUpdatedAt} />
-        <KpiCard title="Conflicts Prevented" value={kpiStats.conflictsPrevented} formula="COUNTIF(softHoldSaved)" flashKey={lastUpdatedAt} />
-        <KpiCard title="Avg Pre-Alert Lead" value={kpiStats.avgLead} unit="m" formula="AVG(preAlertLeadMin)" flashKey={lastUpdatedAt} />
-        <KpiCard title="Mean Confidence" value={kpiStats.meanConf} unit="%" formula="AVG(r*exp(-age/τ))" flashKey={lastUpdatedAt} />
-        <KpiCard title="Live-Feed Coverage" value={kpiStats.liveFeedPct} unit="%" formula="LiveHospitals/Total" flashKey={lastUpdatedAt} />
-        <KpiCard title="Flood Reroutes" value={kpiStats.floodReroutes} formula="COUNTIF(monsoon|flood)" deltaGood={kpiStats.floodReroutes === 0} flashKey={lastUpdatedAt} />
-        <KpiCard title="Handshake Median" value={kpiStats.medianResp} unit="s" formula="MEDIAN(responseSec)" flashKey={lastUpdatedAt} />
-        <KpiCard title="Backup Activations" value={kpiStats.backupActivations} formula="COUNTIF(twinLockUsed)" flashKey={lastUpdatedAt} />
+        <KpiCard
+          title="Mean Time-to-Treat"
+          value={kpiById.get('mean_time_to_treatment')?.value ?? kpiStats.meanAura}
+          unit="m"
+          formula={kpiById.get('mean_time_to_treatment')?.formula ?? 'AVG(auraTimeMin)'}
+          sourceLabel={kpiById.get('mean_time_to_treatment')?.source}
+          sim={kpiById.get('mean_time_to_treatment')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="P90 Time-to-Treat"
+          value={kpiById.get('p90_time_to_treatment')?.value ?? kpiStats.p90Aura}
+          unit="m"
+          formula={kpiById.get('p90_time_to_treatment')?.formula ?? 'PERCENTILE.INC(0.90)'}
+          sourceLabel={kpiById.get('p90_time_to_treatment')?.source}
+          sim={kpiById.get('p90_time_to_treatment')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Cases Redirected"
+          value={kpiById.get('cases_redirected_pct')?.value ?? kpiStats.redirectPct}
+          unit="%"
+          formula={kpiById.get('cases_redirected_pct')?.formula ?? 'COUNTIF(redirected)/N'}
+          sourceLabel={kpiById.get('cases_redirected_pct')?.source}
+          deltaGood={(kpiById.get('cases_redirected_pct')?.value ?? kpiStats.redirectPct) < 15}
+          sim={kpiById.get('cases_redirected_pct')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Conflicts Prevented"
+          value={kpiById.get('bed_conflicts_prevented')?.value ?? kpiStats.conflictsPrevented}
+          formula={kpiById.get('bed_conflicts_prevented')?.formula ?? 'COUNTIF(softHoldSaved)'}
+          sourceLabel={kpiById.get('bed_conflicts_prevented')?.source}
+          sim={kpiById.get('bed_conflicts_prevented')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Avg Pre-Alert Lead"
+          value={kpiById.get('avg_pre_alert_lead_min')?.value ?? kpiStats.avgLead}
+          unit="m"
+          formula={kpiById.get('avg_pre_alert_lead_min')?.formula ?? 'AVG(preAlertLeadMin)'}
+          sourceLabel={kpiById.get('avg_pre_alert_lead_min')?.source}
+          sim={kpiById.get('avg_pre_alert_lead_min')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Mean Confidence"
+          value={kpiById.get('mean_data_confidence')?.value ?? kpiStats.meanConf}
+          unit="%"
+          formula={kpiById.get('mean_data_confidence')?.formula ?? 'AVG(r*exp(-age/τ))'}
+          sourceLabel={kpiById.get('mean_data_confidence')?.source}
+          sim={kpiById.get('mean_data_confidence')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Live-Feed Coverage"
+          value={kpiById.get('live_feed_coverage_pct')?.value ?? kpiStats.liveFeedPct}
+          unit="%"
+          formula={kpiById.get('live_feed_coverage_pct')?.formula ?? 'LiveHospitals/Total'}
+          sourceLabel={kpiById.get('live_feed_coverage_pct')?.source}
+          sim={kpiById.get('live_feed_coverage_pct')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Flood Reroutes"
+          value={kpiById.get('flood_affected_reroutes')?.value ?? kpiStats.floodReroutes}
+          formula={kpiById.get('flood_affected_reroutes')?.formula ?? 'COUNTIF(monsoon|flood)'}
+          sourceLabel={kpiById.get('flood_affected_reroutes')?.source}
+          deltaGood={(kpiById.get('flood_affected_reroutes')?.value ?? kpiStats.floodReroutes) === 0}
+          sim={kpiById.get('flood_affected_reroutes')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Handshake Median"
+          value={kpiById.get('handshake_median_s')?.value ?? kpiStats.medianResp}
+          unit="s"
+          formula={kpiById.get('handshake_median_s')?.formula ?? 'MEDIAN(responseSec)'}
+          sourceLabel={kpiById.get('handshake_median_s')?.source}
+          sim={kpiById.get('handshake_median_s')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
+        <KpiCard
+          title="Backup Activations"
+          value={kpiById.get('twin_lock_backup_activations')?.value ?? kpiStats.backupActivations}
+          formula={kpiById.get('twin_lock_backup_activations')?.formula ?? 'COUNTIF(twinLockUsed)'}
+          sourceLabel={kpiById.get('twin_lock_backup_activations')?.source}
+          sim={kpiById.get('twin_lock_backup_activations')?.provenance !== 'real'}
+          flashKey={lastUpdatedAt}
+        />
       </section>
 
       {/* Excel Slicers + Active Cross-Filter Chips + BI Insights */}
@@ -834,6 +971,7 @@ export const AnalyticsPage: React.FC = () => {
             auditLog={auditLog}
             simTimeMin={simTimeMin}
             crossFilter={crossFilter}
+            liveCharts={liveCharts}
             onToggleFilter={toggleFilter}
           />
         </section>
