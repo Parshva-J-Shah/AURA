@@ -1,0 +1,30 @@
+{
+  "measuredAt": "2026-12-12T17:07:42.223Z",
+  "bundle": {
+    "totalAssetsCount": 122,
+    "jsCount": 28,
+    "totalRawKiB": 4479.6,
+    "totalGzipKiB": 2287,
+    "jsRawKiB": 3000.1,
+    "jsGzipKiB": 938
+  },
+  "firstLoadMs": {
+    "landing": 287.6,
+    "command": 344.5,
+    "analytics": 524.3
+  },
+  "fpsFlood3dMap": {
+    "frameCount": 33,
+    "elapsedSec": 3.1,
+    "avgFps": 10.3,
+    "p95FrameMs": 283.3
+  },
+  "apiLatencyMs": {
+    "createCaseP50": 16.47,
+    "createCaseP95": 21.17,
+    "recommendP50": 14.94,
+    "recommendP95": 19.92
+  },
+  "benchmarkRuntimeMs": 1215.1,
+  "fallbackTransitionMs": 8792.1
+}

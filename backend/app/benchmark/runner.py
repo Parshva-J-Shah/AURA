@@ -35,6 +35,10 @@ class BenchmarkManager:
         self._runs: dict[str, dict[str, Any]] = {}
         self.latest_result: dict[str, Any] | None = None
 
+    def clear_latest(self) -> None:
+        """Clear latest benchmark cohort snapshot after sim/scenario reset."""
+        self.latest_result = None
+
     def get_run(self, bench_id: str) -> dict[str, Any] | None:
         return self._runs.get(bench_id)
 

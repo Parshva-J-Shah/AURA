@@ -1,0 +1,114 @@
+{
+  "runIdx": 9,
+  "defects": [
+    "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+    "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+  ],
+  "checks": {
+    "B1": {
+      "ok": true,
+      "badgeText": "🟡 Live (degraded)",
+      "threeWay": {
+        "ok": true,
+        "diffs": [],
+        "apiRanking": [
+          "hosp-b",
+          "hosp-a",
+          "hosp-c"
+        ],
+        "uiRanking": [
+          "hosp-b",
+          "hosp-a",
+          "hosp-c"
+        ]
+      },
+      "ageConflictA": true,
+      "ageConflictC": true,
+      "uiB1": {
+        "rankingOrder": [
+          "hosp-b",
+          "hosp-a",
+          "hosp-c"
+        ],
+        "readinessByHospital": {
+          "hosp-a": 37,
+          "hosp-b": 92,
+          "hosp-c": 80
+        },
+        "etByHospital": {
+          "hosp-a": 50.8,
+          "hosp-b": 42.2,
+          "hosp-c": 53
+        },
+        "cardAgeLines": {
+          "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+          "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+          "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+        },
+        "bPrimary": true,
+        "cBackup": true
+      }
+    },
+    "B2": {
+      "ok": true,
+      "hasOpChip": true,
+      "hasConfB": true,
+      "hasConfA": true,
+      "mathMatches": true
+    },
+    "B3": {
+      "ok": true,
+      "eventToPaintAcceptMs": 336,
+      "bStill92": true,
+      "acceptsNotReservedText": true
+    },
+    "B4": {
+      "ok": true,
+      "readinessAfterConfirm": 96,
+      "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+    },
+    "B5": {
+      "ok": false,
+      "crewGoPaintMs": 40.9,
+      "midState": "AWAITING_REPLY",
+      "afterArriveState": "ARRIVED",
+      "activeHoldsLeftForDemo": 0
+    },
+    "B6": {
+      "ok": true,
+      "disclosureEventCount": 2,
+      "tiersUnlockedInEventLog": [
+        {
+          "disclosure_tier": 2,
+          "note": "Tier 2 clinical context unlocked",
+          "tier": 2
+        },
+        {
+          "disclosure_tier": 3,
+          "note": "Tier 3 clinical context unlocked",
+          "tier": 3
+        }
+      ]
+    },
+    "B7": {
+      "ok": true,
+      "familyAuthCalls": 0,
+      "leakedMed": []
+    },
+    "B8": {
+      "ok": true,
+      "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+    },
+    "B9": {
+      "firstLoadMs": 748.4,
+      "eventToPaintAcceptMs": 336,
+      "crewGoPaintMs": 40.9
+    }
+  },
+  "invariants": {
+    "ok": true,
+    "violations": [],
+    "auditVerified": true,
+    "wsFramesCaptured": 149
+  }
+}

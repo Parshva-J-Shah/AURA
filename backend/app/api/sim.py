@@ -44,13 +44,15 @@ async def reset_simulation(
     w._id_counter = 0
     w.load_defaults_in_memory()
     w.assumptions.seed = next_seed
+    w.last_replay_chain_tip = None
     w.sms_outbox.clear()
+    container.benchmark_manager.clear_latest()
     container.replay_buffer.seed([])
 
     ev = await w.emit(
         event_type=DomainEventType.SIM_RESET.value,
         actor_role=Role.DISPATCHER,
-        payload={"seed": next_seed},
+        payload={"seed": next_seed, "is_replay": False},
         provenance=Provenance.SIMULATED,
     )
     return {
@@ -133,12 +135,13 @@ async def replay_deterministic_sequence(
     w.load_defaults_in_memory()
     w.assumptions.seed = next_seed
     w.sms_outbox.clear()
+    container.benchmark_manager.clear_latest()
     container.replay_buffer.seed([])
 
     await w.emit(
         event_type=DomainEventType.SIM_RESET.value,
         actor_role=Role.JUDGE,
-        payload={"seed": next_seed, "note": "Deterministic replay initialized"},
+        payload={"seed": next_seed, "is_replay": True, "note": "Deterministic replay initialized"},
     )
     await execute_chaos_cascade(w, event_name="hindmata_flooded")
     await execute_chaos_cascade(w, event_name="hospital_b_cath_unavailable")
@@ -206,12 +209,15 @@ async def load_scenario(scenario_id: str, request: Request) -> dict[str, Any]:
         if fid in w.flood_spots:
             w.flood_spots[fid].flooded = True
     apply_hospital_overrides(w.hospitals, spec.get("hospital_overrides", {}))
+    w.last_replay_chain_tip = None
+    w.sms_outbox.clear()
+    container.benchmark_manager.clear_latest()
     container.replay_buffer.seed([])
 
     await w.emit(
         event_type=DomainEventType.SIM_RESET.value,
         actor_role=Role.DISPATCHER,
-        payload={"scenario_id": scenario_id, "seed": seed},
+        payload={"scenario_id": scenario_id, "seed": seed, "is_replay": False},
     )
 
     for ev_name in spec.get("scripted_events", []):

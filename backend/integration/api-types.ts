@@ -11,6 +11,11 @@ export interface AcquireHoldRequest {
   resource?: string;
 }
 
+export interface AmbulanceOfflineRequest {
+  mode?: "offline" | "tunnel" | null;
+  offline?: boolean | null;
+}
+
 export interface ArriveCaseRequest {
   close_case?: boolean;
   resource?: string | null;

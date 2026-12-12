@@ -87,6 +87,7 @@ interface LiveReadStoreState {
   recordCauseEvent: (env: EventEnvelope) => void;
   setReplayStatus: (status: ReplayStatusState | null) => void;
   bumpEvalGeneration: () => void;
+  clearReadCaches: () => void;
 
   fetchCaseEvaluation: (caseId: string) => Promise<LiveCaseEvaluationSnapshot | null>;
   fetchHospitalTwin: (hospitalId: string, condition: ConditionType) => Promise<HospitalTwinEvaluation | null>;
@@ -102,6 +103,8 @@ interface LiveReadStoreState {
 }
 
 const inFlightCaseFetches = new Map<string, Promise<LiveCaseEvaluationSnapshot | null>>();
+let analyticsBundleReqSeq = 0;
+let inFlightInitialBench: Promise<BackendBenchmarkResultWithMeta | null> | null = null;
 
 export const useLiveReadStore = create<LiveReadStoreState>((set, get) => ({
   caseEvaluations: {},
@@ -128,6 +131,21 @@ export const useLiveReadStore = create<LiveReadStoreState>((set, get) => ({
   setBenchmarkProgress: (benchmarkProgressPct) => set({ benchmarkProgressPct }),
   setReplayStatus: (replayStatus) => set({ replayStatus }),
   bumpEvalGeneration: () => set((s) => ({ evalGeneration: s.evalGeneration + 1 })),
+  clearReadCaches: () => {
+    analyticsBundleReqSeq += 1;
+    inFlightInitialBench = null;
+    inFlightCaseFetches.clear();
+    set({
+      caseEvaluations: {},
+      hospitalTwins: {},
+      liveKpis: null,
+      liveCharts: {},
+      liveCasesGrid: null,
+      liveBenchmark: null,
+      benchmarkProgressPct: null,
+      lastConflict409: null,
+    });
+  },
 
   recordCauseEvent: (env) => {
     const cid = env.cause_id || env.id;
@@ -215,17 +233,28 @@ export const useLiveReadStore = create<LiveReadStoreState>((set, get) => ({
   },
 
   fetchAnalyticsBundle: async (params = {}) => {
+    const seq = ++analyticsBundleReqSeq;
     try {
       const chartIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
       const existingBench = get().liveBenchmark;
-      const benchPromise = existingBench
-        ? Promise.resolve(existingBench)
-        : get().runLiveBenchmark({
-            totalCases: 240,
-            prealertDoorSavingMin: 3.0,
-            trueReadyLiveProb: 0.84,
-            trueReadyStaleProb: 0.62,
-          });
+      let benchPromise: Promise<BackendBenchmarkResultWithMeta | null>;
+      if (existingBench) {
+        benchPromise = Promise.resolve(existingBench);
+      } else {
+        if (!inFlightInitialBench) {
+          inFlightInitialBench = get()
+            .runLiveBenchmark({
+              totalCases: 240,
+              prealertDoorSavingMin: 3.0,
+              trueReadyLiveProb: 0.84,
+              trueReadyStaleProb: 0.62,
+            })
+            .finally(() => {
+              inFlightInitialBench = null;
+            });
+        }
+        benchPromise = inFlightInitialBench;
+      }
       const [kpiRaw, casesRaw, benchRes, ...chartsRaw] = await Promise.all([
         auraClient.getKpis(params),
         auraClient.getAnalyticsCases({ ...params, limit: params.limit ?? 300 }),
@@ -233,6 +262,10 @@ export const useLiveReadStore = create<LiveReadStoreState>((set, get) => ({
         ...chartIds.map((id) => auraClient.getChart(id, params)),
       ]);
       void benchRes;
+      // Drop stale responses that completed out of order after a newer filter change or reset
+      if (seq !== analyticsBundleReqSeq) {
+        return;
+      }
       const mappedCharts: Record<number, BackendChartPayload> = {};
       for (const ch of chartsRaw) {
         const mapped = mapBackendChart(ch);

@@ -1,0 +1,447 @@
+{
+  "totalRuns": 20,
+  "s0Failures": 0,
+  "passedRuns": 20,
+  "runs": [
+    {
+      "run": 1,
+      "ok": true,
+      "jitterMs": [
+        2,
+        1,
+        24
+      ],
+      "statuses": [
+        0,
+        0,
+        0
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 0,
+      "fourOhNines": 0,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "jitterMs": [
+        4,
+        2,
+        140
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "jitterMs": [
+        6,
+        3,
+        36
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 4,
+      "ok": true,
+      "jitterMs": [
+        0,
+        4,
+        160
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 5,
+      "ok": true,
+      "jitterMs": [
+        2,
+        0,
+        48
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 6,
+      "ok": true,
+      "jitterMs": [
+        4,
+        1,
+        130
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 7,
+      "ok": true,
+      "jitterMs": [
+        6,
+        2,
+        18
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 8,
+      "ok": true,
+      "jitterMs": [
+        0,
+        3,
+        150
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 9,
+      "ok": true,
+      "jitterMs": [
+        2,
+        4,
+        30
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 10,
+      "ok": true,
+      "jitterMs": [
+        4,
+        0,
+        120
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 11,
+      "ok": true,
+      "jitterMs": [
+        6,
+        1,
+        42
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 12,
+      "ok": true,
+      "jitterMs": [
+        0,
+        2,
+        140
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 13,
+      "ok": true,
+      "jitterMs": [
+        2,
+        3,
+        54
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 14,
+      "ok": true,
+      "jitterMs": [
+        4,
+        4,
+        160
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 15,
+      "ok": true,
+      "jitterMs": [
+        6,
+        0,
+        24
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 16,
+      "ok": true,
+      "jitterMs": [
+        0,
+        1,
+        130
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 17,
+      "ok": true,
+      "jitterMs": [
+        2,
+        2,
+        36
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 18,
+      "ok": true,
+      "jitterMs": [
+        4,
+        3,
+        150
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 19,
+      "ok": true,
+      "jitterMs": [
+        6,
+        4,
+        48
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    },
+    {
+      "run": 20,
+      "ok": true,
+      "jitterMs": [
+        0,
+        0,
+        120
+      ],
+      "statuses": [
+        200,
+        200,
+        409
+      ],
+      "activeCathBHolds": 1,
+      "twoHundreds": 1,
+      "fourOhNines": 1,
+      "capViolations": [],
+      "auditOk": true,
+      "gaplessSeq": true,
+      "retrySameId": true,
+      "dualWindowConverged": true
+    }
+  ]
+}

@@ -12,21 +12,34 @@ import {
 import { useLiveReadStore } from './liveReadStore';
 
 let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingPreserveSelection = true;
 
-function scheduleSyncAndRecommend(caseId?: string | null): void {
+function scheduleSyncAndRecommend(caseId?: string | null, preserveSelection = true): void {
+  if (!preserveSelection) {
+    pendingPreserveSelection = false;
+  }
   if (refreshTimer) clearTimeout(refreshTimer);
   refreshTimer = setTimeout(() => {
+    const nextPreserve = pendingPreserveSelection;
+    pendingPreserveSelection = true;
     refreshTimer = null;
-    void syncSnapshotAndEval(caseId ?? useSimStore.getState().selectedCaseId);
+    void syncSnapshotAndEval(caseId ?? useSimStore.getState().selectedCaseId, {
+      preserveSelection: nextPreserve,
+    });
   }, 60);
 }
 
-export async function syncSnapshotAndEval(caseId?: string): Promise<void> {
+export async function syncSnapshotAndEval(
+  caseId?: string,
+  options?: { preserveSelection?: boolean },
+): Promise<void> {
   try {
     const snap = await auraClient.getSimState();
     const syncPayload = snap.syncable_state?.payload as Record<string, unknown> | undefined;
     if (syncPayload) {
-      useSimStore.getState().hydrateFromSync(syncPayload);
+      useSimStore.getState().hydrateFromSync(syncPayload, {
+        preserveSelection: options?.preserveSelection ?? true,
+      });
     }
     if (snap.weather_mode) {
       useUiStore.getState().setWeatherMode(toUiWeatherMode(snap.weather_mode));
@@ -36,9 +49,19 @@ export async function syncSnapshotAndEval(caseId?: string): Promise<void> {
       chainTip: snap.chain_tip,
       lastSeq: Math.max(useConnectionStore.getState().lastSeq, snap.events_count),
     });
-    const targetId = caseId || useSimStore.getState().selectedCaseId;
+    const activeCaseId = useSimStore.getState().selectedCaseId;
+    const validIds = new Set(useSimStore.getState().cases.map((c) => c.id));
+    const targetId =
+      activeCaseId && validIds.has(activeCaseId)
+        ? activeCaseId
+        : caseId && validIds.has(caseId)
+          ? caseId
+          : useSimStore.getState().cases[0]?.id;
     if (targetId) {
       await useLiveReadStore.getState().fetchCaseEvaluation(targetId);
+    }
+    if (caseId && caseId !== targetId && validIds.has(caseId)) {
+      await useLiveReadStore.getState().fetchCaseEvaluation(caseId);
     }
     useLiveReadStore.getState().bumpEvalGeneration();
   } catch {
@@ -197,6 +220,20 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
   }
 
   // Specific fast-path mutations
+  if (type === 'sim.reset') {
+    const isReplayReset =
+      typeof payload.is_replay === 'boolean'
+        ? payload.is_replay
+        : String(payload.note ?? '').toLowerCase().includes('replay');
+    if (!isReplayReset) {
+      live.setReplayStatus(null);
+    }
+    live.clearReadCaches();
+    useSimStore.setState({ selectedCaseId: 'case-demo-01', selectedHospitalId: 'hosp-b' });
+    scheduleSyncAndRecommend('case-demo-01', false);
+    return;
+  }
+
   if (type === 'ambulance.position') {
     const ambId = String(payload.ambulance_id ?? '');
     if (ambId) {
@@ -313,6 +350,7 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
   }
 
   if (type === 'hold.placed') {
+    const isOverride = Boolean(payload.override);
     const newHold: SoftHold = {
       id: String(payload.hold_id ?? `hold-be-${env.seq}`),
       caseId: String(env.case_id ?? ''),
@@ -322,6 +360,9 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
       createdAtMin: env.sim_ts,
       expiresAtMin: Number(payload.expires_at_min ?? env.sim_ts + 10),
       status: 'active',
+      ...(isOverride
+        ? { override: true, releasedReason: String(payload.reason ?? 'dispatcher_override') }
+        : {}),
     };
     useSimStore.setState((s) => ({
       holds: [...s.holds.filter((h) => h.id !== newHold.id), newHold],

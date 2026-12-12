@@ -161,6 +161,15 @@ class WorldService:
         self.holds.clear()
         self.case_timelines.clear()
         self.recent_audit_entries.clear()
+        self.consents.clear()
+        self.disclosures.clear()
+        self._idempotency.clear()
+        self.selected_case_id = "case-demo-01"
+        self.selected_hospital_id = "hosp-b"
+        self.paused = False
+        self.chaos_monkey_active = False
+        self.clock.paused = False
+        self.clock.speed_multiplier = 1.0
         self.clock.set_time(100.0)
         self.hour_of_day = 18
         self.weather_mode = WeatherMode.OVERCAST
@@ -453,6 +462,9 @@ class WorldService:
                     created_at_min=sh.created_at_sim,
                     expires_at_min=sh.expires_at_sim,
                     status=SoftHoldStatus(sh.status),
+                    override=(
+                        sh.status == SoftHoldStatus.ACTIVE.value and bool(sh.released_reason)
+                    ),
                     released_reason=sh.released_reason,
                 )
                 for sh in hold_rows
@@ -771,6 +783,12 @@ class WorldService:
                     h.status = SoftHoldStatus.EXPIRED
                     h.released_reason = "ttl_expired"
 
+            resolved_override_reason = (
+                ((override_reason or "").strip() or "dispatcher_override")
+                if override
+                else None
+            )
+
             existing = next(
                 (
                     h
@@ -783,6 +801,10 @@ class WorldService:
                 None,
             )
             if existing is not None:
+                if override:
+                    existing.override = True
+                    if not existing.released_reason:
+                        existing.released_reason = resolved_override_reason
                 return {"acquired": True, "conflict": False, "hold": existing}
 
             cap = hosp.capacity.get(resource.value, 1)
@@ -837,7 +859,8 @@ class WorldService:
                 created_at_min=now,
                 expires_at_min=now + ttl,
                 status=SoftHoldStatus.ACTIVE,
-                released_reason=override_reason if override else None,
+                override=override,
+                released_reason=resolved_override_reason,
             )
             self.holds.append(hold)
             await self.emit(
@@ -858,6 +881,29 @@ class WorldService:
         released: list[SoftHoldModel] = []
         for h in self.holds:
             if h.case_id == case_id and h.status == SoftHoldStatus.ACTIVE:
+                h.status = SoftHoldStatus.RELEASED
+                h.released_reason = reason
+                released.append(h)
+        return released
+
+    def release_holds_for_hospital_resource(
+        self,
+        hospital_id: str,
+        resource: ResourceKey,
+        reason: str,
+        *,
+        include_overrides: bool = False,
+    ) -> list[SoftHoldModel]:
+        released: list[SoftHoldModel] = []
+        for h in self.holds:
+            if (
+                h.hospital_id == hospital_id
+                and h.resource == resource
+                and h.status == SoftHoldStatus.ACTIVE
+            ):
+                is_override_hold = bool(h.override or h.released_reason)
+                if is_override_hold and not include_overrides:
+                    continue
                 h.status = SoftHoldStatus.RELEASED
                 h.released_reason = reason
                 released.append(h)
@@ -1226,24 +1272,43 @@ class WorldService:
             p_prior=p_prior,
             status="CONFIRMED" if available else "CONTRADICTED",
         )
-        hosp.claims = [c for c in hosp.claims if c.resource != resource]
-        hosp.claims.append(claim)
+        released_holds: list[SoftHoldModel] = []
+        async with self._get_hold_lock(hospital_id, resource.value):
+            hosp.claims = [c for c in hosp.claims if c.resource != resource]
+            hosp.claims.append(claim)
 
-        cap = hosp.capacity.get(resource.value, 1)
-        prev_used = hosp.confirmed_use.get(resource.value, 0)
-        hosp.confirmed_use[resource.value] = min(prev_used, max(0, cap - 1)) if available else cap
+            cap = hosp.capacity.get(resource.value, 1)
+            prev_used = hosp.confirmed_use.get(resource.value, 0)
+            if not available:
+                released_holds = self.release_holds_for_hospital_resource(
+                    hospital_id,
+                    resource,
+                    f"{hospital_id}_{resource.value}_unavailable",
+                )
+            hosp.confirmed_use[resource.value] = (
+                min(prev_used, max(0, cap - 1)) if available else cap
+            )
 
-        rc = ResourceConfirmRecord(
-            id=self.next_seq_id("rc"),
-            hospital_id=hospital_id,
-            resource=resource,
-            available=available,
-            state="CONFIRMED" if available else "CONTRADICTED",
-            confirmed_by_role=role.value,
-            confirmed_at_sim=now,
-            expires_at_sim=now + self.assumptions.tau_minutes,
-        )
-        self.resource_confirmations[(hospital_id, resource.value)] = rc
+            rc = ResourceConfirmRecord(
+                id=self.next_seq_id("rc"),
+                hospital_id=hospital_id,
+                resource=resource,
+                available=available,
+                state="CONFIRMED" if available else "CONTRADICTED",
+                confirmed_by_role=role.value,
+                confirmed_at_sim=now,
+                expires_at_sim=now + self.assumptions.tau_minutes,
+            )
+            self.resource_confirmations[(hospital_id, resource.value)] = rc
+
+        for h in released_holds:
+            await self.emit(
+                event_type=DomainEventType.HOLD_RELEASED.value,
+                actor_role=role,
+                case_id=h.case_id,
+                cause_id=cause_id,
+                payload={"hold_id": h.id, "hospital_id": hospital_id, "reason": h.released_reason},
+            )
 
         ev_type = (
             DomainEventType.RESOURCE_CONFIRMED.value
@@ -1422,6 +1487,11 @@ class WorldService:
                         "createdAtMin": h.created_at_min,
                         "expiresAtMin": h.expires_at_min,
                         "status": h.status.value,
+                        "override": bool(
+                            h.override
+                            or (h.status == SoftHoldStatus.ACTIVE and bool(h.released_reason))
+                        ),
+                        "releasedReason": h.released_reason,
                     }
                     for h in self.holds
                 ],

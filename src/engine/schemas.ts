@@ -128,6 +128,8 @@ export const SoftHoldSchema = z.object({
   createdAtMin: z.number(),
   expiresAtMin: z.number(),
   status: z.enum(['active', 'expired', 'released', 'conflict']),
+  override: z.boolean().optional(),
+  releasedReason: z.string().nullable().optional(),
 });
 export type SoftHold = z.infer<typeof SoftHoldSchema>;
 

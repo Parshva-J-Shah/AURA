@@ -2,6 +2,30 @@ import type { Claim, Hospital } from '../../engine/schemas';
 import type { HospitalTwinEvaluation, ResourceReadinessDetail } from '../../engine/twin';
 import { toFrontendResponsiveness } from './enumMappers';
 
+export function parseBackendAgeLabel(
+  rawLabel: string | undefined | null,
+  fallbackAgeMin = 40,
+): { ageMin: number; cleanSourceLabel: string } {
+  const trimmed = (rawLabel || '').trim();
+  if (!trimmed || /^no observation$/i.test(trimmed)) {
+    return { ageMin: 45, cleanSourceLabel: trimmed || 'no observation' };
+  }
+  const ageMatch = trimmed.match(/(\d+(?:\.\d+)?)\s*(?:min|m)\b/i);
+  const ageMin = ageMatch
+    ? Math.round(Number(ageMatch[1]))
+    : /no confirmed feed/i.test(trimmed)
+      ? 45
+      : fallbackAgeMin;
+  const stripped = trimmed
+    .replace(/^last confirmed\s+\d+(?:\.\d+)?\s*(?:min|m)\s*ago(?:\s*·\s*|\s*$)/i, '')
+    .replace(/^\d+(?:\.\d+)?\s*(?:min|m)\s*ago(?:\s*·\s*|\s*$)/i, '')
+    .trim();
+  return {
+    ageMin,
+    cleanSourceLabel: stripped || 'confirmed report',
+  };
+}
+
 export interface BackendHospitalTwinPayload {
   hospital_id: string;
   readiness_score: number;
@@ -53,13 +77,17 @@ export function mapBackendHospitalTwin(
   const ages = checklist.map((c) => c.ageMin);
   const bottleneckConfirmed = checklist.every((c) => c.capable && c.confirmedAvailable);
   const bottleneckStale = checklist.some((c) => !c.confirmedAvailable || c.ageMin >= 20);
-  const ageMin = ages.length ? Math.min(...ages) : 40;
+  const parsedTwinAge = parseBackendAgeLabel(payload.age_label, 40);
+  const ageMin = ages.length ? Math.min(...ages) : parsedTwinAge.ageMin;
   const stats = hospital?.reliabilityStats ?? { confirmed: 0, contradicted: 0 };
   const total = stats.confirmed + stats.contradicted;
   const trustScore =
     total === 0
       ? 0.75
       : Number(((stats.confirmed + 2) / (stats.confirmed + stats.contradicted * 1.5 + 2)).toFixed(2));
+
+  const rawSourceLabel = checklist[0]?.sourceLabel ?? payload.age_label;
+  const parsedLabel = parseBackendAgeLabel(rawSourceLabel, ageMin);
 
   return {
     hospitalId: payload.hospital_id,
@@ -69,7 +97,7 @@ export function mapBackendHospitalTwin(
     confidenceBand: payload.confidence_band,
     dataAgeMin: ageMin,
     primarySource: hospital?.claims[0]?.source ?? 'timePattern',
-    sourceHumanLabel: checklist[0]?.sourceLabel ?? payload.age_label,
+    sourceHumanLabel: parsedLabel.cleanSourceLabel,
     bottleneckConfirmed,
     bottleneckStale,
     eligible: payload.eligible,

@@ -1,0 +1,4721 @@
+{
+  "totalFrames": 149,
+  "seenSeqCount": 15,
+  "duplicates": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    14,
+    15,
+    13,
+    14,
+    15,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10,
+    1,
+    11,
+    2,
+    3,
+    11,
+    4,
+    5,
+    6,
+    11,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    12,
+    12,
+    12,
+    13,
+    13,
+    13,
+    13,
+    14,
+    14,
+    14,
+    14,
+    15,
+    15,
+    15,
+    15,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    1,
+    4,
+    4,
+    4,
+    2,
+    3,
+    4,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10,
+    10,
+    11,
+    11,
+    11,
+    11,
+    12,
+    12,
+    12,
+    12,
+    13,
+    13,
+    13,
+    13,
+    14,
+    14,
+    14,
+    14,
+    15,
+    15,
+    15,
+    15
+  ],
+  "gaps": [],
+  "frames": [
+    {
+      "ts": 1797076471253,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "handshake.replied",
+      "seq": 4,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "handshake.replied",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "state": "ACCEPTED",
+            "reason": null,
+            "chip": "Responsive ✅",
+            "enters_p_ready": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "5037a468331953a2005e51d9ecab695df0eccc32151185dcbfa6eb7a617bb88c",
+          "hash": "90ca40ad377195736f35fa978ca2af25d4efcc81bf22394014c6f9753235575f"
+        }
+      }
+    },
+    {
+      "ts": 1797076471338,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "handshake.replied",
+      "seq": 4,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "handshake.replied",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "state": "ACCEPTED",
+            "reason": null,
+            "chip": "Responsive ✅",
+            "enters_p_ready": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "5037a468331953a2005e51d9ecab695df0eccc32151185dcbfa6eb7a617bb88c",
+          "hash": "90ca40ad377195736f35fa978ca2af25d4efcc81bf22394014c6f9753235575f"
+        }
+      }
+    },
+    {
+      "ts": 1797076471739,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "resource.contradicted",
+      "seq": 5,
+      "cause_id": "cause-100-0006-ef0435",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0009-bf3c14",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0006-ef0435",
+          "actor_role": "crew",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0007-61f7a5"
+          },
+          "provenance": "simulated",
+          "prev_hash": "90ca40ad377195736f35fa978ca2af25d4efcc81bf22394014c6f9753235575f",
+          "hash": "79ad5c21e19fe0815aead53bd9f66c3b2e296cd2694a76fb8cc404fe3794e78e"
+        }
+      }
+    },
+    {
+      "ts": 1797076471739,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "resource.contradicted",
+      "seq": 5,
+      "cause_id": "cause-100-0006-ef0435",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0009-bf3c14",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0006-ef0435",
+          "actor_role": "crew",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0007-61f7a5"
+          },
+          "provenance": "simulated",
+          "prev_hash": "90ca40ad377195736f35fa978ca2af25d4efcc81bf22394014c6f9753235575f",
+          "hash": "79ad5c21e19fe0815aead53bd9f66c3b2e296cd2694a76fb8cc404fe3794e78e"
+        }
+      }
+    },
+    {
+      "ts": 1797076471749,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hospital.twin_updated",
+      "seq": 6,
+      "cause_id": "cause-100-0006-ef0435",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0010-645771",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0006-ef0435",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "79ad5c21e19fe0815aead53bd9f66c3b2e296cd2694a76fb8cc404fe3794e78e",
+          "hash": "108778dcd3a04188599429e33c6d98c7dd5c7757465c3db57da82e66dc5f1e29"
+        }
+      }
+    },
+    {
+      "ts": 1797076471749,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hospital.twin_updated",
+      "seq": 6,
+      "cause_id": "cause-100-0006-ef0435",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0010-645771",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0006-ef0435",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "79ad5c21e19fe0815aead53bd9f66c3b2e296cd2694a76fb8cc404fe3794e78e",
+          "hash": "108778dcd3a04188599429e33c6d98c7dd5c7757465c3db57da82e66dc5f1e29"
+        }
+      }
+    },
+    {
+      "ts": 1797076471760,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0006-ef0435",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0011-4c5549",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0006-ef0435",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "108778dcd3a04188599429e33c6d98c7dd5c7757465c3db57da82e66dc5f1e29",
+          "hash": "1fb1cb754d33128d4682f0ef2f3114c6350719acaeabd6d68149cb00092f88c6"
+        }
+      }
+    },
+    {
+      "ts": 1797076471763,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0006-ef0435",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0011-4c5549",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0006-ef0435",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "108778dcd3a04188599429e33c6d98c7dd5c7757465c3db57da82e66dc5f1e29",
+          "hash": "1fb1cb754d33128d4682f0ef2f3114c6350719acaeabd6d68149cb00092f88c6"
+        }
+      }
+    },
+    {
+      "ts": 1797076472327,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "resource.confirmed",
+      "seq": 8,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.confirmed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": true,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "1fb1cb754d33128d4682f0ef2f3114c6350719acaeabd6d68149cb00092f88c6",
+          "hash": "4853061dbc4460f3a3764820dead49863e46e3d31fc2b7026c415c4e52618981"
+        }
+      }
+    },
+    {
+      "ts": 1797076472337,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hospital.twin_updated",
+      "seq": 9,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "4853061dbc4460f3a3764820dead49863e46e3d31fc2b7026c415c4e52618981",
+          "hash": "2ca1b8cb1150b59d6da71218db4aea6c7927ec96dcd0ac6bf63e4ed0a5d80434"
+        }
+      }
+    },
+    {
+      "ts": 1797076472346,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "ranking.changed",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-b",
+            "topExpectedTimeMin": 41.6
+          },
+          "provenance": "derived",
+          "prev_hash": "2ca1b8cb1150b59d6da71218db4aea6c7927ec96dcd0ac6bf63e4ed0a5d80434",
+          "hash": "02dcba6978a8a60ebff4d55250e0aa31d6f46d165bb4c23bc51f740018d4faa2"
+        }
+      }
+    },
+    {
+      "ts": 1797076472364,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "resource.confirmed",
+      "seq": 8,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.confirmed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": true,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "1fb1cb754d33128d4682f0ef2f3114c6350719acaeabd6d68149cb00092f88c6",
+          "hash": "4853061dbc4460f3a3764820dead49863e46e3d31fc2b7026c415c4e52618981"
+        }
+      }
+    },
+    {
+      "ts": 1797076472372,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hospital.twin_updated",
+      "seq": 9,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "4853061dbc4460f3a3764820dead49863e46e3d31fc2b7026c415c4e52618981",
+          "hash": "2ca1b8cb1150b59d6da71218db4aea6c7927ec96dcd0ac6bf63e4ed0a5d80434"
+        }
+      }
+    },
+    {
+      "ts": 1797076472378,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "ranking.changed",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-b",
+            "topExpectedTimeMin": 41.6
+          },
+          "provenance": "derived",
+          "prev_hash": "2ca1b8cb1150b59d6da71218db4aea6c7927ec96dcd0ac6bf63e4ed0a5d80434",
+          "hash": "02dcba6978a8a60ebff4d55250e0aa31d6f46d165bb4c23bc51f740018d4faa2"
+        }
+      }
+    },
+    {
+      "ts": 1797076475968,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "disclosure.unlocked",
+      "seq": 11,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0018-8d84c0",
+          "type": "disclosure.unlocked",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "tier": 2,
+            "disclosure_tier": 2,
+            "note": "Tier 2 clinical context unlocked"
+          },
+          "provenance": "derived",
+          "prev_hash": "02dcba6978a8a60ebff4d55250e0aa31d6f46d165bb4c23bc51f740018d4faa2",
+          "hash": "00db0c5dc70c996caad57e726011e905e44403d506710241f838150becd0b7d1"
+        }
+      }
+    },
+    {
+      "ts": 1797076475968,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "disclosure.unlocked",
+      "seq": 11,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0018-8d84c0",
+          "type": "disclosure.unlocked",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "tier": 2,
+            "disclosure_tier": 2,
+            "note": "Tier 2 clinical context unlocked"
+          },
+          "provenance": "derived",
+          "prev_hash": "02dcba6978a8a60ebff4d55250e0aa31d6f46d165bb4c23bc51f740018d4faa2",
+          "hash": "00db0c5dc70c996caad57e726011e905e44403d506710241f838150becd0b7d1"
+        }
+      }
+    },
+    {
+      "ts": 1797076475970,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "disclosure.unlocked",
+      "seq": 11,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0018-8d84c0",
+          "type": "disclosure.unlocked",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "tier": 2,
+            "disclosure_tier": 2,
+            "note": "Tier 2 clinical context unlocked"
+          },
+          "provenance": "derived",
+          "prev_hash": "02dcba6978a8a60ebff4d55250e0aa31d6f46d165bb4c23bc51f740018d4faa2",
+          "hash": "00db0c5dc70c996caad57e726011e905e44403d506710241f838150becd0b7d1"
+        }
+      }
+    },
+    {
+      "ts": 1797076476855,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "disclosure.unlocked",
+      "seq": 12,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0019-8124c1",
+          "type": "disclosure.unlocked",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "tier": 3,
+            "disclosure_tier": 3,
+            "note": "Tier 3 clinical context unlocked"
+          },
+          "provenance": "derived",
+          "prev_hash": "00db0c5dc70c996caad57e726011e905e44403d506710241f838150becd0b7d1",
+          "hash": "5607998053c505631cc73bc7cd8dfcda4c26efd5c3f81762acd5ccda22246b14"
+        }
+      }
+    },
+    {
+      "ts": 1797076476856,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "disclosure.unlocked",
+      "seq": 12,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0019-8124c1",
+          "type": "disclosure.unlocked",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "tier": 3,
+            "disclosure_tier": 3,
+            "note": "Tier 3 clinical context unlocked"
+          },
+          "provenance": "derived",
+          "prev_hash": "00db0c5dc70c996caad57e726011e905e44403d506710241f838150becd0b7d1",
+          "hash": "5607998053c505631cc73bc7cd8dfcda4c26efd5c3f81762acd5ccda22246b14"
+        }
+      }
+    },
+    {
+      "ts": 1797076476902,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "disclosure.unlocked",
+      "seq": 12,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0019-8124c1",
+          "type": "disclosure.unlocked",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "hospital",
+          "case_id": "case-demo-01",
+          "payload": {
+            "tier": 3,
+            "disclosure_tier": 3,
+            "note": "Tier 3 clinical context unlocked"
+          },
+          "provenance": "derived",
+          "prev_hash": "00db0c5dc70c996caad57e726011e905e44403d506710241f838150becd0b7d1",
+          "hash": "5607998053c505631cc73bc7cd8dfcda4c26efd5c3f81762acd5ccda22246b14"
+        }
+      }
+    },
+    {
+      "ts": 1797076477895,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hold.released",
+      "seq": 13,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0022-39c6c9",
+          "type": "hold.released",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-case-demo-01-hosp-b-cathLab",
+            "reason": "arrived"
+          },
+          "provenance": "simulated",
+          "prev_hash": "5607998053c505631cc73bc7cd8dfcda4c26efd5c3f81762acd5ccda22246b14",
+          "hash": "2e9fa7aa27b622d1fcae012e59d03152e94511c673d7a48951bb32cd2264df92"
+        }
+      }
+    },
+    {
+      "ts": 1797076477896,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hold.released",
+      "seq": 13,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0022-39c6c9",
+          "type": "hold.released",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-case-demo-01-hosp-b-cathLab",
+            "reason": "arrived"
+          },
+          "provenance": "simulated",
+          "prev_hash": "5607998053c505631cc73bc7cd8dfcda4c26efd5c3f81762acd5ccda22246b14",
+          "hash": "2e9fa7aa27b622d1fcae012e59d03152e94511c673d7a48951bb32cd2264df92"
+        }
+      }
+    },
+    {
+      "ts": 1797076477905,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hold.released",
+      "seq": 14,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0023-f1f86e",
+          "type": "hold.released",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-case-demo-01-hosp-c-cathLab",
+            "reason": "arrived"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2e9fa7aa27b622d1fcae012e59d03152e94511c673d7a48951bb32cd2264df92",
+          "hash": "d03a88372c7a0bf347933675685c8382397318505bbabf62e963b25752617f2f"
+        }
+      }
+    },
+    {
+      "ts": 1797076477908,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hold.released",
+      "seq": 14,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0023-f1f86e",
+          "type": "hold.released",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-case-demo-01-hosp-c-cathLab",
+            "reason": "arrived"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2e9fa7aa27b622d1fcae012e59d03152e94511c673d7a48951bb32cd2264df92",
+          "hash": "d03a88372c7a0bf347933675685c8382397318505bbabf62e963b25752617f2f"
+        }
+      }
+    },
+    {
+      "ts": 1797076477915,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "case.arrived",
+      "seq": 15,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0024-e194f4",
+          "type": "case.arrived",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "wasAvailableAsExpected": true
+          },
+          "provenance": "simulated",
+          "prev_hash": "d03a88372c7a0bf347933675685c8382397318505bbabf62e963b25752617f2f",
+          "hash": "4623e3a22bdf6a2b7ce03af9912b564be9b9167b0cedc126862ee5b5a640cfc4"
+        }
+      }
+    },
+    {
+      "ts": 1797076477916,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "case.arrived",
+      "seq": 15,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0024-e194f4",
+          "type": "case.arrived",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "wasAvailableAsExpected": true
+          },
+          "provenance": "simulated",
+          "prev_hash": "d03a88372c7a0bf347933675685c8382397318505bbabf62e963b25752617f2f",
+          "hash": "4623e3a22bdf6a2b7ce03af9912b564be9b9167b0cedc126862ee5b5a640cfc4"
+        }
+      }
+    },
+    {
+      "ts": 1797076477944,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "hold.released",
+      "seq": 13,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0022-39c6c9",
+          "type": "hold.released",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-case-demo-01-hosp-b-cathLab",
+            "reason": "arrived"
+          },
+          "provenance": "simulated",
+          "prev_hash": "5607998053c505631cc73bc7cd8dfcda4c26efd5c3f81762acd5ccda22246b14",
+          "hash": "2e9fa7aa27b622d1fcae012e59d03152e94511c673d7a48951bb32cd2264df92"
+        }
+      }
+    },
+    {
+      "ts": 1797076477946,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "hold.released",
+      "seq": 14,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0023-f1f86e",
+          "type": "hold.released",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-case-demo-01-hosp-c-cathLab",
+            "reason": "arrived"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2e9fa7aa27b622d1fcae012e59d03152e94511c673d7a48951bb32cd2264df92",
+          "hash": "d03a88372c7a0bf347933675685c8382397318505bbabf62e963b25752617f2f"
+        }
+      }
+    },
+    {
+      "ts": 1797076477948,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "case.arrived",
+      "seq": 15,
+      "cause_id": "cause-100-0020-dd98db",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0024-e194f4",
+          "type": "case.arrived",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0020-dd98db",
+          "actor_role": "crew",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "wasAvailableAsExpected": true
+          },
+          "provenance": "simulated",
+          "prev_hash": "d03a88372c7a0bf347933675685c8382397318505bbabf62e963b25752617f2f",
+          "hash": "4623e3a22bdf6a2b7ce03af9912b564be9b9167b0cedc126862ee5b5a640cfc4"
+        }
+      }
+    },
+    {
+      "ts": 1797076480432,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480432,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480433,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480437,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480437,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480437,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480440,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480441,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480441,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480446,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480446,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480446,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480450,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480451,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480451,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480454,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480454,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480455,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480457,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480457,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480457,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480462,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480463,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480463,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480467,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480467,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480467,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480471,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480471,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480471,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480478,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480479,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076480483,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480483,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480483,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480485,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480488,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076480488,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076480488,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076480488,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076480494,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076480494,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076480494,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076480494,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076480498,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    },
+    {
+      "ts": 1797076480498,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    },
+    {
+      "ts": 1797076480498,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    },
+    {
+      "ts": 1797076480499,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    },
+    {
+      "ts": 1797076480900,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480900,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480900,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480910,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480910,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480910,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480910,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480910,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480910,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480923,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "sim.reset",
+      "seq": 1,
+      "cause_id": null,
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 1,
+          "id": "evt-100-0001-7b6423",
+          "type": "sim.reset",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": null,
+          "actor_role": "judge",
+          "case_id": null,
+          "payload": {
+            "seed": 202604,
+            "note": "Deterministic replay initialized"
+          },
+          "provenance": "simulated",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c"
+        }
+      }
+    },
+    {
+      "ts": 1797076480926,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480926,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480927,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480927,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "chaos.triggered",
+      "seq": 2,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 2,
+          "id": "evt-100-0003-0e7ccb",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hindmata_flooded",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "c375b070964be3de66e41551a73cf0331070a87cf5a9dde9279dc4ef4d0d131c",
+          "hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276"
+        }
+      }
+    },
+    {
+      "ts": 1797076480927,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "weather.changed",
+      "seq": 3,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 3,
+          "id": "evt-100-0004-b1a465",
+          "type": "weather.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "weather_mode": "floodAlert",
+            "rainfall_mm_hr": 86
+          },
+          "provenance": "assumption",
+          "prev_hash": "19b0bb668cf5315a962e119ef3bbc6a30e9466d5b3266e0ef5af6dd021407276",
+          "hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480927,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "flood.zone_activated",
+      "seq": 4,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 4,
+          "id": "evt-100-0005-0afb8a",
+          "type": "flood.zone_activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "flood_spot_id": "flood-hindmata",
+            "sim_penalty_min": 7
+          },
+          "provenance": "simulated",
+          "prev_hash": "30c1db27fb289659766d4af100ee9c44368277d0fb81ef7347b567134b4cd36d",
+          "hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480939,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480939,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480939,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480940,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "route.updated",
+      "seq": 5,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 5,
+          "id": "evt-100-0006-ef0435",
+          "type": "route.updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "route_key": "ghatkopar->hosp-b",
+            "flooded": "flood-hindmata"
+          },
+          "provenance": "derived",
+          "prev_hash": "a42205ca341d8a76067b3e4868c234ae731aaf99a3ce52f6f10ec1862ad551e1",
+          "hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d"
+        }
+      }
+    },
+    {
+      "ts": 1797076480954,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480954,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480954,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480955,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "eta.widened",
+      "seq": 6,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 6,
+          "id": "evt-100-0007-61f7a5",
+          "type": "eta.widened",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hospital_id": "hosp-b",
+            "eta_range_min": [
+              29,
+              40
+            ],
+            "expected_time_min": 49.2
+          },
+          "provenance": "derived",
+          "prev_hash": "45f12b6b7d65d935716f5bc27640cdfe08c6c18040dea50314bed5650357454d",
+          "hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8"
+        }
+      }
+    },
+    {
+      "ts": 1797076480960,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480960,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480962,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480962,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "ranking.changed",
+      "seq": 7,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 7,
+          "id": "evt-100-0008-4101c2",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommended": "hosp-b",
+            "margin_min": 1.6
+          },
+          "provenance": "derived",
+          "prev_hash": "9105ec351e223d10835a9be7f99f5587fa7e6204f62ec9e4a13f6dcb18a757a8",
+          "hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6"
+        }
+      }
+    },
+    {
+      "ts": 1797076480968,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480968,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480969,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480969,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "pnr.approaching",
+      "seq": 8,
+      "cause_id": "cause-100-0002-887207",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 8,
+          "id": "evt-100-0009-bf3c14",
+          "type": "pnr.approaching",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0002-887207",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "junctionName": "Dadar TT Flyover",
+            "marginMin": 1.6,
+            "backupHospitalId": "hosp-c"
+          },
+          "provenance": "derived",
+          "prev_hash": "117108ca0a10afd0131e9e2f4c1bf4033ad9f7902333d0a0e4d4ff809925a6d6",
+          "hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46"
+        }
+      }
+    },
+    {
+      "ts": 1797076480974,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480975,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480975,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480976,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "chaos.triggered",
+      "seq": 9,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 9,
+          "id": "evt-100-0011-4c5549",
+          "type": "chaos.triggered",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "event": "hospital_b_cath_unavailable",
+            "hospital_id": null
+          },
+          "provenance": "simulated",
+          "prev_hash": "1790cdb819353d010b8e6b298f41beef640d9fb9e3bff21bd76ce826a9a53e46",
+          "hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1"
+        }
+      }
+    },
+    {
+      "ts": 1797076480985,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480985,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480986,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480986,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "resource.contradicted",
+      "seq": 10,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 10,
+          "id": "evt-100-0015-fea6b4",
+          "type": "resource.contradicted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "hospital",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab",
+            "available": false,
+            "claim_id": "claim-100-0013-028ebf"
+          },
+          "provenance": "simulated",
+          "prev_hash": "d59a3931a3292e08029d9afc67e3db5f714dd4e4b3f3a026a5b761abbf654ca1",
+          "hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc"
+        }
+      }
+    },
+    {
+      "ts": 1797076480992,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076480994,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076480994,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076480994,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "hospital.twin_updated",
+      "seq": 11,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 11,
+          "id": "evt-100-0016-01a54d",
+          "type": "hospital.twin_updated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": null,
+          "payload": {
+            "hospital_id": "hosp-b",
+            "resource": "cathLab"
+          },
+          "provenance": "derived",
+          "prev_hash": "559f9295814612f03c8fa2ec8cbeccb29843fe3bea55efa7da701b612f52eccc",
+          "hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5"
+        }
+      }
+    },
+    {
+      "ts": 1797076481000,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076481000,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076481000,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076481000,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "ranking.changed",
+      "seq": 12,
+      "cause_id": "cause-100-0012-8a4fac",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 12,
+          "id": "evt-100-0017-4577e6",
+          "type": "ranking.changed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0012-8a4fac",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "recommendedHospitalId": "hosp-a",
+            "topExpectedTimeMin": 50.8
+          },
+          "provenance": "derived",
+          "prev_hash": "8b9c9fc427541581c418ea3a6689b355a7940a5f729c76071b7f5ab32687d6f5",
+          "hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1"
+        }
+      }
+    },
+    {
+      "ts": 1797076481029,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076481029,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076481029,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076481029,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "hold.placed",
+      "seq": 13,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 13,
+          "id": "evt-100-0019-8124c1",
+          "type": "hold.placed",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "hold_id": "hold-100-0018-8d84c0",
+            "hospital_id": "hosp-c",
+            "resource": "cathLab",
+            "override": false
+          },
+          "provenance": "simulated",
+          "prev_hash": "ff66c31f2bad649e30a6ea54f3984763ffc1564024510f8f6c68bf4d0fe87ee1",
+          "hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170"
+        }
+      }
+    },
+    {
+      "ts": 1797076481035,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076481035,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076481035,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076481035,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "backup.activated",
+      "seq": 14,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 14,
+          "id": "evt-100-0020-dd98db",
+          "type": "backup.activated",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "from_hospital": "hosp-b",
+            "to_hospital": "hosp-c",
+            "backup_confirmed": true,
+            "backup_status": "CONFIRMED_BACKUP"
+          },
+          "provenance": "simulated",
+          "prev_hash": "33ce39f288ca31d5c7fe65ea3bd523140ba8df1afd90f4b1797046933fa23170",
+          "hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60"
+        }
+      }
+    },
+    {
+      "ts": 1797076481046,
+      "label": "hospital",
+      "url": "ws://localhost:4173/ws?role=hospital&format=bus&since_seq=3&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwNzY0NzAsImV4cCI6MTc5NzA4MzY3MH0.bVT-P_VrK3g3YoS4g8GfAZMII7WMPSqZnkdlj6e7exY",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    },
+    {
+      "ts": 1797076481046,
+      "label": "family",
+      "url": "ws://localhost:4173/ws?role=family&format=bus&since_seq=15",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    },
+    {
+      "ts": 1797076481046,
+      "label": "crew",
+      "url": "ws://localhost:4173/ws?role=crew&format=bus&since_seq=10&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDczLCJleHAiOjE3OTcwODM2NzN9.hwzwiWwu5Wl__P7j6XO3SwIVyeObmowaX0NH-w2EeXI",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    },
+    {
+      "ts": 1797076481046,
+      "label": "command",
+      "url": "ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=15&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDc2NDY3LCJleHAiOjE3OTcwODM2Njd9.lOr3Yfd0DCqpNloVvKJeiiCEqfhCVj-zLZnYVtvHavQ",
+      "type": "case.diverted",
+      "seq": 15,
+      "cause_id": "cause-100-0010-645771",
+      "payload": {
+        "type": "ENGINE_EVENT",
+        "senderTabId": "aura-backend",
+        "timestamp": 6000000,
+        "payload": {
+          "seq": 15,
+          "id": "evt-100-0021-58a3b4",
+          "type": "case.diverted",
+          "sim_ts": 100,
+          "wall_ts": "2026-12-12T10:00:00Z",
+          "cause_id": "cause-100-0010-645771",
+          "actor_role": "admin",
+          "case_id": "case-demo-01",
+          "payload": {
+            "fromHospitalId": "hosp-b",
+            "toHospitalId": "hosp-c"
+          },
+          "provenance": "simulated",
+          "prev_hash": "2197c0a1a27d4698ebb52d2eb52550bbc2b2a4daecfea5fa6d616091deeedc60",
+          "hash": "b830ee35257efde2e6ec08d6a557c5bc544095f33004255b4147365ff0fad166"
+        }
+      }
+    }
+  ]
+}

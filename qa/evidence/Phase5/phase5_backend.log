@@ -1,0 +1,883 @@
+INFO:     Started server process [5272]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:57:26.987638+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":9}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63650 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63650 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63661 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63650 - "PUT /v1/sim/hour HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63661 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63650 - "POST /v1/sim/speed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63668 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63669 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63672 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63676 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63677 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63680 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63681 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63682 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63684 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63686 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUwLCJleHAiOjE3OTcxMDE4NTB9._pUe_qJ2ylVUXz8e_mUHDcjhzRLXMxgYnLUbWbOchCU" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63697 - "WebSocket /ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUyLCJleHAiOjE3OTcxMDE4NTJ9.w3KsS-raFmcL-9Q9x2LVqqfxisUHf05jSlXxxv6ZKD0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63689 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63693 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63694 - "GET /v1/crew/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63691 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63695 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63703 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     Started server process [22896]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:59:32.116462+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":9}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54806 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54809 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54811 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54813 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54817 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUwLCJleHAiOjE3OTcxMDE4NTB9._pUe_qJ2ylVUXz8e_mUHDcjhzRLXMxgYnLUbWbOchCU" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54818 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54821 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54823 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54825 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54827 - "WebSocket /ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUyLCJleHAiOjE3OTcxMDE4NTJ9.w3KsS-raFmcL-9Q9x2LVqqfxisUHf05jSlXxxv6ZKD0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54829 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54832 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54833 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54836 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54838 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54840 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54842 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54843 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54844 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:54846 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=7&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUwLCJleHAiOjE3OTcxMDE4NTB9._pUe_qJ2ylVUXz8e_mUHDcjhzRLXMxgYnLUbWbOchCU" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54848 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54850 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54854 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54856 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54858 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54860 - "POST /v1/chaos/second_emergency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54862 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54866 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54868 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54870 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54864 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:54873 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54875 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54876 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54878 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54880 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54882 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54884 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54886 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54888 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54890 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54892 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54894 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54896 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54898 - "POST /v1/chaos/hospital_b_cath_unavailable HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54900 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54902 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54904 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54906 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54908 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54910 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54912 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54914 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54916 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54918 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54920 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54922 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54924 - "WebSocket /ws?role=crew&format=bus&since_seq=22&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUyLCJleHAiOjE3OTcxMDE4NTJ9.w3KsS-raFmcL-9Q9x2LVqqfxisUHf05jSlXxxv6ZKD0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54928 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54927 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54930 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54932 - "POST /v1/ambulances/amb-108-01/offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54934 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54936 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54938 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54940 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54942 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54944 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54946 - "POST /v1/crew/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54948 - "POST /v1/ambulances/amb-108-01/offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54950 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54952 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54954 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54956 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54958 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54960 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54962 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54964 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54966 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54968 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54969 - "GET /v1/ambulances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54970 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54971 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=1" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54972 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=2" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54973 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=3" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54974 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=4" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54975 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=5" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54976 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=6" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54977 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=7" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54978 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=8" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54979 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=9" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54980 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=10" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54981 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=11" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54982 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=12" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54983 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=13" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54984 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=14" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54985 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=15" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54986 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=16" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54987 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=17" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54988 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=18" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54989 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=19" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54990 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=20" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54991 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54992 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=22" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54993 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=23" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54994 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=24" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54995 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=25" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54996 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=26" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54997 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=27" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54998 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=28" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54999 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=29" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55000 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=30" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55001 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=31" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55002 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=32" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55003 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=33" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55004 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=34" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55005 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=35" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55006 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=36" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55007 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=37" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55008 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=38" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55009 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=39" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55010 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=40" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55011 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=41" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55012 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=42" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55013 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=43" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55014 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=44" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55015 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=45" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55016 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=46" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55017 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=47" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55018 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=48" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55019 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=49" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54969 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54755 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54757 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54759 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54762 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54763 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54765 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54767 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54769 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54771 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54773 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54777 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54779 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54714 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54715 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54717 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54719 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54721 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54723 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54725 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54727 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54729 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54731 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54782 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54784 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54733 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54786 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54788 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54735 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54790 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54792 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54794 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54737 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54796 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54800 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54739 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54803 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54804 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54807 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54809 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54812 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54741 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54814 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54743 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54816 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54745 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54747 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54749 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54751 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54753 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54716 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54718 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54720 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54722 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54724 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54726 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54728 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54730 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54732 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54734 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54736 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54738 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54740 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54742 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54744 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54746 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54748 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54750 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54752 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54969 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54714 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54818 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54820 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54823 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54825 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54969 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54835 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54837 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54840 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUwLCJleHAiOjE3OTcxMDE4NTB9._pUe_qJ2ylVUXz8e_mUHDcjhzRLXMxgYnLUbWbOchCU" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54845 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54841 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56367 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56368 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56370 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56372 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56375 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=8&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0NjUwLCJleHAiOjE3OTcxMDE4NTB9._pUe_qJ2ylVUXz8e_mUHDcjhzRLXMxgYnLUbWbOchCU" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56378 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56376 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50851 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50852 - "GET /v1/admin/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50851 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50852 - "PUT /v1/sim/hour HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50851 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50852 - "POST /v1/sim/speed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50859 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50861 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50863 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50865 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50866 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50870 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50871 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50876 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.LXQJLMvxhOSEGqR14C08QlfmzKlN1rnipF2amWWpDWs" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50885 - "WebSocket /ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.RuKPNy_Dj7WbmYWF0faRQn5rAWYDkn-g5HZYSupYVyE" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50875 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50878 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50877 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50884 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50886 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50889 - "GET /v1/crew/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50888 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50890 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     Started server process [21708]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T17:02:33.030118+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":9}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51050 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51052 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51054 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51056 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51058 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.LXQJLMvxhOSEGqR14C08QlfmzKlN1rnipF2amWWpDWs" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51062 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51060 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51064 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51066 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51068 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51070 - "WebSocket /ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.RuKPNy_Dj7WbmYWF0faRQn5rAWYDkn-g5HZYSupYVyE" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51073 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51076 - "GET /v1/crew/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51074 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51077 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51078 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51080 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51082 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51077 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:51084 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51088 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=7&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.LXQJLMvxhOSEGqR14C08QlfmzKlN1rnipF2amWWpDWs" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51090 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51089 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51092 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51094 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51096 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51098 - "POST /v1/chaos/second_emergency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51102 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51104 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51106 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51101 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:51108 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51110 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51112 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51114 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51117 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51118 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51121 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51122 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51124 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51126 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51128 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51130 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51132 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51134 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51136 - "POST /v1/chaos/hospital_b_cath_unavailable HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51138 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51140 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51142 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51144 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51146 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51148 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51150 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51152 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51154 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51156 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51158 - "WebSocket /ws?role=crew&format=bus&since_seq=22&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.RuKPNy_Dj7WbmYWF0faRQn5rAWYDkn-g5HZYSupYVyE" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51162 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51161 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51164 - "GET /v1/crew/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51166 - "POST /v1/ambulances/amb-108-01/offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51168 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51170 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51173 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51174 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51176 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51178 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51180 - "POST /v1/crew/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51182 - "POST /v1/ambulances/amb-108-01/offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51184 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51186 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51188 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51190 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51192 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51194 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51196 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51198 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51200 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51202 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51203 - "GET /v1/ambulances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51204 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51205 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=1" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51206 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=2" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51207 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=3" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51208 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=4" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51209 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=5" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51210 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=6" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51211 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=7" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51212 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=8" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51213 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=9" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51214 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=10" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51215 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=11" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51216 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=12" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51217 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=13" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51218 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=14" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51219 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=15" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51220 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=16" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51221 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=17" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51222 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=18" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51223 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=19" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51224 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=20" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51225 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51226 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=22" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51227 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=23" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51228 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=24" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51229 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=25" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51230 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=26" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51231 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=27" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51232 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=28" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51233 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=29" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51234 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=30" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51235 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=31" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51236 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=32" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51237 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=33" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51238 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=34" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51239 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=35" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51240 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=36" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51241 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=37" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51242 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=38" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51243 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=39" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51244 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=40" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51245 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=41" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51246 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=42" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51247 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=43" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51248 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=44" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51249 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=45" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51250 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=46" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51251 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=47" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51252 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=48" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51253 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=49" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51203 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51295 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51297 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51299 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51301 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51303 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51305 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51254 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51307 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51309 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51311 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51313 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51315 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51255 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51257 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51259 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51261 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51263 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51265 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51267 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51269 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51273 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51271 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51274 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51275 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51277 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51279 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51281 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51283 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51285 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51287 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51289 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51291 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51293 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51256 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51258 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51260 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51262 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51264 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51266 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51268 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51270 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51272 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51276 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51278 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51280 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51282 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51284 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51286 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51288 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51290 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51292 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51203 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51317 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51319 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51321 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51323 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51203 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51325 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51327 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51329 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51331 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51333 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.LXQJLMvxhOSEGqR14C08QlfmzKlN1rnipF2amWWpDWs" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51335 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51337 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51339 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51341 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51344 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=8&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0ODU3LCJleHAiOjE3OTcxMDIwNTd9.LXQJLMvxhOSEGqR14C08QlfmzKlN1rnipF2amWWpDWs" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51347 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51345 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51350 - "GET /v1/admin/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51350 - "PUT /v1/sim/hour HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51350 - "POST /v1/sim/speed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51357 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51359 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51361 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51363 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51365 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51366 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51367 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51368 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51371 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51372 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51374 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51379 - "WebSocket /ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.DWuLoKTN6m0028BHNDwzCZLADGVjEyA0x5ckJmwdcNE" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51382 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51384 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51386 - "GET /v1/crew/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51385 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51387 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     Started server process [4852]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T17:03:39.719250+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":9}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51479 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51481 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51483 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51485 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51488 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51491 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51489 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51493 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51495 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51497 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51499 - "WebSocket /ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.DWuLoKTN6m0028BHNDwzCZLADGVjEyA0x5ckJmwdcNE" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51501 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51503 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51505 - "GET /v1/crew/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51506 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51507 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51509 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51511 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51506 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:51513 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51515 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=7&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51519 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51517 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51521 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51523 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51525 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51527 - "POST /v1/chaos/second_emergency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51529 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51531 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51533 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51535 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51537 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:51539 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51541 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51543 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51545 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51547 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51549 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51551 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51553 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51555 - "POST /v1/cases/case-cardiac-second/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51557 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51559 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51561 - "POST /v1/chaos/hospital_b_cath_unavailable HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51563 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51565 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51567 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51569 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51571 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51573 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51575 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51577 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51579 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51581 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51583 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51585 - "WebSocket /ws?role=crew&format=bus&since_seq=22&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.DWuLoKTN6m0028BHNDwzCZLADGVjEyA0x5ckJmwdcNE" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51589 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51588 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51591 - "GET /v1/crew/bundle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51593 - "POST /v1/ambulances/amb-108-01/offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51595 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51597 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51599 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51601 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51603 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51606 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51608 - "POST /v1/crew/sync HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51610 - "POST /v1/ambulances/amb-108-01/offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51612 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51615 - "GET /v1/crew/bundle HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51616 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51618 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51620 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51622 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51624 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51628 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51630 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51506 - "GET /v1/ambulances HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51631 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51632 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=1" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51633 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=2" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51634 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=3" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51635 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=4" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51636 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=5" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51637 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=6" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51638 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=7" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51639 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=8" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51640 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=9" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51641 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=10" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51642 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=11" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51643 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=12" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51644 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=13" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51645 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=14" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51646 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=15" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51647 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=16" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51648 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=17" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51649 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=18" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51650 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=19" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51651 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=20" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51652 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51653 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=22" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51654 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=23" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51655 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=24" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51656 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=25" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51657 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=26" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51658 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=27" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51659 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=28" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51660 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=29" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51661 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=30" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51662 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=31" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51663 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=32" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51664 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=33" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51665 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=34" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51666 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=35" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51667 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=36" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51668 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=37" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51669 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=38" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51670 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=39" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51671 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=40" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51672 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=41" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51673 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=42" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51674 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=43" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51675 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=44" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51676 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=45" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51677 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=46" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51678 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=47" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51679 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=48" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51680 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&client=49" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51506 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51722 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51724 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51726 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51729 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51730 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51732 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51682 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51683 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51685 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51687 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51689 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51691 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51693 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51695 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51697 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51699 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51701 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51703 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51705 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51707 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51709 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51711 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51713 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51715 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51717 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51719 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51721 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51684 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51686 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51688 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51690 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51692 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51694 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51698 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51700 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51702 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51704 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51706 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51708 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51710 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51712 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51714 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51716 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51718 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51720 - "PUT /v1/weather HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51506 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51734 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51736 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51738 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51740 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51506 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51742 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51744 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51746 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51748 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51750 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51752 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51754 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51755 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51757 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51759 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51762 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=8&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51765 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51763 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51767 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51768 - "GET /v1/admin/stats HTTP/1.1" 200 OK

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Body, Request
 from pydantic import BaseModel, Field
 
 from app.deps import get_container
@@ -19,6 +19,11 @@ class PositionUpdateRequest(BaseModel):
     bearing: float = Field(default=0.0, ge=0.0, le=360.0)
     speed_kmh: float = Field(default=24.0, ge=0.0, le=120.0)
     progress: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class AmbulanceOfflineRequest(BaseModel):
+    offline: bool | None = None
+    mode: Literal["offline", "tunnel"] | None = None
 
 
 @router.get("", summary="List active and idle ambulances with connectivity status")
@@ -93,17 +98,37 @@ async def update_ambulance_position(
     }
 
 
-@router.post("/{ambulance_id}/offline", summary="Toggle tunnel connectivity loss for an ambulance")
-async def toggle_ambulance_offline(ambulance_id: str, request: Request) -> dict[str, Any]:
+@router.post(
+    "/{ambulance_id}/offline",
+    summary="Set or toggle tunnel connectivity loss idempotently",
+)
+async def toggle_ambulance_offline(
+    ambulance_id: str,
+    request: Request,
+    body: AmbulanceOfflineRequest | None = Body(default=None),
+) -> dict[str, Any]:
     container = get_container(request)
     w = container.world
     amb = w.ambulances.get(ambulance_id)
     if amb is None:
         raise AuraError(status=404, title="Ambulance not found", detail=ambulance_id)
 
-    amb.offline_mode = not amb.offline_mode
+    desired = (
+        (not amb.offline_mode)
+        if (body is None or body.offline is None)
+        else bool(body.offline)
+    )
+    if amb.offline_mode == desired:
+        return {
+            "request_id": getattr(request.state, "request_id", None),
+            "sim_ts": w.clock.now_min(),
+            "provenance": Provenance.SIMULATED.value,
+            "ambulance": amb.model_dump(mode="json", by_alias=False),
+        }
+
+    amb.offline_mode = desired
     if amb.offline_mode:
-        amb.connectivity = "tunnel"
+        amb.connectivity = body.mode if (body and body.mode) else "tunnel"
         amb.extrapolated = True
         amb.queued_sync_count += 3
         w.sms_outbox.append(

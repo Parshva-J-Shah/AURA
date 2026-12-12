@@ -112,7 +112,7 @@ class AuraConnectionManager {
       const simSnap = await auraClient.getSimState();
       const syncPayload = simSnap.syncable_state?.payload as Record<string, unknown> | undefined;
       if (syncPayload) {
-        useSimStore.getState().hydrateFromSync(syncPayload);
+        useSimStore.getState().hydrateFromSync(syncPayload, { preserveSelection: manual });
       }
       if (simSnap.weather_mode) {
         useUiStore.getState().setWeatherMode(toUiWeatherMode(simSnap.weather_mode));
@@ -230,7 +230,7 @@ class AuraConnectionManager {
           const snap = await auraClient.getSimState();
           const payload = snap.syncable_state?.payload as Record<string, unknown> | undefined;
           if (payload) {
-            useSimStore.getState().hydrateFromSync(payload);
+            useSimStore.getState().hydrateFromSync(payload, { preserveSelection: true });
           }
           bus.setLastSeq(snap.events_count);
           useConnectionStore.getState().setMeta({
@@ -251,7 +251,7 @@ class AuraConnectionManager {
 
     this.wsUnsub = bus.subscribe((ev) => {
       if (ev.type === 'STATE_SYNC' && ev.payload && typeof ev.payload === 'object') {
-        useSimStore.getState().hydrateFromSync(ev.payload as Record<string, unknown>);
+        useSimStore.getState().hydrateFromSync(ev.payload as Record<string, unknown>, { preserveSelection: true });
       }
     });
     this.wsBus = bus;

@@ -1,0 +1,27 @@
+[2026-12-12T17:03:21.159Z][command][error] WebSocket connection to 'ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.167Z][crew][error] WebSocket connection to 'ws://localhost:4173/ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.DWuLoKTN6m0028BHNDwzCZLADGVjEyA0x5ckJmwdcNE' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.184Z][command][error] WebSocket connection to 'ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.184Z][crew][error] WebSocket connection to 'ws://localhost:4173/ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.DWuLoKTN6m0028BHNDwzCZLADGVjEyA0x5ckJmwdcNE' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.226Z][command][error] WebSocket connection to 'ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.226Z][crew][error] WebSocket connection to 'ws://localhost:4173/ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.DWuLoKTN6m0028BHNDwzCZLADGVjEyA0x5ckJmwdcNE' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.227Z][command][error] WebSocket connection to 'ws://localhost:4173/ws?role=dispatcher&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.15MT9MpWpuoHqt3cPHKWe_93VzwxPYb6aD2v-deX8Zk' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.227Z][crew][error] WebSocket connection to 'ws://localhost:4173/ws?role=crew&format=bus&since_seq=9&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItY3JldyIsInJvbGUiOiJjcmV3IiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk0OTg2LCJleHAiOjE3OTcxMDIxODZ9.DWuLoKTN6m0028BHNDwzCZLADGVjEyA0x5ckJmwdcNE' failed: Connection closed before receiving a handshake response
+[2026-12-12T17:03:21.227Z][command][error] Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+[2026-12-12T17:03:21.227Z][crew][error] Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+[2026-12-12T17:03:21.227Z][crew][error] Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+[2026-12-12T17:03:47.588Z][command][error] Failed to load resource: the server responded with a status of 409 (Conflict)
+[2026-12-12T17:03:54.104Z][command][error] AbortError: signal is aborted without reason
+    at $n._remove (http://localhost:4173/assets/maplibre-CxWQreF1.js:5:384341)
+    at C.Map._updateStyle (http://localhost:4173/assets/maplibre-CxWQreF1.js:580:202412)
+    at C.Map.setStyle (http://localhost:4173/assets/maplibre-CxWQreF1.js:580:201938)
+    at http://localhost:4173/assets/CityMap3D-Ck_UWyIx.js:26:22622
+    at Sl (http://localhost:4173/assets/react-vendor-BoK7b0D7.js:32:24164)
+    at en (http://localhost:4173/assets/react-vendor-BoK7b0D7.js:32:42063)
+    at http://localhost:4173/assets/react-vendor-BoK7b0D7.js:32:40418
+    at E (http://localhost:4173/assets/react-vendor-BoK7b0D7.js:17:1562)
+    at MessagePort.mn (http://localhost:4173/assets/react-vendor-BoK7b0D7.js:17:1930)
+[2026-12-12T17:03:59.360Z][crew][error] Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+[2026-12-12T17:04:02.217Z][command][error] Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+[2026-12-12T17:04:02.218Z][command][warning] [AURA integration] Schema validation mismatch in /v1/cases/case-[CASE-TOKEN]/override:error
+[2026-12-12T17:04:02.633Z][command][error] Failed to load resource: the server responded with a status of 429 (Too Many Requests)
+[2026-12-12T17:04:02.634Z][command][warning] [AURA integration] Schema validation mismatch in /v1/cases/case-[CASE-TOKEN]/override:error

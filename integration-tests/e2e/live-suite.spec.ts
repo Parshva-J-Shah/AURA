@@ -269,4 +269,63 @@ test.describe('AURA Live Full-Stack E2E Suite (Section 9C)', () => {
       timeout: 10000,
     });
   });
+
+  test('11. S1-01/S1-02/S1-03 regressions: crew closure, non-duplicated data ages, and replay state reset', async ({
+    page,
+    request,
+  }) => {
+    // S1-02: Command Center cards must display true backend ages (40m / 9m) without duplicated "Last confirmed" text
+    await page.goto('/command');
+    await waitForLiveBadge(page);
+    await expect(page.getByText('Last confirmed 40m ago · crew report').first()).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('Last confirmed 9m ago · hospital reply').first()).toBeVisible({ timeout: 10000 });
+    const cmdText = await page.locator('main').innerText();
+    expect(cmdText.toLowerCase()).not.toContain('last confirmed 15m ago · last confirmed');
+
+    // S1-01: Crew Go Now -> Arrived: Ready OK must close case-demo-01 in backend and release holds
+    await page.goto('/crew');
+    await waitForLiveBadge(page);
+    await page.getByRole('button', { name: 'Go Now' }).click();
+    await expect(page.getByRole('button', { name: 'En Route' })).toBeVisible({ timeout: 8000 });
+
+    await expect
+      .poll(async () => {
+        const res = await request.get(`${BACKEND_URL}/v1/cases/case-demo-01`);
+        const json = (await res.json()) as { case: { state: string } };
+        return json.case.state;
+      })
+      .toBe('EN_ROUTE');
+
+    await page.getByRole('button', { name: 'Arrived: Ready OK' }).click();
+
+    await expect
+      .poll(async () => {
+        const res = await request.get(`${BACKEND_URL}/v1/cases/case-demo-01`);
+        const json = (await res.json()) as { case: { state: string } };
+        return json.case.state;
+      })
+      .toBe('CLOSED');
+
+    const holdsRes = await request.get(`${BACKEND_URL}/v1/holds?case_id=case-demo-01`);
+    const holdsJson = (await holdsRes.json()) as { holds: { status: string }[] };
+    expect(holdsJson.holds.some((h) => h.status === 'active')).toBe(false);
+
+    // S1-03: Replay -> Replay (matched) -> Reset -> Replay (new baseline, not stuck on Replay matched ✅)
+    await page.goto('/chaos');
+    await waitForLiveBadge(page);
+    const replayBtn = page.getByTestId('replay-hash-btn');
+    await replayBtn.click();
+    await expect(page.getByTestId('replay-status-banner')).toBeVisible({ timeout: 10000 });
+    await replayBtn.click();
+    await expect(page.getByTestId('replay-status-banner')).toContainText('Replay matched ✅', {
+      timeout: 10000,
+    });
+
+    await page.getByRole('button', { name: /^Reset Scenario$/i }).click();
+    await expect(page.getByTestId('replay-status-banner')).toBeHidden({ timeout: 10000 });
+
+    await replayBtn.click();
+    await expect(page.getByTestId('replay-status-banner')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByTestId('replay-status-banner')).toContainText('Baseline Replay Recorded');
+  });
 });

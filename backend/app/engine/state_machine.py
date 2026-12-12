@@ -8,7 +8,13 @@ ALLOWED_TRANSITIONS: dict[CaseState, frozenset[CaseState]] = {
     CaseState.ELIGIBILITY_FILTER: frozenset({CaseState.RANKED, CaseState.CANCELLED}),
     CaseState.RANKED: frozenset({CaseState.ALERTED, CaseState.CANCELLED}),
     CaseState.ALERTED: frozenset(
-        {CaseState.AWAITING_REPLY, CaseState.EN_ROUTE, CaseState.DIVERTED, CaseState.CANCELLED}
+        {
+            CaseState.AWAITING_REPLY,
+            CaseState.EN_ROUTE,
+            CaseState.DIVERTED,
+            CaseState.ARRIVED,
+            CaseState.CANCELLED,
+        }
     ),
     CaseState.AWAITING_REPLY: frozenset(
         {

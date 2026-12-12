@@ -332,6 +332,7 @@ class SoftHoldModel(BaseModel):
     created_at_min: float = Field(alias="createdAtMin")
     expires_at_min: float = Field(alias="expiresAtMin")
     status: SoftHoldStatus = SoftHoldStatus.ACTIVE
+    override: bool = False
     released_reason: str | None = Field(default=None, alias="releasedReason")
     provenance: Provenance = Provenance.SIMULATED
 
