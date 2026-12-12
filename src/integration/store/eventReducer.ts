@@ -232,12 +232,15 @@ export function applyBackendEnvelope(env: EventEnvelope): void {
   }
 
   if (type === 'weather.changed') {
-    if (typeof payload.weather_mode === 'string') {
-      useUiStore.getState().setWeatherMode(toUiWeatherMode(payload.weather_mode));
-    }
-    if (typeof payload.rainfall_mm_hr === 'number') {
-      useUiStore.getState().setRainfallMmHr(payload.rainfall_mm_hr);
-    }
+    const nextMode =
+      typeof payload.weather_mode === 'string'
+        ? toUiWeatherMode(payload.weather_mode)
+        : useUiStore.getState().weatherMode;
+    const nextRain =
+      typeof payload.rainfall_mm_hr === 'number'
+        ? payload.rainfall_mm_hr
+        : useUiStore.getState().rainfallMmHr;
+    useUiStore.setState({ weatherMode: nextMode, rainfallMmHr: nextRain });
     scheduleSyncAndRecommend(env.case_id ?? sim.selectedCaseId);
     return;
   }

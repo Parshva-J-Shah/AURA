@@ -24,6 +24,7 @@ import { ConfidenceChip } from '../../components/ui/ConfidenceChip';
 import { ExplainPanel } from '../../components/ui/ExplainPanel';
 import { HoldConflictBanner } from '../../components/ui/HoldConflictBanner';
 import { SimChip } from '../../components/ui/SimChip';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
 import { useWeather } from '../../components/weather/WeatherProvider';
 
 const MUMBAI_ORIGINS: { name: string; lat: number; lng: number }[] = [
@@ -58,6 +59,7 @@ export const CommandCenterPage: React.FC = () => {
 
   const selectCase = useSimStore((s) => s.selectCase);
   const selectHospital = useSimStore((s) => s.selectHospital);
+  const causeGroups = useLiveReadStore((s) => s.causeGroups);
   const setHourOfDay = useSimStore((s) => s.setHourOfDay);
   const overridePrimaryHospital = useSimStore((s) => s.overridePrimaryHospital);
   const activateBackupHospital = useSimStore((s) => s.activateBackupHospital);
@@ -599,7 +601,20 @@ export const CommandCenterPage: React.FC = () => {
               <Sparkles className="w-4 h-4 text-pulse" />
               <span>Case Event Timeline</span>
             </h2>
-            <span className="font-mono text-[10px] text-muted">{activeCase?.tokenId}</span>
+            <div className="flex items-center gap-1.5">
+              {Object.values(causeGroups)
+                .slice(-2)
+                .map((cg) => (
+                  <span
+                    key={cg.causeId}
+                    className="px-1.5 py-0.5 rounded bg-pulse/10 text-pulse font-mono text-[9px]"
+                    title={`${cg.events.map((e) => e.type).join(' → ')}`}
+                  >
+                    {cg.events.length}× {cg.causeId.slice(0, 10)}
+                  </span>
+                ))}
+              <span className="font-mono text-[10px] text-muted">{activeCase?.tokenId}</span>
+            </div>
           </div>
           <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
             {(activeCase?.timeline ?? []).map((ev) => (

@@ -35,6 +35,8 @@ import { ToastLayer } from '../components/ui/ToastLayer';
 import { LivingBackground } from '../components/weather/LivingBackground';
 import { MonsoonBanner } from '../components/weather/MonsoonBanner';
 import { useSimStore } from '../engine/store';
+import { useConnectionStore } from '../integration/connection/connectionStore';
+import { liveCommands } from '../integration/commands/liveCommands';
 import { useDemoStore } from '../components/demo/demoStore';
 import { CommandPalette } from './CommandPalette';
 import { useSearchParams } from 'react-router-dom';
@@ -141,11 +143,23 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             >
               {WEATHER_OPTIONS.map((opt) => {
                 const active = weatherMode === opt.mode;
+                const defaultRainByMode: Record<WeatherMode, number> = {
+                  clear: 0,
+                  overcast: 8,
+                  heavyRain: 58,
+                  floodAlert: 86,
+                };
                 return (
                   <button
                     key={opt.mode}
                     type="button"
-                    onClick={() => setWeatherMode(opt.mode)}
+                    onClick={() => {
+                      if (useConnectionStore.getState().isLiveBackend) {
+                        void liveCommands.setWeather(opt.mode, defaultRainByMode[opt.mode]);
+                      } else {
+                        setWeatherMode(opt.mode);
+                      }
+                    }}
                     title={t(`controls.weather.${opt.key}`)}
                     aria-pressed={active}
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium transition-all min-h-[30px] ${
@@ -169,7 +183,17 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                   min={0}
                   max={100}
                   value={rainfallMmHr}
-                  onChange={(e) => setRainfallMmHr(Number(e.target.value))}
+                  onChange={(e) => {
+                    const mm = Number(e.target.value);
+                    if (useConnectionStore.getState().isLiveBackend) {
+                      const modeForRain: WeatherMode =
+                        mm >= 70 ? 'floodAlert' : mm >= 35 ? 'heavyRain' : mm >= 5 ? 'overcast' : 'clear';
+                      useUiStore.setState({ rainfallMmHr: mm });
+                      void liveCommands.setWeather(modeForRain, mm);
+                    } else {
+                      setRainfallMmHr(mm);
+                    }
+                  }}
                   aria-label={t('controls.weather.rainfall')}
                   className="w-12 accent-[var(--flood)] cursor-pointer"
                 />

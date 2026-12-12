@@ -28,8 +28,8 @@ function handleApiFailure(err: unknown, contextLabel: string, holdContext?: { ho
     const mapped = mapHoldConflict409(err.conflictPayload, holdContext);
     useLiveReadStore.getState().setLastConflict409(mapped);
     const localized = translateBackendReason(
-      err.problem?.reason_code ?? 'HOLD_SLOT_CONFLICT',
-      err.problem?.reason_params,
+      err.conflictPayload.reason_code ?? err.problem?.reason_code ?? 'HOLD_SLOT_CONFLICT',
+      err.conflictPayload.reason_params ?? err.problem?.reason_params,
       mapped.reason,
     );
     pushToast('Soft-Hold Slot Conflict (409)', localized, 'critical');
@@ -315,6 +315,72 @@ export const liveCommands = {
       await syncSnapshotAndEval();
     } catch (err) {
       handleApiFailure(err, 'Assumptions Update');
+    }
+  },
+
+  async setWeather(weatherMode: string, rainfallMmHr: number): Promise<void> {
+    try {
+      await auraClient.updateWeather({
+        weather_mode: weatherMode,
+        rainfall_mm_hr: rainfallMmHr,
+      });
+      await syncSnapshotAndEval();
+    } catch (err) {
+      handleApiFailure(err, 'Weather Update');
+    }
+  },
+
+  async setSimSpeed(speed: number): Promise<void> {
+    try {
+      await auraClient.setSimSpeed(speed);
+      await syncSnapshotAndEval();
+    } catch (err) {
+      handleApiFailure(err, 'Sim Speed');
+    }
+  },
+
+  async setSimPaused(paused: boolean): Promise<void> {
+    try {
+      await auraClient.setSimPause(paused);
+    } catch (err) {
+      handleApiFailure(err, 'Sim Pause');
+    }
+  },
+
+  async loadScenario(scenarioId: string): Promise<void> {
+    try {
+      useLiveReadStore.getState().setLastConflict409(null);
+      const res = await auraClient.loadScenario(scenarioId);
+      useConnectionStore.getState().setMeta({ seed: res.seed, chainTip: res.chain_tip });
+      await syncSnapshotAndEval('case-demo-01');
+      pushToast('Scenario Loaded', `${scenarioId} (seed ${res.seed})`, 'info');
+    } catch (err) {
+      handleApiFailure(err, 'Load Scenario');
+    }
+  },
+
+  async replayDeterministic(): Promise<{ matched: boolean | null; chainTip: string; seed: number } | null> {
+    const seed = useConnectionStore.getState().seed ?? useSimStore.getState().assumptions.seed;
+    try {
+      useLiveReadStore.getState().setLastConflict409(null);
+      const res = await auraClient.replaySim(seed);
+      useLiveReadStore.getState().setReplayStatus({
+        seed: res.seed,
+        chainTip: res.chain_tip,
+        previousChainTip: res.previous_chain_tip ?? null,
+        matched: res.matched ?? null,
+      });
+      useConnectionStore.getState().setMeta({ seed: res.seed, chainTip: res.chain_tip });
+      await syncSnapshotAndEval('case-demo-01');
+      pushToast(
+        res.matched === true ? 'Replay matched ✅' : res.matched === false ? 'Replay differs ⚠️' : 'Baseline Hash Recorded',
+        `Seed ${res.seed} · Tip ${res.chain_tip.slice(0, 12)}`,
+        res.matched === false ? 'warn' : 'success',
+      );
+      return { matched: res.matched ?? null, chainTip: res.chain_tip, seed: res.seed };
+    } catch (err) {
+      handleApiFailure(err, 'Replay');
+      return null;
     }
   },
 };

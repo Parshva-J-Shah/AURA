@@ -227,6 +227,8 @@ export const HoldConflictPayloadSchema = z.object({
   request_id: z.string().nullable().optional(),
   sim_ts: z.number().optional(),
   provenance: ProvenanceSchema.default('derived'),
+  reason_code: z.string().nullable().optional(),
+  reason_params: z.record(z.string(), z.unknown()).optional(),
   reason: z.string(),
   conflict: z.boolean().default(true),
   override_allowed: z.boolean().default(true),
