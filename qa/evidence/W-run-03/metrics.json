@@ -1,0 +1,42 @@
+{
+  "runIdx": 3,
+  "checks": {
+    "W1": {
+      "ok": true,
+      "firstReconnectingMs": 14383.8,
+      "toFallbackSimMs": 14391,
+      "crewGoFeedbackMs": 942.1
+    },
+    "W2": {
+      "ok": true,
+      "stayedFallbackWithoutClick": true
+    },
+    "W4": {
+      "ok": true,
+      "conflictBannerText": "Soft-Hold Slot Conflict (409)\n\nSlot conflict: hosp-b has 0 free cathLab slots remaining.\n\nSwitch → Hospital C (33.0m)\nSw",
+      "switchedToC": true
+    },
+    "W5": {
+      "ok": true,
+      "ambW5Online": true
+    },
+    "W6": {
+      "ok": true,
+      "clientCount": 50,
+      "deliveredCount": 50,
+      "fanoutP50Ms": 19.03,
+      "fanoutMaxMs": 26.24,
+      "burstRequests": 40,
+      "burstElapsedMs": 2540.7
+    },
+    "W7": {
+      "ok": true,
+      "badgeAfterDrop": "🧪 Local simulation"
+    },
+    "W8": {
+      "ok": true,
+      "sawIdemHeader": true,
+      "injectedAttempt": 2
+    }
+  }
+}

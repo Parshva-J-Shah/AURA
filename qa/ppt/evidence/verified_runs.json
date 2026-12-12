@@ -1,0 +1,522 @@
+{
+  "goldenBaseline": {
+    "seed": 202604,
+    "ranked": [
+      {
+        "rank": 1,
+        "distance_rank": 2,
+        "hospital_id": "hosp-b",
+        "short_label": "Hospital B",
+        "eligible": true,
+        "readiness_score": 92,
+        "p_ready": 0.92,
+        "confidence": 0.79,
+        "confidence_band": "high",
+        "age_label": "last confirmed 4 min ago · hospital reply (SIM)",
+        "responsiveness": "pending",
+        "eta_range_min": [
+          22,
+          30
+        ],
+        "eta_mid_min": 26,
+        "expected_time_min": 42.2
+      },
+      {
+        "rank": 2,
+        "distance_rank": 1,
+        "hospital_id": "hosp-a",
+        "short_label": "Hospital A",
+        "eligible": true,
+        "readiness_score": 37,
+        "p_ready": 0.37,
+        "confidence": 0.13,
+        "confidence_band": "low",
+        "age_label": "last confirmed 40 min ago · crew report (SIM)",
+        "responsiveness": "pending",
+        "eta_range_min": [
+          12,
+          18
+        ],
+        "eta_mid_min": 15,
+        "expected_time_min": 50.8
+      },
+      {
+        "rank": 3,
+        "distance_rank": 3,
+        "hospital_id": "hosp-c",
+        "short_label": "Hospital C",
+        "eligible": true,
+        "readiness_score": 80,
+        "p_ready": 0.8,
+        "confidence": 0.67,
+        "confidence_band": "medium",
+        "age_label": "last confirmed 9 min ago · hospital reply (SIM)",
+        "responsiveness": "pending",
+        "eta_range_min": [
+          26,
+          38
+        ],
+        "eta_mid_min": 32,
+        "expected_time_min": 53
+      }
+    ],
+    "marginToNextBestMin": 8.6,
+    "timeSavedVsNearestMin": 8.6,
+    "formula": "E[T_h] = ETA_h + (1 - p_ready_h) * D_h + W_h",
+    "substitutedMath": "26.0 + (1 - 0.92) * 15.0 + 15.0 = 42.2 min"
+  },
+  "hindmataFlooded": {
+    "seed": 202604,
+    "ranked": [
+      {
+        "rank": 1,
+        "distance_rank": 3,
+        "hospital_id": "hosp-b",
+        "short_label": "Hospital B",
+        "eligible": true,
+        "readiness_score": 92,
+        "p_ready": 0.92,
+        "confidence": 0.79,
+        "confidence_band": "high",
+        "age_label": "last confirmed 4 min ago · hospital reply (SIM)",
+        "responsiveness": "pending",
+        "eta_range_min": [
+          29,
+          40
+        ],
+        "eta_mid_min": 33,
+        "expected_time_min": 49.2
+      },
+      {
+        "rank": 2,
+        "distance_rank": 1,
+        "hospital_id": "hosp-a",
+        "short_label": "Hospital A",
+        "eligible": true,
+        "readiness_score": 37,
+        "p_ready": 0.37,
+        "confidence": 0.13,
+        "confidence_band": "low",
+        "age_label": "last confirmed 40 min ago · crew report (SIM)",
+        "responsiveness": "pending",
+        "eta_range_min": [
+          12,
+          18
+        ],
+        "eta_mid_min": 15,
+        "expected_time_min": 50.8
+      },
+      {
+        "rank": 3,
+        "distance_rank": 2,
+        "hospital_id": "hosp-c",
+        "short_label": "Hospital C",
+        "eligible": true,
+        "readiness_score": 80,
+        "p_ready": 0.8,
+        "confidence": 0.67,
+        "confidence_band": "medium",
+        "age_label": "last confirmed 9 min ago · hospital reply (SIM)",
+        "responsiveness": "pending",
+        "eta_range_min": [
+          26,
+          38
+        ],
+        "eta_mid_min": 32,
+        "expected_time_min": 53
+      }
+    ],
+    "marginToNextBestMin": 1.6,
+    "timeSavedVsNearestMin": 1.6,
+    "substitutedMath": "33.0 + (1 - 0.92) * 15.0 + 15.0 = 49.2 min"
+  },
+  "benchmark1000": {
+    "seed": 202604,
+    "totalCases": 1000,
+    "auraWon": true,
+    "auraDeltaVsNearestMin": 13,
+    "policies": [
+      {
+        "policy": "nearest",
+        "label": "Nearest Hospital",
+        "meanTimeMin": 54.3,
+        "p90TimeMin": 78.5,
+        "redirectSharePct": 45.7,
+        "bedConflicts": 175
+      },
+      {
+        "policy": "nearest_check",
+        "label": "Nearest + Stale Check",
+        "meanTimeMin": 49.9,
+        "p90TimeMin": 72.6,
+        "redirectSharePct": 32.9,
+        "bedConflicts": 174
+      },
+      {
+        "policy": "aura",
+        "label": "AURA (Full Stack)",
+        "meanTimeMin": 41.3,
+        "p90TimeMin": 55.3,
+        "redirectSharePct": 24.8,
+        "bedConflicts": 75
+      }
+    ],
+    "coverageStress": [
+      {
+        "coveragePct": 0,
+        "nearestMeanMin": 54.9,
+        "nearestCheckMeanMin": 50.2,
+        "auraMeanMin": 41.1
+      },
+      {
+        "coveragePct": 30,
+        "nearestMeanMin": 55.6,
+        "nearestCheckMeanMin": 51.2,
+        "auraMeanMin": 41.8
+      },
+      {
+        "coveragePct": 70,
+        "nearestMeanMin": 52.4,
+        "nearestCheckMeanMin": 48.2,
+        "auraMeanMin": 41
+      }
+    ],
+    "ablation": [
+      {
+        "label": "Full AURA",
+        "meanTimeMin": 41.3,
+        "deltaMin": 0
+      },
+      {
+        "label": "- Twin-Lock Backup",
+        "meanTimeMin": 42.9,
+        "deltaMin": 1.6
+      },
+      {
+        "label": "- Soft-Hold Mesh",
+        "meanTimeMin": 42,
+        "deltaMin": 0.7
+      },
+      {
+        "label": "- Readiness Decay",
+        "meanTimeMin": 45.4,
+        "deltaMin": 4.1
+      },
+      {
+        "label": "- Expected-Delay Router",
+        "meanTimeMin": 45.5,
+        "deltaMin": 4.2
+      }
+    ],
+    "byCityState": [
+      {
+        "cityState": "off-peak",
+        "nearestMean": 43.7,
+        "nearestCheckMean": 38.5,
+        "auraMean": 29.7
+      },
+      {
+        "cityState": "rush",
+        "nearestMean": 56.8,
+        "nearestCheckMean": 52.5,
+        "auraMean": 43.5
+      },
+      {
+        "cityState": "monsoon",
+        "nearestMean": 62.2,
+        "nearestCheckMean": 58.4,
+        "auraMean": 50.5
+      }
+    ],
+    "generatorAssumptions": {
+      "arrival_hour_distribution": "off-peak 00-06h, rush 17-20h, monsoon 16-20h (uniform per bin)",
+      "condition_mix": "Uniform across stroke, cardiac, trauma, obstetric, breathing",
+      "hospital_state_distribution": "True readiness 0.84 (live) vs 0.62 (stale) prior to slot contention",
+      "provenance": "simulated"
+    }
+  },
+  "benchmarkAdverse": {
+    "seed": 202604,
+    "totalCases": 200,
+    "auraWon": false,
+    "auraDeltaVsNearestMin": -0.9,
+    "policies": [
+      {
+        "policy": "nearest",
+        "label": "Nearest Hospital",
+        "meanTimeMin": 60.8,
+        "p90TimeMin": 79.5,
+        "redirectSharePct": 65.5,
+        "bedConflicts": 37
+      },
+      {
+        "policy": "nearest_check",
+        "label": "Nearest + Stale Check",
+        "meanTimeMin": 53.8,
+        "p90TimeMin": 75.7,
+        "redirectSharePct": 47.2,
+        "bedConflicts": 41
+      },
+      {
+        "policy": "aura",
+        "label": "AURA (Full Stack)",
+        "meanTimeMin": 61.7,
+        "p90TimeMin": 75.2,
+        "redirectSharePct": 41,
+        "bedConflicts": 40
+      }
+    ]
+  },
+  "trustProvenance": {
+    "request_id": "req-b8fa5d9f4215",
+    "sim_ts": 100,
+    "provenance": "derived",
+    "global_notice": "Hospital capability/availability data in this prototype is simulated to a documented schema. Not live hospital data.",
+    "matrix": [
+      {
+        "dataset": "Mumbai Road Network & Hospital Locations (Map Pins)",
+        "source": "OpenStreetMap Overpass snapshot",
+        "provenance": "real"
+      },
+      {
+        "dataset": "Hospital & Ward Reference Metadata",
+        "source": "BMC / MCGM Open Data CSV snapshot",
+        "provenance": "real"
+      },
+      {
+        "dataset": "Flood-Prone Waterlogging Spots",
+        "source": "BMC chronic waterlogging list (approximate coordinates)",
+        "provenance": "real",
+        "penalty_weights_provenance": "assumption"
+      },
+      {
+        "dataset": "Hourly Traffic Congestion Multipliers",
+        "source": "TomTom Mumbai-calibrated assumption curve",
+        "provenance": "assumption"
+      },
+      {
+        "dataset": "Bed / Specialist / Equipment Readiness & Replies",
+        "source": "Simulated schema feed & responder personas",
+        "provenance": "simulated"
+      },
+      {
+        "dataset": "Ambulance GPS Positions & Benchmark Outcomes",
+        "source": "Simulated movement & Monte Carlo seeded runner",
+        "provenance": "simulated"
+      }
+    ],
+    "deliberately_excluded": [
+      "Real Hospital Information System (HIS) integration (published schema + stub only)",
+      "Deep-learning bed forecasting (no real training data; uses transparent decay rule)",
+      "Predictive ambulance staging (future work)",
+      "Production identity management (demo HS256 tokens only)"
+    ]
+  },
+  "trustPrivacy": {
+    "request_id": "req-c1bee64dfdd6",
+    "sim_ts": 100,
+    "provenance": "derived",
+    "alignment_statement": "Designed to align with principles of India's Digital Personal Data Protection Act, 2023 (data minimization, purpose limitation, pseudonymisation, retention expiry). All patient data in this prototype is synthetic.",
+    "tiers": [
+      {
+        "tier": 0,
+        "trigger": "Family link",
+        "fields": [
+          "destination_hospital",
+          "eta"
+        ]
+      },
+      {
+        "tier": 1,
+        "trigger": "~15 min out",
+        "fields": [
+          "condition_class",
+          "age_band"
+        ]
+      },
+      {
+        "tier": 2,
+        "trigger": "~5 min out",
+        "fields": [
+          "vitals_summary",
+          "playbook"
+        ]
+      },
+      {
+        "tier": 3,
+        "trigger": "At door",
+        "fields": [
+          "arrival_bay_handover_token"
+        ]
+      }
+    ],
+    "retention_hours": 24,
+    "no_pii_stored": [
+      "patient_name",
+      "phone_number",
+      "email",
+      "aadhaar"
+    ]
+  },
+  "kpisBaseline": {
+    "request_id": "req-2e07b81c9d9c",
+    "sim_ts": 100,
+    "provenance": "simulated",
+    "active_filters": {
+      "condition": null,
+      "city_state": null,
+      "hospital_label": null,
+      "flood_zone": null,
+      "coverage_pct": null,
+      "hour_min": null,
+      "hour_max": null,
+      "selected_case_ids": null
+    },
+    "matched_cases": 300,
+    "kpis": [
+      {
+        "id": "mean_time_to_treatment",
+        "label": "Mean time-to-treatment (SIM)",
+        "value": 41.7,
+        "unit": "min",
+        "baseline_value": 55,
+        "formula": "AVG(ETA_h + failover_detour + W_h)",
+        "source": "Benchmark + Engine Store",
+        "provenance": "simulated"
+      },
+      {
+        "id": "p90_time_to_treatment",
+        "label": "P90 time-to-treatment (SIM)",
+        "value": 55.4,
+        "unit": "min",
+        "formula": "PERCENTILE_CONT(0.90, T_aura)",
+        "source": "Benchmark Simulation",
+        "provenance": "simulated"
+      },
+      {
+        "id": "cases_redirected_pct",
+        "label": "Cases redirected % (SIM)",
+        "value": 24,
+        "unit": "%",
+        "formula": "COUNT(redirected_aura) / N * 100",
+        "source": "Benchmark Simulation",
+        "provenance": "simulated"
+      },
+      {
+        "id": "bed_conflicts_prevented",
+        "label": "Bed conflicts prevented (SIM)",
+        "value": 16,
+        "unit": "cases",
+        "formula": "COUNT(nearest_conflict AND NOT aura_conflict)",
+        "source": "Soft-Hold Mesh Engine",
+        "provenance": "simulated"
+      },
+      {
+        "id": "avg_pre_alert_lead_min",
+        "label": "Avg pre-alert lead time (SIM)",
+        "value": 23.4,
+        "unit": "min",
+        "formula": "AVG(ETA_mid - alert_offset)",
+        "source": "Pre-Alert Passport",
+        "provenance": "simulated"
+      },
+      {
+        "id": "mean_data_confidence",
+        "label": "Mean data confidence (SIM)",
+        "value": 54.9,
+        "unit": "%",
+        "formula": "AVG(100 * r * exp(-age / tau))",
+        "source": "Capability Twin",
+        "provenance": "derived"
+      },
+      {
+        "id": "live_feed_coverage_pct",
+        "label": "Live-feed hospital coverage (SIM)",
+        "value": 33.3,
+        "unit": "%",
+        "formula": "COUNT(feedStatus == 'live') / COUNT(hospitals) * 100",
+        "source": "Live Feed Simulator",
+        "provenance": "simulated"
+      },
+      {
+        "id": "flood_affected_reroutes",
+        "label": "Flood-affected reroutes (SIM)",
+        "value": 45,
+        "unit": "cases",
+        "formula": "COUNT(cityState == 'monsoon' AND nearest_diverted)",
+        "source": "Congestion + BMC Flood Spots",
+        "provenance": "simulated"
+      },
+      {
+        "id": "handshake_response_median_s",
+        "label": "Handshake response median (SIM)",
+        "value": 87,
+        "unit": "s",
+        "formula": "MEDIAN(replied_at - asked_at)",
+        "source": "Hospital Handshake Log",
+        "provenance": "simulated"
+      },
+      {
+        "id": "backup_activations",
+        "label": "Twin-Lock backup activations (SIM)",
+        "value": 72,
+        "unit": "cases",
+        "formula": "COUNT(backup_activated)",
+        "source": "Twin-Lock Failover Engine",
+        "provenance": "simulated"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "01_command_center_flood_pnr_explain.png",
+      "route": "/command",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "language": "en",
+      "steps": [
+        "Reset seed=202604 (ghatkopar-golden baseline)",
+        "Open /command at 1920x1080 dark theme in English",
+        "Click \"Hindmata flooded\" chaos trigger -> Flood Alert 86 mm/h, E[T]=49.2m, PNR active (1.6m margin), Explain Panel visible"
+      ]
+    },
+    {
+      "file": "02_hospital_console_accept_and_resources.png",
+      "actualFile": "02_hospital_console_accept_vs_resource.png",
+      "route": "/hospital",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "language": "en",
+      "steps": [
+        "Reset seed=202604 (Hospital B golden cardiac pre-alert)",
+        "Open /hospital at 1920x1080 dark theme in English",
+        "Click \"Accept\" on primary incoming pre-alert -> demonstrates Accept willingness separate from Resource Confirmation & Soft-Hold grid + Tiered Disclosure"
+      ]
+    },
+    {
+      "file": "03_benchmark_1000_cases_simulation.png",
+      "route": "/benchmark",
+      "viewport": "1920x1080",
+      "theme": "dark",
+      "language": "en",
+      "steps": [
+        "Reset seed=202604",
+        "Open /benchmark at 1920x1080 dark theme in English",
+        "Wait for automatic 1,000-case backend ProcessPool benchmark completion & ECharts rendering"
+      ]
+    }
+  ],
+  "finalAuditVerify": {
+    "request_id": "req-0a65e471a564",
+    "sim_ts": 100,
+    "provenance": "derived",
+    "degraded": false,
+    "ok": true,
+    "checked": 4,
+    "first_break_seq": null,
+    "expected_hash": null,
+    "actual_hash": null,
+    "chain_tip": "345fc4c8dee862c8a314fce7948e887900984e0b1920ce58515f5f5ef8166925",
+    "event_type": "audit.chain_verified"
+  }
+}

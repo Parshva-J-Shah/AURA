@@ -17,7 +17,11 @@ import { createInitialSimState } from './scenarios';
 import { SimBus, type EventBus } from './eventBus';
 import { rankHospitalsForCase, type RankedHospital } from './router';
 import { evaluateTwinLock, type TwinLockSelection } from './twinlock';
-import { releaseHoldsForCase, tryAcquireSoftHold } from './softhold';
+import {
+  releaseHoldsForCase,
+  releaseNonOverrideHoldsForHospitalResource,
+  tryAcquireSoftHold,
+} from './softhold';
 import { applyCrewArrivalFeedback, applyHospitalHandshake, applyResourceConfirmation } from './prealert';
 import { createAuditEntry } from './privacy';
 import type { ChaosEventId } from './chaos';
@@ -73,7 +77,7 @@ interface SimStoreState {
   triggerSilenceTimeout: (hospitalId: string, caseId?: string) => void;
   confirmHospitalResource: (hospitalId: string, resource: ResourceKey, available: boolean) => void;
   submitCrewArrivalReport: (hospitalId: string, resource: ResourceKey, ok: boolean, caseId?: string) => void;
-  overridePrimaryHospital: (caseId: string, hospitalId: string, reason?: string) => void;
+  overridePrimaryHospital: (caseId: string, hospitalId: string, reason?: string, ambulanceId?: string) => void;
   activateBackupHospital: (caseId: string) => void;
   requestGreenCorridor: (caseId: string) => void;
   toggleCrewTunnelMode: (ambulanceId?: string) => void;
@@ -89,7 +93,10 @@ interface SimStoreState {
   stepAmbulances: (deltaSeconds: number) => void;
   triggerChaos: (eventId: ChaosEventId) => void;
   resetScenario: () => void;
-  hydrateFromSync: (snapshot: Partial<SyncableState>) => void;
+  hydrateFromSync: (
+    snapshot: Partial<SyncableState>,
+    options?: { preserveSelection?: boolean },
+  ) => void;
 }
 
 type SyncableState = Pick<
@@ -424,6 +431,14 @@ export const useSimStore = create<SimStoreState>((set, get) => {
         return;
       }
       const s = get();
+      const nextHolds = available
+        ? s.holds
+        : releaseNonOverrideHoldsForHospitalResource(
+            s.holds,
+            hospitalId,
+            resource,
+            `${hospitalId}_${resource}_unavailable`,
+          );
       const nextHospitals = s.hospitals.map((h) =>
         h.id === hospitalId
           ? applyResourceConfirmation({
@@ -446,9 +461,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
       });
       set({
         hospitals: nextHospitals,
+        holds: nextHolds,
         auditLog: [audit, ...s.auditLog],
         lastUpdatedAt: Date.now(),
-        changedKeys: ['readiness', 'ranking', hospitalId],
+        changedKeys: ['readiness', 'ranking', 'holds', hospitalId],
       });
       broadcast({
         title: `${hospName}: ${resource} ${available ? 'Confirmed Ready' : 'Unavailable'}`,
@@ -493,7 +509,7 @@ export const useSimStore = create<SimStoreState>((set, get) => {
             }
           : c,
       );
-      const nextHolds = ok ? releaseHoldsForCase(s.holds, targetCaseId) : s.holds;
+      const nextHolds = releaseHoldsForCase(s.holds, targetCaseId);
       const audit = createAuditEntry({
         simTimeMin: s.simTimeMin,
         actor: 'crew',
@@ -517,9 +533,9 @@ export const useSimStore = create<SimStoreState>((set, get) => {
       });
     },
 
-    overridePrimaryHospital: (caseId, hospitalId, reason = 'Crew/dispatcher clinical override') => {
+    overridePrimaryHospital: (caseId, hospitalId, reason = 'Crew/dispatcher clinical override', ambulanceId) => {
       if (useConnectionStore.getState().isLiveBackend) {
-        void liveCommands.overridePrimaryHospital(caseId, hospitalId, reason);
+        void liveCommands.overridePrimaryHospital(caseId, hospitalId, reason, ambulanceId);
         return;
       }
       const s = get();
@@ -539,6 +555,8 @@ export const useSimStore = create<SimStoreState>((set, get) => {
         resource: protocol.primaryBottleneck,
         simTimeMin: s.simTimeMin,
         durationMin: s.assumptions.softHoldDurationMin,
+        override: true,
+        overrideReason: reason,
       });
 
       const tl = makeTimeline(
@@ -962,6 +980,12 @@ export const useSimStore = create<SimStoreState>((set, get) => {
       }
 
       if (eventId === 'hospital_a_icu_full') {
+        const nextHolds = releaseNonOverrideHoldsForHospitalResource(
+          s.holds,
+          'hosp-a',
+          'ICU',
+          'hosp-a_ICU_unavailable',
+        );
         const nextHospitals = s.hospitals.map((h) =>
           h.id === 'hosp-a'
             ? applyResourceConfirmation({
@@ -981,9 +1005,10 @@ export const useSimStore = create<SimStoreState>((set, get) => {
         });
         set({
           hospitals: nextHospitals,
+          holds: nextHolds,
           auditLog: [audit, ...s.auditLog],
           lastUpdatedAt: Date.now(),
-          changedKeys: ['readiness', 'ranking', 'hosp-a'],
+          changedKeys: ['readiness', 'ranking', 'holds', 'hosp-a'],
         });
         broadcast({ title: '🏥 Hospital A ICU Full', detail: 'Readiness & rankings updated.', severity: 'warn' });
         return;
@@ -1002,7 +1027,12 @@ export const useSimStore = create<SimStoreState>((set, get) => {
             : h,
         );
         const demoCase = s.cases.find((c) => c.id === 'case-demo-01');
-        let nextHolds = releaseHoldsForCase(s.holds, 'case-demo-01');
+        let nextHolds = releaseNonOverrideHoldsForHospitalResource(
+          releaseHoldsForCase(s.holds, 'case-demo-01'),
+          'hosp-b',
+          'cathLab',
+          'hosp-b_cathLab_unavailable',
+        );
         let switchedTo = 'hosp-c';
         let backupWarningText: string | null = null;
 
@@ -1255,8 +1285,26 @@ export const useSimStore = create<SimStoreState>((set, get) => {
       broadcast({ title: 'Demo Scenario Reset', detail: 'Restored Ghatkopar 6 pm cardiac baseline.', severity: 'info' });
     },
 
-    hydrateFromSync: (snapshot) => {
-      set((s) => ({ ...s, ...snapshot }));
+    hydrateFromSync: (snapshot, options) => {
+      set((s) => {
+        const preserve = options?.preserveSelection ?? false;
+        const nextCases = snapshot.cases ?? s.cases;
+        const nextHospitals = snapshot.hospitals ?? s.hospitals;
+        const hasCurrentCase = nextCases.some((c) => c.id === s.selectedCaseId);
+        const hasCurrentHosp = nextHospitals.some((h) => h.id === s.selectedHospitalId);
+        return {
+          ...s,
+          ...snapshot,
+          selectedCaseId:
+            preserve && hasCurrentCase
+              ? s.selectedCaseId
+              : (snapshot.selectedCaseId ?? s.selectedCaseId),
+          selectedHospitalId:
+            preserve && hasCurrentHosp
+              ? s.selectedHospitalId
+              : (snapshot.selectedHospitalId ?? s.selectedHospitalId),
+        };
+      });
     },
   };
 });

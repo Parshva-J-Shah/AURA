@@ -10,8 +10,10 @@ import {
 } from '../src/integration/guards/schemas';
 import {
   applyHandshakeResponsivenessOnly,
+  mapBackendHospitalTwin,
   mapBackendRecommendToSnapshot,
   mapHoldConflict409,
+  parseBackendAgeLabel,
   toFrontendCaseState,
   toUiWeatherMode,
 } from '../src/integration/mappers';
@@ -442,5 +444,54 @@ describe('Backend <-> Frontend Contract & Schema Parity', () => {
     expect(toFrontendCaseState('DIVERTED')).toBe('EN_ROUTE');
     expect(toFrontendCaseState('UNCONFIRMED_ESCALATED')).toBe('AWAITING_REPLY');
     expect(toUiWeatherMode('lightRain')).toBe('overcast');
+  });
+
+  it('S1-02 parseBackendAgeLabel and mapBackendHospitalTwin handle empty checklist, no confirmed feed, no observation, and suffix-less age labels', () => {
+    expect(parseBackendAgeLabel('no confirmed feed · time-of-day prior only', 40)).toEqual({
+      ageMin: 45,
+      cleanSourceLabel: 'no confirmed feed · time-of-day prior only',
+    });
+    expect(parseBackendAgeLabel('no observation', 40)).toEqual({
+      ageMin: 45,
+      cleanSourceLabel: 'no observation',
+    });
+    expect(parseBackendAgeLabel('last confirmed 4 min ago', 40)).toEqual({
+      ageMin: 4,
+      cleanSourceLabel: 'confirmed report',
+    });
+    expect(parseBackendAgeLabel('15m ago', 40)).toEqual({
+      ageMin: 15,
+      cleanSourceLabel: 'confirmed report',
+    });
+
+    const emptyChecklistTwin = mapBackendHospitalTwin({
+      hospital_id: 'hosp-c',
+      readiness_score: 79,
+      p_ready: 0.79,
+      confidence: 0.67,
+      confidence_band: 'medium',
+      age_label: 'last confirmed 9 min ago · hospital reply (SIM)',
+      eligible: true,
+      rejection_reasons: [],
+      responsiveness_separate: { state: 'pending', score: 0.8, enters_p_ready: false },
+      checklist: [],
+    });
+    expect(emptyChecklistTwin.dataAgeMin).toBe(9);
+    expect(emptyChecklistTwin.sourceHumanLabel).toBe('hospital reply (SIM)');
+
+    const noFeedTwin = mapBackendHospitalTwin({
+      hospital_id: 'hosp-a',
+      readiness_score: 52,
+      p_ready: 0.52,
+      confidence: 0.2,
+      confidence_band: 'low',
+      age_label: 'no confirmed feed · time-of-day prior only',
+      eligible: true,
+      rejection_reasons: [],
+      responsiveness_separate: { state: 'pending', score: 0.5, enters_p_ready: false },
+      checklist: [],
+    });
+    expect(noFeedTwin.dataAgeMin).toBe(45);
+    expect(noFeedTwin.sourceHumanLabel).toBe('no confirmed feed · time-of-day prior only');
   });
 });

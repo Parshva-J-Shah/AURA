@@ -1,0 +1,206 @@
+{
+  "phase": "Phase 5 — Worst Case (W1–W8, W10)",
+  "runs": [
+    {
+      "runIdx": 1,
+      "scenarioId": "W-run-01",
+      "checks": {
+        "W1": {
+          "ok": false,
+          "firstReconnectingMs": 7678.1,
+          "toFallbackSimMs": 10637.4,
+          "crewGoFeedbackMs": 2174.7
+        },
+        "W2": {
+          "ok": true,
+          "stayedFallbackWithoutClick": true
+        },
+        "W4": {
+          "ok": true,
+          "conflictBannerText": "Soft-Hold Slot Conflict (409)\n\nSlot conflict: hosp-b has 0 free cathLab slots remaining.\n\nSwitch → Hospital C (33.0m)\nSw",
+          "switchedToC": true
+        },
+        "W5": {
+          "ok": true,
+          "ambW5Online": true
+        },
+        "W6": {
+          "ok": true,
+          "clientCount": 50,
+          "deliveredCount": 50,
+          "fanoutP50Ms": 33.18,
+          "fanoutMaxMs": 64.58,
+          "burstRequests": 40,
+          "burstElapsedMs": 3207.3
+        },
+        "W7": {
+          "ok": true,
+          "badgeAfterDrop": "🧪 Local simulation"
+        },
+        "W8": {
+          "ok": true,
+          "sawIdemHeader": true,
+          "injectedAttempt": 2
+        }
+      },
+      "pageErrors": 0
+    },
+    {
+      "runIdx": 2,
+      "scenarioId": "W-run-02",
+      "checks": {
+        "W1": {
+          "ok": false,
+          "firstReconnectingMs": 36741,
+          "toFallbackSimMs": 36775.8,
+          "crewGoFeedbackMs": 2970.3
+        },
+        "W2": {
+          "ok": true,
+          "stayedFallbackWithoutClick": true
+        },
+        "W4": {
+          "ok": true,
+          "conflictBannerText": "Soft-Hold Slot Conflict (409)\n\nSlot conflict: hosp-b has 0 free cathLab slots remaining.\n\nSwitch → Hospital C (33.0m)\nSw",
+          "switchedToC": true
+        },
+        "W5": {
+          "ok": true,
+          "ambW5Online": true
+        },
+        "W6": {
+          "ok": true,
+          "clientCount": 50,
+          "deliveredCount": 50,
+          "fanoutP50Ms": 100.76,
+          "fanoutMaxMs": 101.25,
+          "burstRequests": 40,
+          "burstElapsedMs": 2465
+        },
+        "W7": {
+          "ok": true,
+          "badgeAfterDrop": "🧪 Local simulation"
+        },
+        "W8": {
+          "ok": true,
+          "sawIdemHeader": true,
+          "injectedAttempt": 2
+        }
+      },
+      "pageErrors": 0
+    },
+    {
+      "runIdx": 3,
+      "scenarioId": "W-run-03",
+      "checks": {
+        "W1": {
+          "ok": true,
+          "firstReconnectingMs": 14383.8,
+          "toFallbackSimMs": 14391,
+          "crewGoFeedbackMs": 942.1
+        },
+        "W2": {
+          "ok": true,
+          "stayedFallbackWithoutClick": true
+        },
+        "W4": {
+          "ok": true,
+          "conflictBannerText": "Soft-Hold Slot Conflict (409)\n\nSlot conflict: hosp-b has 0 free cathLab slots remaining.\n\nSwitch → Hospital C (33.0m)\nSw",
+          "switchedToC": true
+        },
+        "W5": {
+          "ok": true,
+          "ambW5Online": true
+        },
+        "W6": {
+          "ok": true,
+          "clientCount": 50,
+          "deliveredCount": 50,
+          "fanoutP50Ms": 19.03,
+          "fanoutMaxMs": 26.24,
+          "burstRequests": 40,
+          "burstElapsedMs": 2540.7
+        },
+        "W7": {
+          "ok": true,
+          "badgeAfterDrop": "🧪 Local simulation"
+        },
+        "W8": {
+          "ok": true,
+          "sawIdemHeader": true,
+          "injectedAttempt": 2
+        }
+      },
+      "pageErrors": 0
+    }
+  ],
+  "W3": {
+    "ok": true,
+    "stockReady": {
+      "ready": true,
+      "degradation_rung": "osrm_down_bundled_routes",
+      "degraded": true,
+      "components": {
+        "database": "ready (sqlite)",
+        "event_bus": "ready (memory)",
+        "routing": "disabled_using_bundled_routes",
+        "engine": "ready"
+      },
+      "notes": [
+        "Decision support only. Hospital capability/availability data is simulated to a documented schema."
+      ],
+      "provenance": "derived"
+    },
+    "nonDegReady": {
+      "ready": true,
+      "degradation_rung": "full",
+      "degraded": false,
+      "components": {
+        "database": "ready (sqlite)",
+        "event_bus": "ready (memory)",
+        "routing": "configured",
+        "engine": "ready"
+      },
+      "notes": [
+        "Decision support only. Hospital capability/availability data is simulated to a documented schema."
+      ],
+      "provenance": "derived"
+    },
+    "dbDownReady": {
+      "ready": true,
+      "degradation_rung": "db_down_in_memory_mode",
+      "degraded": true,
+      "components": {
+        "database": "degraded (in_memory_fallback)",
+        "event_bus": "ready (memory)",
+        "routing": "disabled_using_bundled_routes",
+        "engine": "ready"
+      },
+      "notes": [
+        "Decision support only. Hospital capability/availability data is simulated to a documented schema."
+      ],
+      "provenance": "derived"
+    },
+    "crewConfirmStatusDbDown": 200
+  },
+  "W10": [
+    {
+      "run": 1,
+      "ok": true,
+      "hasSvgFallback": true,
+      "pageErrors": 0
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "hasSvgFallback": true,
+      "pageErrors": 0
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "hasSvgFallback": true,
+      "pageErrors": 0
+    }
+  ]
+}

@@ -9,8 +9,10 @@ import httpx
 import pytest
 
 from app.config import get_settings
+from app.engine.state_machine import assert_transition_allowed
 from app.main import create_app
-from app.models.schemas import ResourceKey
+from app.models.errors import AuraError
+from app.models.schemas import CaseState, ResourceKey
 from scripts.seed import seed_database
 
 
@@ -327,5 +329,196 @@ async def test_s1_03_replay_chain_resets_after_sim_reset_and_scenario_load(
             r5 = (await client.post("/v1/sim/replay?seed=202604")).json()
             assert r5["matched"] is None
             assert r5["previous_chain_tip"] is None
+
+    get_settings.cache_clear()
+
+
+@pytest.mark.asyncio
+async def test_s0_override_hold_without_reason_preserved_and_exposed_in_sim_state(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S0-01: override=True without override_reason preserves hold & exposes flag in /sim/state."""
+    db_path = tmp_path / "qa_s0_ovr_noreason.db"
+    db_url = f"sqlite+aiosqlite:///{db_path.as_posix()}"
+    await seed_database(database_url=db_url, reset=True)
+    monkeypatch.setenv("AURA_DATABASE_URL", db_url)
+    get_settings.cache_clear()
+
+    app = create_app()
+    async with app.router.lifespan_context(app):
+        container = app.state.container
+        w = container.world
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            await client.post("/v1/sim/reset?seed=202604")
+            w.release_holds_for_case("case-demo-01", "test_setup")
+
+            # Ordinary hold alongside override hold with missing/empty override_reason
+            norm = await client.post(
+                "/v1/holds",
+                json={
+                    "case_id": "case-norm-nr",
+                    "hospital_id": "hosp-b",
+                    "ambulance_id": "amb-n-nr",
+                    "resource": "cath_lab",
+                },
+            )
+            assert norm.status_code == 200
+            norm_id = norm.json()["hold"]["id"]
+
+            ovr_none = await client.post(
+                "/v1/holds",
+                json={
+                    "case_id": "case-ovr-none",
+                    "hospital_id": "hosp-b",
+                    "ambulance_id": "amb-o-none",
+                    "resource": "cath_lab",
+                    "override": True,
+                },
+            )
+            assert ovr_none.status_code == 200
+            ovr_none_id = ovr_none.json()["hold"]["id"]
+            assert ovr_none.json()["hold"]["override"] is True
+            assert ovr_none.json()["hold"]["released_reason"] == "dispatcher_override"
+
+            ovr_empty = await client.post(
+                "/v1/holds",
+                json={
+                    "case_id": "case-ovr-empty",
+                    "hospital_id": "hosp-b",
+                    "ambulance_id": "amb-o-empty",
+                    "resource": "cath_lab",
+                    "override": True,
+                    "override_reason": "   ",
+                },
+            )
+            assert ovr_empty.status_code == 200
+            ovr_empty_id = ovr_empty.json()["hold"]["id"]
+            assert ovr_empty.json()["hold"]["override"] is True
+            assert ovr_empty.json()["hold"]["released_reason"] == "dispatcher_override"
+
+            # Verify /v1/sim/state distinguishes override vs ordinary active holds
+            before_state = (await client.get("/v1/sim/state")).json()["syncable_state"]["payload"]
+            by_id = {h["id"]: h for h in before_state["holds"]}
+            assert by_id[norm_id]["override"] is False
+            assert by_id[norm_id]["releasedReason"] is None
+            assert by_id[ovr_none_id]["override"] is True
+            assert by_id[ovr_none_id]["releasedReason"] == "dispatcher_override"
+            assert by_id[ovr_empty_id]["override"] is True
+            assert by_id[ovr_empty_id]["releasedReason"] == "dispatcher_override"
+
+            # Contradict hospital cath_lab: ordinary hold releases, both override holds survive
+            c_resp = await client.post(
+                "/v1/hospitals/hosp-b/resources/contradict",
+                json={"resource": "cath_lab", "available": False},
+            )
+            assert c_resp.status_code == 200
+
+            after_state = (await client.get("/v1/sim/state")).json()["syncable_state"]["payload"]
+            after_by_id = {h["id"]: h for h in after_state["holds"]}
+            assert after_by_id[norm_id]["status"] == "released"
+            assert after_by_id[ovr_none_id]["status"] == "active"
+            assert after_by_id[ovr_none_id]["override"] is True
+            assert after_by_id[ovr_empty_id]["status"] == "active"
+            assert after_by_id[ovr_empty_id]["override"] is True
+
+    get_settings.cache_clear()
+
+
+@pytest.mark.asyncio
+async def test_s1_01_alerted_to_arrived_and_unsatisfied_arrival_releases_holds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S1-01: ALERTED->ARRIVED works (pre-alert stays 409) & failed arrival releases holds."""
+    assert assert_transition_allowed(CaseState.ALERTED, CaseState.ARRIVED) == CaseState.ARRIVED
+    for pre_state in (CaseState.CALL_RECEIVED, CaseState.ELIGIBILITY_FILTER, CaseState.RANKED):
+        with pytest.raises(AuraError) as exc_info:
+            assert_transition_allowed(pre_state, CaseState.ARRIVED)
+        assert exc_info.value.status == 409
+
+    db_path = tmp_path / "qa_s1_alerted.db"
+    db_url = f"sqlite+aiosqlite:///{db_path.as_posix()}"
+    await seed_database(database_url=db_url, reset=True)
+    monkeypatch.setenv("AURA_DATABASE_URL", db_url)
+    get_settings.cache_clear()
+
+    app = create_app()
+    async with app.router.lifespan_context(app):
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            await client.post("/v1/sim/reset?seed=202604")
+            # second_emergency creates case-cardiac-second directly in ALERTED with hold on hosp-c
+            sec = await client.post("/v1/chaos/second_emergency")
+            assert sec.status_code == 200
+            sec_case = (await client.get("/v1/cases/case-cardiac-second")).json()["case"]
+            assert sec_case["state"] == "ALERTED"
+
+            arr = await client.post(
+                "/v1/cases/case-cardiac-second/arrive",
+                json={
+                    "resource": "cathLab",
+                    "was_available_as_expected": False,
+                    "close_case": False,
+                },
+            )
+            assert arr.status_code == 200
+            assert arr.json()["case"]["state"] == "ARRIVED"
+            assert arr.json()["case"]["closed_at_min"] is None
+
+            holds = (await client.get("/v1/holds")).json()["holds"]
+            sec_active = [
+                h
+                for h in holds
+                if h["case_id"] == "case-cardiac-second" and h["status"] == "active"
+            ]
+            assert sec_active == []
+
+    get_settings.cache_clear()
+
+
+@pytest.mark.asyncio
+async def test_s1_03_explicit_is_replay_flag_in_sim_reset_events(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """S1-03: sim.reset events carry explicit is_replay boolean without breaking replay matching."""
+    db_path = tmp_path / "qa_s1_is_replay.db"
+    db_url = f"sqlite+aiosqlite:///{db_path.as_posix()}"
+    await seed_database(database_url=db_url, reset=True)
+    monkeypatch.setenv("AURA_DATABASE_URL", db_url)
+    get_settings.cache_clear()
+
+    app = create_app()
+    async with app.router.lifespan_context(app):
+        container = app.state.container
+        sub = container.bus.subscribe(role="dispatcher", channels={"global"}, format_mode="native")
+        reset_events: list[dict[str, Any]] = []
+
+        async def collect_resets() -> None:
+            while True:
+                ev = await sub.queue.get()
+                if ev is None:
+                    break
+                if getattr(ev, "type", None) == "sim.reset":
+                    reset_events.append(dict(getattr(ev, "payload", {})))
+
+        collector = asyncio.create_task(collect_resets())
+        transport = httpx.ASGITransport(app=app)
+        try:
+            async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+                await client.post("/v1/sim/reset?seed=202604")
+                r1 = (await client.post("/v1/sim/replay?seed=202604")).json()
+                r2 = (await client.post("/v1/sim/replay?seed=202604")).json()
+                assert r1["matched"] is None
+                assert r2["matched"] is True
+                assert r2["chain_tip"] == r1["chain_tip"]
+                await client.post("/v1/scenarios/kurla-rain/load")
+                await asyncio.sleep(0.05)
+        finally:
+            container.bus.unsubscribe(sub.subscriber_id)
+            collector.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await collector
+
+        assert [p.get("is_replay") for p in reset_events] == [False, True, True, False]
 
     get_settings.cache_clear()

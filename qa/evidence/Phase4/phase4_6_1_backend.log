@@ -1,0 +1,446 @@
+INFO:     Started server process [18800]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:34:49.761199+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63995 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63995 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64004 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63995 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64004 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63995 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64004 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64011 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64012 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64013 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64016 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64017 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64024 - "WebSocket /ws?role=hospital&format=bus&since_seq=2&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTMyOTEsImV4cCI6MTc5NzEwMDQ5MX0.wOXoEIVVOSgnwDJp2lNlcFlCPZLSZPGZvv7PpLXIJX0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64062 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=6&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDkzMjkxLCJleHAiOjE3OTcxMDA0OTF9.0tZCPCFsdnIRQe1Ql5XDs1NBEjemQEz2cChIof1ppa8" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64027 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64022 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64025 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64023 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64004 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63995 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:64026 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:64031 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64033 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64032 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64036 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64038 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64040 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64042 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64044 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64046 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64048 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64050 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64052 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64053 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64055 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64058 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64060 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64063 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64065 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64067 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     Started server process [20928]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:04.928865+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":6}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49223 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49224 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49223 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49225 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49226 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49228 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49230 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49232 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49234 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=6&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDkzMjkxLCJleHAiOjE3OTcxMDA0OTF9.0tZCPCFsdnIRQe1Ql5XDs1NBEjemQEz2cChIof1ppa8" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49237 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49238 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49241 - "WebSocket /ws?role=hospital&format=bus&since_seq=6&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTMyOTEsImV4cCI6MTc5NzEwMDQ5MX0.wOXoEIVVOSgnwDJp2lNlcFlCPZLSZPGZvv7PpLXIJX0" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49244 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49242 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49246 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49248 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49223 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49224 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49223 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49224 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49249 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49223 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49250 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     Started server process [23336]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:11.082692+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49264 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49265 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49264 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49265 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49264 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49265 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49266 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49264 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49266 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49265 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [10220]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:14.786321+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49278 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49279 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49278 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49279 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49278 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49279 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49278 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49280 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49281 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49278 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [1448]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:18.183850+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49294 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49295 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49294 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49295 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49294 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49295 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49294 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49295 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49297 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49296 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [22832]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:21.617010+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49309 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49310 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49309 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49310 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49309 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49310 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49311 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49309 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49310 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49312 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     Started server process [20140]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:24.900429+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49325 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49326 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49325 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49326 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49325 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49326 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49327 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49325 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49326 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49328 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     Started server process [11436]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:28.102868+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49341 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49342 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49341 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49342 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49341 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49342 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49343 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49341 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49344 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49342 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [16108]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:31.544082+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49356 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49357 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49356 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49357 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49356 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49357 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49358 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49356 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49357 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49358 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [22876]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:34.732677+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49370 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49371 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49370 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49371 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49370 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49371 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49378 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49379 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49380 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49381 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49386 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49370 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49387 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49371 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49388 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49393 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49395 - "WebSocket /ws?role=hospital&format=bus&since_seq=2&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTMzMzUsImV4cCI6MTc5NzEwMDUzNX0.LO38a6wY7JkK5tjA_6HE_CUjBMTRDdM_C9I3RdOHDyc" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49396 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49398 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49397 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49399 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49404 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49405 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49406 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49668 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49677 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49679 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49680 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49682 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49684 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49690 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49691 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49693 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49695 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49689 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDkzMzM1LCJleHAiOjE3OTcxMDA1MzV9.h8BxGW3cmGHsGzkJIpYIMNLfpgCHXU_dx3BD8kjxzZU" [accepted]
+INFO:     connection open
+INFO:     Started server process [1132]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:43.418563+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49747 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49748 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49747 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49750 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49752 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49754 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49756 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49758 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49760 - "WebSocket /ws?role=hospital&format=bus&since_seq=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTMzMzUsImV4cCI6MTc5NzEwMDUzNX0.LO38a6wY7JkK5tjA_6HE_CUjBMTRDdM_C9I3RdOHDyc" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49764 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49766 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49762 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49768 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49770 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDkzMzM1LCJleHAiOjE3OTcxMDA1MzV9.h8BxGW3cmGHsGzkJIpYIMNLfpgCHXU_dx3BD8kjxzZU" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49773 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49774 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49747 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49748 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49747 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49748 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49775 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49776 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49747 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [15552]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:47.783639+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49789 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49790 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49789 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49790 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49789 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49790 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49789 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49791 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49792 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49790 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [22576]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:51.418816+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49804 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49805 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49804 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49805 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49804 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49805 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49804 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49805 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [836]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:54.950322+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49820 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49821 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49820 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49821 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49820 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49821 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49822 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49820 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49821 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49823 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [22668]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:35:58.652875+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49835 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49836 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49835 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49836 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49835 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49836 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49835 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49838 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49836 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49837 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [22708]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:36:02.141527+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49850 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49851 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49850 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49851 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49850 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49851 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49850 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49852 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49853 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49851 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [5252]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:36:05.717216+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49865 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49866 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49866 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49866 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49867 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49865 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49866 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49867 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [22420]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:36:09.053796+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49879 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49880 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49879 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49880 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49879 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49880 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49879 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49881 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49880 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49879 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     Started server process [8512]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:36:12.585764+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49894 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49895 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49894 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49895 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49894 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49895 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49896 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49894 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49895 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49896 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     Started server process [23048]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:36:15.986921+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49908 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49909 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49908 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49909 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49908 - "GET /v1/holds?hospital_id=hosp-b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49909 - "DELETE /v1/holds/hold-case-demo-01-hosp-b-cathLab HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49916 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49917 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49918 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49919 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49920 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49922 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49927 - "WebSocket /ws?role=hospital&format=bus&since_seq=2&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTMzNzYsImV4cCI6MTc5NzEwMDU3Nn0.lGn89BeCAbZv6WXfBQbrHyi4qAubwq1OnPYKUpPJjWc" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49926 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49930 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49931 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49932 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49934 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49940 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49908 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49909 - "POST /v1/holds HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49939 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49941 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49943 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49945 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49938 - "POST /v1/holds HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:49948 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49949 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49951 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49954 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=2&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDkzMzc2LCJleHAiOjE3OTcxMDA1NzZ9.ZdU5cWof3tYB0RG8E4nhtn7spsUOieb3s98QBR55Dl8" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49955 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49957 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49959 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49961 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49965 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49963 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49967 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49969 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49971 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49973 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     Started server process [6256]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T16:36:22.037253+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":5}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50066 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50067 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50066 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50068 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50070 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50072 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50075 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50077 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50079 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50081 - "WebSocket /ws?role=hospital&format=bus&since_seq=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTMzNzYsImV4cCI6MTc5NzEwMDU3Nn0.lGn89BeCAbZv6WXfBQbrHyi4qAubwq1OnPYKUpPJjWc" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50085 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50084 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50089 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50090 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=5&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDkzMzc2LCJleHAiOjE3OTcxMDA1NzZ9.ZdU5cWof3tYB0RG8E4nhtn7spsUOieb3s98QBR55Dl8" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50091 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50093 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK

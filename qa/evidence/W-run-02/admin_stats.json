@@ -1,0 +1,13 @@
+{
+  "request_id": "req-7152810198ef",
+  "sim_ts": 100,
+  "provenance": "derived",
+  "degraded": true,
+  "bus_backend": "memory",
+  "ws_clients": 1,
+  "events_total": 8,
+  "events_published": 159,
+  "decision_latency_p50_ms": 0.58,
+  "decision_latency_p95_ms": 0.92,
+  "chain_tip": "1d2f5cd5027db8fef528b5474bff0da6eaffef2ed015f28680921ae3d6fe37a3"
+}

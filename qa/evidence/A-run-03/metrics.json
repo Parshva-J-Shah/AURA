@@ -1,0 +1,233 @@
+{
+  "runIdx": 3,
+  "defects": [
+    "A3 flood cascade issue (paintMs=2114.6, cause=cause-100-0058-09efbe, types=chaos.triggered,weather.changed,flood.zone_activated,route.updated,eta.widened,ranking.changed,pnr.approaching, pnr=true, api49=true)"
+  ],
+  "checks": {
+    "A1": {
+      "ok": true,
+      "personasPresentFromListEndpoint": [
+        "reliable"
+      ],
+      "obstetricExcludesA": true,
+      "cardiacExcludesSaturatedB": true,
+      "distinctTopHospitals": 3,
+      "decisionLatenciesMs": [
+        428.8,
+        439.4,
+        444.2,
+        468.1,
+        537.4
+      ],
+      "a1CapViolations": [],
+      "recommendationsByCondition": {
+        "stroke": {
+          "caseId": "case-100-0006-ef0435",
+          "primaryHospitalId": "hosp-b",
+          "backupHospitalId": "hosp-lilavati",
+          "eligibleIds": [
+            "hosp-b",
+            "hosp-lilavati",
+            "hosp-kem",
+            "hosp-c",
+            "hosp-a",
+            "hosp-fortis"
+          ],
+          "ineligibleIds": [],
+          "topExpectedMin": 23.2
+        },
+        "cardiac": {
+          "caseId": "case-100-0015-fea6b4",
+          "primaryHospitalId": "hosp-c",
+          "backupHospitalId": "hosp-lilavati",
+          "eligibleIds": [
+            "hosp-c",
+            "hosp-lilavati",
+            "hosp-a",
+            "hosp-kem",
+            "hosp-fortis"
+          ],
+          "ineligibleIds": [
+            "hosp-b"
+          ],
+          "topExpectedMin": 34
+        },
+        "trauma": {
+          "caseId": "case-100-0018-8d84c0",
+          "primaryHospitalId": "hosp-a",
+          "backupHospitalId": "hosp-c",
+          "eligibleIds": [
+            "hosp-a",
+            "hosp-c",
+            "hosp-lilavati",
+            "hosp-b",
+            "hosp-kem",
+            "hosp-fortis"
+          ],
+          "ineligibleIds": [],
+          "topExpectedMin": 37.5
+        },
+        "obstetric": {
+          "caseId": "case-100-0021-58a3b4",
+          "primaryHospitalId": "hosp-c",
+          "backupHospitalId": "hosp-lilavati",
+          "eligibleIds": [
+            "hosp-c",
+            "hosp-lilavati",
+            "hosp-b",
+            "hosp-kem",
+            "hosp-fortis"
+          ],
+          "ineligibleIds": [
+            "hosp-a"
+          ],
+          "topExpectedMin": 31.3
+        },
+        "breathing": {
+          "caseId": "case-100-0024-e194f4",
+          "primaryHospitalId": "hosp-b",
+          "backupHospitalId": "hosp-kem",
+          "eligibleIds": [
+            "hosp-b",
+            "hosp-kem",
+            "hosp-lilavati",
+            "hosp-c",
+            "hosp-a",
+            "hosp-fortis"
+          ],
+          "ineligibleIds": [],
+          "topExpectedMin": 28.3
+        }
+      }
+    },
+    "A2": {
+      "ok": true,
+      "slowPaintMs": 1129.9,
+      "hospCMedianReplyS": 60,
+      "cScoreBefore": 80,
+      "cScoreAfter": 80,
+      "timeoutCaseId": "case-100-0018-8d84c0",
+      "hospADispatcherAlertEmitted": true,
+      "hospAResponsiveness": "unconfirmed",
+      "aSelectableInUi": true
+    },
+    "A3": {
+      "ok": false,
+      "floodEventToPaintMs": 2114.6,
+      "floodCauseId": "cause-100-0058-09efbe",
+      "sameCauseTypes": [
+        "chaos.triggered",
+        "weather.changed",
+        "flood.zone_activated",
+        "route.updated",
+        "eta.widened",
+        "ranking.changed",
+        "pnr.approaching"
+      ],
+      "apiHospBAfterFloodExpectedMin": 49.2,
+      "selectedCasePreservedAfterFlood": true,
+      "ui49_2mVisibleAfterReselect": true,
+      "pnrVisibleAfterFlood": true,
+      "cmdFloodCardChanged": true,
+      "analyticsBenchmarkKpiDelta": {
+        "preMeanAura": 41.7,
+        "postMeanAura": 41.7,
+        "preFloodReroutes": 45,
+        "postFloodReroutes": 45
+      }
+    },
+    "A4": {
+      "ok": true,
+      "offlineHoldDurationMs": 20014,
+      "extrapolatedDuringTunnel": true,
+      "queuedDuringTunnel": 2,
+      "syncPosts": 1,
+      "syncedEventTypes": [
+        "position",
+        "handshake_override"
+      ],
+      "syncedSeqs": [
+        1,
+        2
+      ],
+      "strictlyOrdered": true,
+      "uniqueKeys": true,
+      "dashedTrailCheck": {
+        "offlineMarkerVisible": true
+      }
+    },
+    "A5": {
+      "ok": true,
+      "mapMarkerClicked": true,
+      "filteredApiResponsesSeen": 20,
+      "apiMatchedCases": 12,
+      "activeFilterTextMatchesAfterSettle": true,
+      "gridShowsMismatchedCondition": false,
+      "gridRowsSample": [
+        "2SIM-0009cardiacmonsoonHospital B42.3m90/100🟢 77%6m53.3m47.2m",
+        "3SIM-0018cardiacrushHospital B32.5m79/100🟢 88%2m43.5m74.5m",
+        "4SIM-0021cardiacrushHospital B31.2m67/100🔴 21%37m42.2m40.5m",
+        "5SIM-0026cardiacoff-peakHospital B17.3m80/100🟢 78%6m28.3m30.9m",
+        "6SIM-0053cardiacoff-peakHospital B16.8m83/100🟢 89%2m27.8m30.6m"
+      ],
+      "clearChipVisible": true,
+      "activeFilterCleared": true
+    },
+    "A6": {
+      "ok": true,
+      "benchDurationMs": 692.1,
+      "directAuraMean": 41.3,
+      "directNearestMean": 54.3,
+      "coverageLevels": [
+        0,
+        30,
+        70
+      ],
+      "cityStates": [
+        "off-peak",
+        "rush",
+        "monsoon"
+      ],
+      "adverseShownHonest": true
+    },
+    "A7": {
+      "ok": true,
+      "baselineEtSample": "49.2m",
+      "hiCheck": {
+        "overflowPx": 0,
+        "hasRawKey": false,
+        "etPreserved": true
+      },
+      "mrCheck": {
+        "overflowPx": 0,
+        "hasRawKey": false,
+        "etPreserved": true
+      },
+      "lightCheck": {
+        "theme": "light",
+        "overflowPx": 0,
+        "etPreserved": true
+      }
+    },
+    "A8": {
+      "ok": true,
+      "cmdRowCounts": {
+        "rowCount": 6,
+        "uniqueNames": 6
+      },
+      "stateMatchAfterReload": true,
+      "cmdBadge": "🟡 Live (degraded)"
+    },
+    "A9": {
+      "ok": true,
+      "auditVerified": true,
+      "auditChecked": 52,
+      "famHasForbidden": false,
+      "logHasPii": false,
+      "hospAuditEntryCount": 9,
+      "finalCapViolations": [],
+      "wsRateEventsPerSec": 0.92,
+      "globalInvariantsOk": true
+    }
+  }
+}

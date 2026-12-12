@@ -156,4 +156,37 @@ describe('WebSocketBus ordering, deduplication, and fault tolerance', () => {
     });
     expect(useLiveReadStore.getState().replayStatus).toBeNull();
   });
+
+  it('S1-03 prioritizes explicit is_replay boolean over note text on sim.reset', () => {
+    useLiveReadStore.getState().setReplayStatus({
+      matched: true,
+      chainTip: 'def456',
+      previousTip: 'def456',
+      seed: 202604,
+    });
+
+    // Explicit is_replay: true keeps replayStatus even if note omits the word replay
+    applyBackendEnvelope({
+      seq: 7,
+      id: 'e7',
+      type: 'sim.reset',
+      sim_ts: 100,
+      wall_ts: '2026-12-12T06:05:00Z',
+      payload: { seed: 202604, is_replay: true, note: 'Deterministic sequence' },
+      provenance: 'derived',
+    });
+    expect(useLiveReadStore.getState().replayStatus?.matched).toBe(true);
+
+    // Explicit is_replay: false clears replayStatus even if note mentions replay
+    applyBackendEnvelope({
+      seq: 8,
+      id: 'e8',
+      type: 'sim.reset',
+      sim_ts: 100,
+      wall_ts: '2026-12-12T06:06:00Z',
+      payload: { seed: 202604, is_replay: false, note: 'Reset after replay test' },
+      provenance: 'simulated',
+    });
+    expect(useLiveReadStore.getState().replayStatus).toBeNull();
+  });
 });

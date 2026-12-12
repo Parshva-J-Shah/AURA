@@ -213,17 +213,23 @@ export const liveCommands = {
         }));
         return;
       }
-      // If case is already ARRIVED/CLOSED, fallback cleanly to resource confirmation/contradiction
+      // Only fall back to resource confirmation/contradiction if case is already ARRIVED or CLOSED
       if (err instanceof AuraApiError && err.status === 409) {
-        await this.toggleHospitalResource(hospitalId, resource, ok);
-        return;
+        const currentState = String(err.problem?.extra?.current_state ?? '');
+        if (currentState === 'ARRIVED' || currentState === 'CLOSED') {
+          await this.toggleHospitalResource(hospitalId, resource, ok);
+          return;
+        }
       }
       handleApiFailure(err, 'Arrival Report');
     }
   },
 
-  async overridePrimaryHospital(caseId: string, hospitalId: string, reason?: string): Promise<void> {
-    const amb = useSimStore.getState().ambulances.find((a) => a.caseId === caseId);
+  async overridePrimaryHospital(caseId: string, hospitalId: string, reason?: string, ambulanceId?: string): Promise<void> {
+    const ambs = useSimStore.getState().ambulances;
+    const amb =
+      (ambulanceId ? ambs.find((a) => a.id === ambulanceId) : undefined) ??
+      ambs.find((a) => a.caseId === caseId);
     const isOffline =
       (typeof navigator !== 'undefined' && navigator.onLine === false) ||
       useConnectionStore.getState().state === 'OFFLINE' ||
@@ -338,10 +344,14 @@ export const liveCommands = {
     const activeCaseId = useSimStore.getState().selectedCaseId;
     try {
       const res = await flushCrewOutbox(ambulanceId);
-      await auraClient.toggleAmbulanceOffline(ambulanceId, false, 'tunnel');
+      const offlineStateRes = await auraClient.toggleAmbulanceOffline(ambulanceId, false, 'tunnel');
+      const backendAmb = offlineStateRes.ambulance as { offline_mode?: boolean; queued_sync_count?: number } | undefined;
+      const actualOffline = Boolean(backendAmb?.offline_mode ?? false);
+      const actualQueued = Number(backendAmb?.queued_sync_count ?? 0);
+      useLiveReadStore.getState().setExtrapolated(ambulanceId, actualOffline);
       useSimStore.setState((s) => ({
         ambulances: s.ambulances.map((a) =>
-          a.id === ambulanceId ? { ...a, offlineMode: false, queuedSyncCount: 0 } : a,
+          a.id === ambulanceId ? { ...a, offlineMode: actualOffline, queuedSyncCount: actualQueued } : a,
         ),
       }));
       await syncSnapshotAndEval(activeCaseId);
@@ -434,10 +444,11 @@ export const liveCommands = {
   async resetScenario(): Promise<void> {
     const seed = useConnectionStore.getState().seed ?? useSimStore.getState().assumptions.seed;
     try {
-      useLiveReadStore.getState().setLastConflict409(null);
+      useLiveReadStore.getState().clearReadCaches();
       useLiveReadStore.getState().setReplayStatus(null);
+      useSimStore.setState({ selectedCaseId: 'case-demo-01', selectedHospitalId: 'hosp-b' });
       await auraClient.resetSim(seed);
-      await syncSnapshotAndEval('case-demo-01');
+      await syncSnapshotAndEval('case-demo-01', { preserveSelection: false });
       pushToast('Demo Scenario Reset', 'Restored backend baseline cleanly.', 'info');
     } catch (err) {
       handleApiFailure(err, 'Reset Scenario');

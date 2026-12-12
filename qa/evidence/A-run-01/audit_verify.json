@@ -1,0 +1,13 @@
+{
+  "request_id": "req-f906813425c9",
+  "sim_ts": 100,
+  "provenance": "derived",
+  "degraded": false,
+  "ok": true,
+  "checked": 60,
+  "first_break_seq": null,
+  "expected_hash": null,
+  "actual_hash": null,
+  "chain_tip": "b4bc051a51b03afd60c6134bc56c8ddd95fad49f918afe9787e679808e7b2b21",
+  "event_type": "audit.chain_verified"
+}

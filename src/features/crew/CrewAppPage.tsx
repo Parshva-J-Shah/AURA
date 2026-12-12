@@ -306,7 +306,7 @@ export const CrewAppPage: React.FC = () => {
                     key={h.id}
                     type="button"
                     onClick={() => {
-                      overridePrimaryHospital(activeCase.id, h.id, 'Crew app direct override');
+                      overridePrimaryHospital(activeCase.id, h.id, 'Crew app direct override', activeAmb?.id);
                       setOverrideOpen(false);
                     }}
                     className="min-h-[44px] px-2 rounded-xl bg-surface hover:bg-pulse/20 border border-[var(--border-subtle)] text-xs font-semibold text-text"

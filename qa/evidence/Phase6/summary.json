@@ -1,0 +1,129 @@
+{
+  "phase": "Phase 6 — Extra Edges E14–E20, Performance Budgets & Demo Drills",
+  "extraEdges": {
+    "E14": {
+      "ok": true,
+      "reconstructedSeq": 1,
+      "forkKeys": [
+        "request_id",
+        "sim_ts",
+        "outcome_label",
+        "provenance",
+        "forked_at_seq",
+        "case_id",
+        "decision",
+        "aura_branch",
+        "counterfactual_branch",
+        "time_difference_min",
+        "summary"
+      ]
+    },
+    "E16": {
+      "ok": true,
+      "retentionHours": 24,
+      "tiersCount": 4
+    },
+    "E17": {
+      "ok": true,
+      "status": "requested",
+      "advisoryOnly": true
+    },
+    "E18": {
+      "ok": true,
+      "primaryAfterOverride": "hosp-a"
+    },
+    "E19": {
+      "ok": true,
+      "seededDeltaMin": 13,
+      "adverseAuraWon": false,
+      "adverseDeltaMin": -0.9
+    },
+    "E20": {
+      "ok": true,
+      "chainTip": "7953ea46a482f0140036029f1d7990361a9adcabea5bb8c7e65fa0fcde46f8c5",
+      "playgroundStatus": 200
+    },
+    "E15": {
+      "ok": false,
+      "cityFloodSpotsCount": 8,
+      "firstFloodSpot": "Hindmata Junction (Dadar East)",
+      "notes": "City-pack flood spots/hourly congestion swap via AURA_CITY=pune_demo; hospital dataset still uses osm_snapshot.json"
+    }
+  },
+  "perf": {
+    "measuredAt": "2026-12-12T17:07:42.223Z",
+    "bundle": {
+      "totalAssetsCount": 122,
+      "jsCount": 28,
+      "totalRawKiB": 4479.6,
+      "totalGzipKiB": 2287,
+      "jsRawKiB": 3000.1,
+      "jsGzipKiB": 938
+    },
+    "firstLoadMs": {
+      "landing": 287.6,
+      "command": 344.5,
+      "analytics": 524.3
+    },
+    "fpsFlood3dMap": {
+      "frameCount": 33,
+      "elapsedSec": 3.1,
+      "avgFps": 10.3,
+      "p95FrameMs": 283.3
+    },
+    "apiLatencyMs": {
+      "createCaseP50": 16.47,
+      "createCaseP95": 21.17,
+      "recommendP50": 14.94,
+      "recommendP95": 19.92
+    },
+    "benchmarkRuntimeMs": 1215.1,
+    "fallbackTransitionMs": 8792.1
+  },
+  "drills10A": [
+    {
+      "drill": 1,
+      "ok": true,
+      "durationMs": 1680,
+      "replayMatched": true,
+      "auditOk": true,
+      "pageErrors": 0
+    },
+    {
+      "drill": 2,
+      "ok": true,
+      "durationMs": 2144,
+      "replayMatched": true,
+      "auditOk": true,
+      "pageErrors": 0
+    },
+    {
+      "drill": 3,
+      "ok": false,
+      "durationMs": 1608,
+      "replayMatched": false,
+      "auditOk": true,
+      "pageErrors": 0
+    },
+    {
+      "drill": 4,
+      "ok": false,
+      "durationMs": 1452,
+      "replayMatched": false,
+      "auditOk": true,
+      "pageErrors": 0
+    },
+    {
+      "drill": 5,
+      "ok": false,
+      "durationMs": 1386,
+      "replayMatched": false,
+      "auditOk": true,
+      "pageErrors": 0
+    }
+  ],
+  "drill10B": {
+    "ok": true,
+    "fallbackTransitionMs": 8792.1
+  }
+}

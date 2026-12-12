@@ -1,0 +1,328 @@
+{
+  "E1": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "p_ready": 0.37,
+      "score": 37,
+      "et": 50.8
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "p_ready": 0.37,
+      "score": 37,
+      "et": 50.8
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "p_ready": 0.37,
+      "score": 37,
+      "et": 50.8
+    }
+  ],
+  "E2": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "c0": 0.79,
+      "band0": "high",
+      "cMid": 0.67,
+      "bandMid": "medium",
+      "cLow": 0.31,
+      "bandLow": "low"
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "c0": 0.79,
+      "band0": "high",
+      "cMid": 0.67,
+      "bandMid": "medium",
+      "cLow": 0.31,
+      "bandLow": "low"
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "c0": 0.79,
+      "band0": "high",
+      "cMid": 0.67,
+      "bandMid": "medium",
+      "cLow": 0.31,
+      "bandLow": "low"
+    }
+  ],
+  "E3": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "passiveGpsTierAt88Pct": 1,
+      "explicitTier2": 2,
+      "noDowngradeTier": 2,
+      "unlockWsEvents": 2,
+      "autoTickLoopActiveInFastApi": false
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "passiveGpsTierAt88Pct": 1,
+      "explicitTier2": 2,
+      "noDowngradeTier": 2,
+      "unlockWsEvents": 2,
+      "autoTickLoopActiveInFastApi": false
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "passiveGpsTierAt88Pct": 1,
+      "explicitTier2": 2,
+      "noDowngradeTier": 2,
+      "unlockWsEvents": 2,
+      "autoTickLoopActiveInFastApi": false
+    }
+  ],
+  "E4": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "eligibleCount": 0,
+      "hasEscalationFallbackUi": true
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "eligibleCount": 0,
+      "hasEscalationFallbackUi": true
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "eligibleCount": 0,
+      "hasEscalationFallbackUi": true
+    }
+  ],
+  "E5": [
+    {
+      "runIdx": 1,
+      "ok": false,
+      "primary": "hosp-b",
+      "backup": null,
+      "uiHasDadarE5": false,
+      "uiShowsBackupNone": false,
+      "uiShowsNoBackupWarn": false
+    },
+    {
+      "runIdx": 2,
+      "ok": false,
+      "primary": "hosp-b",
+      "backup": null,
+      "uiHasDadarE5": false,
+      "uiShowsBackupNone": false,
+      "uiShowsNoBackupWarn": false
+    },
+    {
+      "runIdx": 3,
+      "ok": false,
+      "primary": "hosp-b",
+      "backup": null,
+      "uiHasDadarE5": false,
+      "uiShowsBackupNone": false,
+      "uiShowsNoBackupWarn": false
+    }
+  ],
+  "E6": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "allUnconf": true,
+      "rankedCount": 3
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "allUnconf": true,
+      "rankedCount": 3
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "allUnconf": true,
+      "rankedCount": 3
+    }
+  ],
+  "E7": [
+    {
+      "runIdx": 1,
+      "ok": false,
+      "preBScore": 92,
+      "postDeclScore": 92,
+      "readinessIsolationOk": true,
+      "declOk": true,
+      "acceptAfterDeclStatus": 200,
+      "acceptAfterDeclRejected": false,
+      "postContraScore": 6
+    },
+    {
+      "runIdx": 2,
+      "ok": false,
+      "preBScore": 92,
+      "postDeclScore": 92,
+      "readinessIsolationOk": true,
+      "declOk": true,
+      "acceptAfterDeclStatus": 200,
+      "acceptAfterDeclRejected": false,
+      "postContraScore": 6
+    },
+    {
+      "runIdx": 3,
+      "ok": false,
+      "preBScore": 92,
+      "postDeclScore": 92,
+      "readinessIsolationOk": true,
+      "declOk": true,
+      "acceptAfterDeclStatus": 200,
+      "acceptAfterDeclRejected": false,
+      "postContraScore": 6
+    }
+  ],
+  "E8": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "releaseOk": true,
+      "holdStatus": 200,
+      "capViolE8": [],
+      "httpTickEndpointAvailable": false
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "releaseOk": true,
+      "holdStatus": 200,
+      "capViolE8": [],
+      "httpTickEndpointAvailable": false
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "releaseOk": true,
+      "holdStatus": 200,
+      "capViolE8": [],
+      "httpTickEndpointAvailable": false
+    }
+  ],
+  "E9": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "chaosOk": true,
+      "divertedToC": true
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "chaosOk": true,
+      "divertedToC": true
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "chaosOk": true,
+      "divertedToC": true
+    }
+  ],
+  "E10": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "pageErrors": 0
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "pageErrors": 0
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "pageErrors": 0
+    }
+  ],
+  "E11": [
+    {
+      "runIdx": 1,
+      "ok": true,
+      "postResetCaseCount": 1,
+      "cleanBaselineCount": true,
+      "auditVerified": true,
+      "hasDemo01": true
+    },
+    {
+      "runIdx": 2,
+      "ok": true,
+      "postResetCaseCount": 1,
+      "cleanBaselineCount": true,
+      "auditVerified": true,
+      "hasDemo01": true
+    },
+    {
+      "runIdx": 3,
+      "ok": true,
+      "postResetCaseCount": 1,
+      "cleanBaselineCount": true,
+      "auditVerified": true,
+      "hasDemo01": true
+    }
+  ],
+  "E12": [
+    {
+      "runIdx": 1,
+      "ok": false,
+      "dualTabsSynced": true,
+      "expiredTokenRejectedStatus": 200
+    },
+    {
+      "runIdx": 2,
+      "ok": false,
+      "dualTabsSynced": true,
+      "expiredTokenRejectedStatus": 200
+    },
+    {
+      "runIdx": 3,
+      "ok": false,
+      "dualTabsSynced": true,
+      "expiredTokenRejectedStatus": 200
+    }
+  ],
+  "E13": [
+    {
+      "runIdx": 1,
+      "ok": false,
+      "actualStatus": 401,
+      "allGenericNotFoundOr429": false,
+      "allGenericUnauthorized401": true,
+      "rateLimited429Seen": false,
+      "infoLeak": false
+    },
+    {
+      "runIdx": 2,
+      "ok": false,
+      "actualStatus": 401,
+      "allGenericNotFoundOr429": false,
+      "allGenericUnauthorized401": true,
+      "rateLimited429Seen": false,
+      "infoLeak": false
+    },
+    {
+      "runIdx": 3,
+      "ok": false,
+      "actualStatus": 401,
+      "allGenericNotFoundOr429": false,
+      "allGenericUnauthorized401": true,
+      "rateLimited429Seen": false,
+      "infoLeak": false
+    }
+  ]
+}

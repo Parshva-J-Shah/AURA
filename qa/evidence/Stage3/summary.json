@@ -1,0 +1,52 @@
+{
+  "stage": "Stage 3 — Final Working Prototype Verification",
+  "results": {
+    "step2_3_eligibility_readiness_eta": {
+      "ok": true,
+      "goldenOrder": [
+        "hosp-b:42.2",
+        "hosp-a:50.8",
+        "hosp-c:53"
+      ]
+    },
+    "step1_create_emergency": {
+      "ok": true,
+      "casesCount": 2
+    },
+    "step4_select_hospital": {
+      "ok": true
+    },
+    "step5_6_accept_vs_unconfirmed": {
+      "ok": true,
+      "readinessAfterAccept": 92
+    },
+    "step7_resource_confirm_separate": {
+      "ok": true,
+      "updatedReadiness": 96,
+      "state": "CONFIRMED"
+    },
+    "step8_disruption_recovery": {
+      "ok": true
+    },
+    "step9_crew_offline_reconnect": {
+      "ok": true,
+      "ambOnline": true
+    },
+    "step10_analytics_roles_honesty": {
+      "ok": true,
+      "analyticsFilteredOk": true,
+      "familyClean": true,
+      "honestTrustWording": true
+    },
+    "step11_sim_reset_consistency": {
+      "ok": true,
+      "casesCount": 1
+    },
+    "simbus_fallback": {
+      "ok": true,
+      "badge": "🧪 Local simulation"
+    }
+  },
+  "pageErrors": [],
+  "consoleErrors": []
+}

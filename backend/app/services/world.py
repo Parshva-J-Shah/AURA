@@ -161,6 +161,15 @@ class WorldService:
         self.holds.clear()
         self.case_timelines.clear()
         self.recent_audit_entries.clear()
+        self.consents.clear()
+        self.disclosures.clear()
+        self._idempotency.clear()
+        self.selected_case_id = "case-demo-01"
+        self.selected_hospital_id = "hosp-b"
+        self.paused = False
+        self.chaos_monkey_active = False
+        self.clock.paused = False
+        self.clock.speed_multiplier = 1.0
         self.clock.set_time(100.0)
         self.hour_of_day = 18
         self.weather_mode = WeatherMode.OVERCAST
@@ -453,6 +462,9 @@ class WorldService:
                     created_at_min=sh.created_at_sim,
                     expires_at_min=sh.expires_at_sim,
                     status=SoftHoldStatus(sh.status),
+                    override=(
+                        sh.status == SoftHoldStatus.ACTIVE.value and bool(sh.released_reason)
+                    ),
                     released_reason=sh.released_reason,
                 )
                 for sh in hold_rows
@@ -771,6 +783,12 @@ class WorldService:
                     h.status = SoftHoldStatus.EXPIRED
                     h.released_reason = "ttl_expired"
 
+            resolved_override_reason = (
+                ((override_reason or "").strip() or "dispatcher_override")
+                if override
+                else None
+            )
+
             existing = next(
                 (
                     h
@@ -783,6 +801,10 @@ class WorldService:
                 None,
             )
             if existing is not None:
+                if override:
+                    existing.override = True
+                    if not existing.released_reason:
+                        existing.released_reason = resolved_override_reason
                 return {"acquired": True, "conflict": False, "hold": existing}
 
             cap = hosp.capacity.get(resource.value, 1)
@@ -837,7 +859,8 @@ class WorldService:
                 created_at_min=now,
                 expires_at_min=now + ttl,
                 status=SoftHoldStatus.ACTIVE,
-                released_reason=override_reason if override else None,
+                override=override,
+                released_reason=resolved_override_reason,
             )
             self.holds.append(hold)
             await self.emit(
@@ -878,7 +901,7 @@ class WorldService:
                 and h.resource == resource
                 and h.status == SoftHoldStatus.ACTIVE
             ):
-                is_override_hold = bool(h.released_reason)
+                is_override_hold = bool(h.override or h.released_reason)
                 if is_override_hold and not include_overrides:
                     continue
                 h.status = SoftHoldStatus.RELEASED
@@ -1464,6 +1487,11 @@ class WorldService:
                         "createdAtMin": h.created_at_min,
                         "expiresAtMin": h.expires_at_min,
                         "status": h.status.value,
+                        "override": bool(
+                            h.override
+                            or (h.status == SoftHoldStatus.ACTIVE and bool(h.released_reason))
+                        ),
+                        "releasedReason": h.released_reason,
                     }
                     for h in self.holds
                 ],

@@ -1,0 +1,826 @@
+{
+  "verdict": "GENUINE_IN_FLIGHT_BACKEND_INVARIANT_VIOLATION_EXPOSED_BY_REPLAY_TIMING",
+  "experimentA_wsReactiveTrials": 10,
+  "experimentA_overbookedTrials": 9,
+  "experimentB_serializedReplayTrials": 10,
+  "experimentB_postSettledOverbookedTrials": 0,
+  "experimentB_resetLeakedLastReplayMatchCount": 9,
+  "experimentC_concurrentPollTrials": 10,
+  "experimentC_overbookedInFlightTrials": 1,
+  "details": {
+    "experimentA_wsReactiveOnResourceContradicted": [
+      {
+        "trial": 1,
+        "overbookedDuringCascade": false,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 5,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 6,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 7,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 8,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 9,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      },
+      {
+        "trial": 10,
+        "overbookedDuringCascade": true,
+        "snapshots": [
+          {
+            "triggerEventType": "resource.contradicted",
+            "triggerSeq": 3,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "hospital.twin_updated",
+            "triggerSeq": 4,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 1,
+            "totalCommitted": 2,
+            "overbooked": true,
+            "holdIds": [
+              "hold-case-demo-01-hosp-b-cathLab"
+            ],
+            "demoCasePrimary": "hosp-b",
+            "eventsCount": 4
+          },
+          {
+            "triggerEventType": "post_case_diverted",
+            "triggerSeq": 8,
+            "cap": 1,
+            "used": 1,
+            "activeHoldsCount": 0,
+            "totalCommitted": 1,
+            "overbooked": false,
+            "holdIds": [],
+            "demoCasePrimary": "hosp-c",
+            "eventsCount": 8
+          }
+        ]
+      }
+    ],
+    "experimentB_serializedReplayPostState": [
+      {
+        "trial": 1,
+        "r1MatchedAfterReset": null,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 2,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 3,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 4,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 5,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 6,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 7,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 8,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 9,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      },
+      {
+        "trial": 10,
+        "r1MatchedAfterReset": true,
+        "r2Matched": true,
+        "postR1Overbooked": false,
+        "postR2Overbooked": false,
+        "postR1": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        },
+        "postR2": {
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 0,
+          "totalCommitted": 1,
+          "overbooked": false,
+          "holdIds": [],
+          "demoCasePrimary": "hosp-c",
+          "eventsCount": 15
+        }
+      }
+    ],
+    "experimentC_concurrentPollDuringSingleChaos": [
+      {
+        "trial": 1,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 2,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 3,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 4,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 8,
+        "firstOverbookedSample": {
+          "pollIdx": 0,
+          "cap": 1,
+          "used": 1,
+          "activeHoldsCount": 1,
+          "totalCommitted": 2,
+          "overbooked": true,
+          "holdIds": [
+            "hold-case-demo-01-hosp-b-cathLab"
+          ],
+          "demoCasePrimary": "hosp-b",
+          "eventsCount": 4
+        },
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 5,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 6,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 7,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 8,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 9,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      },
+      {
+        "trial": 10,
+        "causeId": "cause-100-0002-887207",
+        "overbookedInFlightCount": 0,
+        "firstOverbookedSample": null,
+        "postSettledOverbooked": false
+      }
+    ]
+  }
+}

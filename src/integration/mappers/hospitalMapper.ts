@@ -11,13 +11,18 @@ export function parseBackendAgeLabel(
     return { ageMin: 45, cleanSourceLabel: trimmed || 'no observation' };
   }
   const ageMatch = trimmed.match(/(\d+(?:\.\d+)?)\s*(?:min|m)\b/i);
-  const ageMin = ageMatch ? Math.round(Number(ageMatch[1])) : fallbackAgeMin;
+  const ageMin = ageMatch
+    ? Math.round(Number(ageMatch[1]))
+    : /no confirmed feed/i.test(trimmed)
+      ? 45
+      : fallbackAgeMin;
   const stripped = trimmed
-    .replace(/^last confirmed\s+\d+(?:\.\d+)?\s*(?:min|m)\s*ago\s*(?:·\s*)?/i, '')
+    .replace(/^last confirmed\s+\d+(?:\.\d+)?\s*(?:min|m)\s*ago(?:\s*·\s*|\s*$)/i, '')
+    .replace(/^\d+(?:\.\d+)?\s*(?:min|m)\s*ago(?:\s*·\s*|\s*$)/i, '')
     .trim();
   return {
     ageMin,
-    cleanSourceLabel: stripped || trimmed,
+    cleanSourceLabel: stripped || 'confirmed report',
   };
 }
 
@@ -72,7 +77,8 @@ export function mapBackendHospitalTwin(
   const ages = checklist.map((c) => c.ageMin);
   const bottleneckConfirmed = checklist.every((c) => c.capable && c.confirmedAvailable);
   const bottleneckStale = checklist.some((c) => !c.confirmedAvailable || c.ageMin >= 20);
-  const ageMin = ages.length ? Math.min(...ages) : 40;
+  const parsedTwinAge = parseBackendAgeLabel(payload.age_label, 40);
+  const ageMin = ages.length ? Math.min(...ages) : parsedTwinAge.ageMin;
   const stats = hospital?.reliabilityStats ?? { confirmed: 0, contradicted: 0 };
   const total = stats.confirmed + stats.contradicted;
   const trustScore =

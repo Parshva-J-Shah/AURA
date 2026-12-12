@@ -1,0 +1,1191 @@
+{
+  "totalRuns": 10,
+  "passedAllChecks": 0,
+  "harnessChecksPassedExcludingKnownS1": 7,
+  "previewUntracedFps": {
+    "frames": 58,
+    "avgFps": 19.2,
+    "avgFrameMs": 52.01
+  },
+  "runs": [
+    {
+      "runIdx": 1,
+      "scenarioId": "B-run-01",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": true,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 3730.4,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 105.2,
+          "midState": "EN_ROUTE",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 1067.2,
+          "eventToPaintAcceptMs": 3730.4,
+          "crewGoPaintMs": 105.2
+        }
+      },
+      "invariants": {
+        "ok": true,
+        "violations": [],
+        "auditVerified": true,
+        "wsFramesCaptured": 157
+      }
+    },
+    {
+      "runIdx": 2,
+      "scenarioId": "B-run-02",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": true,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 497.2,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 226,
+          "midState": "AWAITING_REPLY",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 858.8,
+          "eventToPaintAcceptMs": 497.2,
+          "crewGoPaintMs": 226
+        }
+      },
+      "invariants": {
+        "ok": true,
+        "violations": [],
+        "auditVerified": true,
+        "wsFramesCaptured": 149
+      }
+    },
+    {
+      "runIdx": 3,
+      "scenarioId": "B-run-03",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": true,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 326.6,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 155.6,
+          "midState": "EN_ROUTE",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 830.3,
+          "eventToPaintAcceptMs": 326.6,
+          "crewGoPaintMs": 155.6
+        }
+      },
+      "invariants": {
+        "ok": true,
+        "violations": [],
+        "auditVerified": true,
+        "wsFramesCaptured": 152
+      }
+    },
+    {
+      "runIdx": 4,
+      "scenarioId": "B-run-04",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": true,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 1084.7,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 180.5,
+          "midState": "AWAITING_REPLY",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 821.2,
+          "eventToPaintAcceptMs": 1084.7,
+          "crewGoPaintMs": 180.5
+        }
+      },
+      "invariants": {
+        "ok": true,
+        "violations": [],
+        "auditVerified": true,
+        "wsFramesCaptured": 149
+      }
+    },
+    {
+      "runIdx": 5,
+      "scenarioId": "B-run-05",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": false,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)",
+        "Global invariants failed: INV-4 capacity exceeded without logged override: hosp-b.cathLab used=1 + holds=1 > cap=1"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 424,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 255,
+          "midState": "EN_ROUTE",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 859.2,
+          "eventToPaintAcceptMs": 424,
+          "crewGoPaintMs": 255
+        }
+      },
+      "invariants": {
+        "ok": false,
+        "violations": [
+          "INV-4 capacity exceeded without logged override: hosp-b.cathLab used=1 + holds=1 > cap=1"
+        ],
+        "auditVerified": true,
+        "wsFramesCaptured": 152
+      }
+    },
+    {
+      "runIdx": 6,
+      "scenarioId": "B-run-06",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": false,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)",
+        "Global invariants failed: INV-4 capacity exceeded without logged override: hosp-b.cathLab used=1 + holds=1 > cap=1"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 627.3,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 73.4,
+          "midState": "AWAITING_REPLY",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 823.9,
+          "eventToPaintAcceptMs": 627.3,
+          "crewGoPaintMs": 73.4
+        }
+      },
+      "invariants": {
+        "ok": false,
+        "violations": [
+          "INV-4 capacity exceeded without logged override: hosp-b.cathLab used=1 + holds=1 > cap=1"
+        ],
+        "auditVerified": true,
+        "wsFramesCaptured": 149
+      }
+    },
+    {
+      "runIdx": 7,
+      "scenarioId": "B-run-07",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": true,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 397.1,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 60.2,
+          "midState": "AWAITING_REPLY",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 789.9,
+          "eventToPaintAcceptMs": 397.1,
+          "crewGoPaintMs": 60.2
+        }
+      },
+      "invariants": {
+        "ok": true,
+        "violations": [],
+        "auditVerified": true,
+        "wsFramesCaptured": 149
+      }
+    },
+    {
+      "runIdx": 8,
+      "scenarioId": "B-run-08",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": true,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 427.8,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 91.3,
+          "midState": "AWAITING_REPLY",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 857.4,
+          "eventToPaintAcceptMs": 427.8,
+          "crewGoPaintMs": 91.3
+        }
+      },
+      "invariants": {
+        "ok": true,
+        "violations": [],
+        "auditVerified": true,
+        "wsFramesCaptured": 149
+      }
+    },
+    {
+      "runIdx": 9,
+      "scenarioId": "B-run-09",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": true,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 336,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 40.9,
+          "midState": "AWAITING_REPLY",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 748.4,
+          "eventToPaintAcceptMs": 336,
+          "crewGoPaintMs": 40.9
+        }
+      },
+      "invariants": {
+        "ok": true,
+        "violations": [],
+        "auditVerified": true,
+        "wsFramesCaptured": 149
+      }
+    },
+    {
+      "runIdx": 10,
+      "scenarioId": "B-run-10",
+      "passedAllChecks": false,
+      "harnessChecksWithoutKnownS1": false,
+      "defects": [
+        "S1-02 Card age mismatch (A_15m_vs_40m=true, C_15m_vs_9m=true)",
+        "S1-01 B5 Case did not reach CLOSED (state=ARRIVED, activeHoldsLeft=0)",
+        "Global invariants failed: INV-4 capacity exceeded without logged override: hosp-b.cathLab used=1 + holds=1 > cap=1"
+      ],
+      "checks": {
+        "B1": {
+          "ok": true,
+          "badgeText": "🟡 Live (degraded)",
+          "threeWay": {
+            "ok": true,
+            "diffs": [],
+            "apiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "uiRanking": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ]
+          },
+          "ageConflictA": true,
+          "ageConflictC": true,
+          "uiB1": {
+            "rankingOrder": [
+              "hosp-b",
+              "hosp-a",
+              "hosp-c"
+            ],
+            "readinessByHospital": {
+              "hosp-a": 37,
+              "hosp-b": 92,
+              "hosp-c": 80
+            },
+            "etByHospital": {
+              "hosp-a": 50.8,
+              "hosp-b": 42.2,
+              "hosp-c": 53
+            },
+            "cardAgeLines": {
+              "hosp-a": "#2Hospital ALast confirmed 15m ago · last confirmed 40 min ago · crew report (SIM)50.8mE[T]ETA 12–18m(15m)Ready: 37/100LowPending ⏳Confirm cathLab",
+              "hosp-b": "#1Hospital BPRIMARYLast confirmed 4m ago · last confirmed 4 min ago · hospital reply (SIM)42.2mE[T]ETA 22–30m(26m)Ready: 92/100HighPending ⏳Confirm cathLab",
+              "hosp-c": "#3Hospital CBACKUPLast confirmed 15m ago · last confirmed 9 min ago · hospital reply (SIM)53.0mE[T]ETA 26–38m(32m)Ready: 80/100MediumPending ⏳✅ cathLab"
+            },
+            "bPrimary": true,
+            "cBackup": true
+          }
+        },
+        "B2": {
+          "ok": true,
+          "hasOpChip": true,
+          "hasConfB": true,
+          "hasConfA": true,
+          "mathMatches": true
+        },
+        "B3": {
+          "ok": true,
+          "eventToPaintAcceptMs": 339.9,
+          "bStill92": true,
+          "acceptsNotReservedText": true
+        },
+        "B4": {
+          "ok": true,
+          "readinessAfterConfirm": 96,
+          "ageLabel": "last confirmed 0 min ago · hospital reply (SIM)"
+        },
+        "B5": {
+          "ok": false,
+          "crewGoPaintMs": 76.5,
+          "midState": "AWAITING_REPLY",
+          "afterArriveState": "ARRIVED",
+          "activeHoldsLeftForDemo": 0
+        },
+        "B6": {
+          "ok": true,
+          "disclosureEventCount": 2,
+          "tiersUnlockedInEventLog": [
+            {
+              "disclosure_tier": 2,
+              "note": "Tier 2 clinical context unlocked",
+              "tier": 2
+            },
+            {
+              "disclosure_tier": 3,
+              "note": "Tier 3 clinical context unlocked",
+              "tier": 3
+            }
+          ]
+        },
+        "B7": {
+          "ok": true,
+          "familyAuthCalls": 0,
+          "leakedMed": []
+        },
+        "B8": {
+          "ok": true,
+          "replayText": "Replay matched ✅ · Seed 202604\nChain tip: b830ee35257efde2…"
+        },
+        "B9": {
+          "firstLoadMs": 746.2,
+          "eventToPaintAcceptMs": 339.9,
+          "crewGoPaintMs": 76.5
+        }
+      },
+      "invariants": {
+        "ok": false,
+        "violations": [
+          "INV-4 capacity exceeded without logged override: hosp-b.cathLab used=1 + holds=1 > cap=1"
+        ],
+        "auditVerified": true,
+        "wsFramesCaptured": 149
+      }
+    }
+  ]
+}

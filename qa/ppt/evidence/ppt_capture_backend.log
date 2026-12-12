@@ -1,0 +1,71 @@
+INFO:     Started server process [18648]
+INFO:     Waiting for application startup.
+{"ts":"2026-12-12T17:48:48.853519+00:00","level":"INFO","logger":"aura","request_id":"-","msg":"AURA backend startup","data":{"env":"development","city":"mumbai","bus_backend":"memory","events_loaded":4}}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63523 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63532 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63532 - "GET /v1/cases/case-demo-01/explain HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63532 - "GET /v1/trust/provenance HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "GET /v1/trust/privacy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63532 - "GET /v1/kpis HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63532 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "GET /v1/cases/case-demo-01/explain HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63532 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/benchmark/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63532 - "POST /v1/benchmark/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63540 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63541 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63544 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63545 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63547 - "WebSocket /ws?role=dispatcher&format=bus&since_seq=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItZGlzcGF0Y2hlciIsInJvbGUiOiJkaXNwYXRjaGVyIiwiZGVtbyI6dHJ1ZSwiaWF0IjoxNzk3MDk3NzM0LCJleHAiOjE3OTcxMDQ5MzR9.N3EN5l9RLvDg1557lHuMAfl-CH9Tn0cqOfe-SPBublM" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63550 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63548 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63552 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63554 - "POST /v1/chaos/hindmata_flooded HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63555 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63559 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63561 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63563 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63565 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63572 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63573 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63574 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63575 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63577 - "WebSocket /ws?role=hospital&format=bus&since_seq=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItaG9zcGl0YWwiLCJyb2xlIjoiaG9zcGl0YWwiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTc3MzcsImV4cCI6MTc5NzEwNDkzN30.hz3Z0B2nTFxeZkU8XaJ3U99DRwsY-rvmzMRDrKqAZk4" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63578 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63579 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63581 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63583 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63585 - "POST /v1/cases/case-demo-01/handshake HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63587 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63589 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63591 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63593 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63595 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63597 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63599 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63601 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63603 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63605 - "GET /v1/hospitals/hosp-b/twin?condition=cardiac HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "POST /v1/sim/reset?seed=202604 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63607 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63609 - "POST /v1/auth/demo-login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63611 - "GET /v1/sim/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63613 - "POST /v1/cases/case-demo-01/recommend HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63615 - "WebSocket /ws?role=judge&format=bus&since_seq=1&token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ3ZWItanVkZ2UiLCJyb2xlIjoianVkZ2UiLCJkZW1vIjp0cnVlLCJpYXQiOjE3OTcwOTc3MzgsImV4cCI6MTc5NzEwNDkzOH0.j68yu7BTIJR5gUIV3XMcn2XUZutt9RINwVCsIvbVn9o" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63617 - "GET /v1/audit/verify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63619 - "POST /v1/benchmark/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63621 - "GET /v1/benchmark/bench-cb4736f34c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63623 - "GET /v1/benchmark/bench-cb4736f34c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63523 - "GET /v1/audit/verify HTTP/1.1" 200 OK

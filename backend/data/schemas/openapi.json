@@ -1309,7 +1309,7 @@
         "tags": [
           "ambulances"
         ],
-        "summary": "Toggle tunnel connectivity loss for an ambulance",
+        "summary": "Set or toggle tunnel connectivity loss idempotently",
         "operationId": "toggle_ambulance_offline_v1_ambulances__ambulance_id__offline_post",
         "parameters": [
           {
@@ -1322,6 +1322,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AmbulanceOfflineRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3114,6 +3131,38 @@
           "hospital_id"
         ],
         "title": "AcquireHoldRequest"
+      },
+      "AmbulanceOfflineRequest": {
+        "properties": {
+          "offline": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offline"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "offline",
+                  "tunnel"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mode"
+          }
+        },
+        "type": "object",
+        "title": "AmbulanceOfflineRequest"
       },
       "ArriveCaseRequest": {
         "properties": {

@@ -56,6 +56,22 @@ export function releaseHoldsForCase(holds: SoftHold[], caseId: string): SoftHold
   return holds.map((h) => (h.caseId === caseId && h.status === 'active' ? { ...h, status: 'released' } : h));
 }
 
+export function releaseNonOverrideHoldsForHospitalResource(
+  holds: SoftHold[],
+  hospitalId: string,
+  resource: ResourceKey,
+  reason = `${hospitalId}_${resource}_unavailable`,
+): SoftHold[] {
+  return holds.map((h) => {
+    if (h.hospitalId === hospitalId && h.resource === resource && h.status === 'active') {
+      const isOverride = Boolean(h.override || h.releasedReason);
+      if (isOverride) return h;
+      return { ...h, status: 'released', releasedReason: reason };
+    }
+    return h;
+  });
+}
+
 export function tryAcquireSoftHold(params: {
   holds: SoftHold[];
   hospital: Hospital;
@@ -64,6 +80,8 @@ export function tryAcquireSoftHold(params: {
   resource: ResourceKey;
   simTimeMin: number;
   durationMin?: number;
+  override?: boolean;
+  overrideReason?: string;
 }): {
   acquired: boolean;
   conflict: boolean;
@@ -71,7 +89,18 @@ export function tryAcquireSoftHold(params: {
   hold?: SoftHold;
   slotInfo: SlotAvailability;
 } {
-  const { holds, hospital, caseId, ambulanceId, resource, simTimeMin, durationMin = 10 } = params;
+  const {
+    holds,
+    hospital,
+    caseId,
+    ambulanceId,
+    resource,
+    simTimeMin,
+    durationMin = 10,
+    override = false,
+    overrideReason,
+  } = params;
+  const resolvedOverrideReason = override ? overrideReason?.trim() || 'dispatcher_override' : undefined;
 
   const updated = expireStaleHolds(holds, simTimeMin);
   const existingForCase = updated.find(
@@ -80,10 +109,24 @@ export function tryAcquireSoftHold(params: {
   const slotInfo = getAvailableSlots({ hospital, resource, holds: updated, simTimeMin, excludeCaseId: caseId });
 
   if (existingForCase) {
+    if (override && !existingForCase.override) {
+      const promoted: SoftHold = {
+        ...existingForCase,
+        override: true,
+        releasedReason: existingForCase.releasedReason || resolvedOverrideReason,
+      };
+      return {
+        acquired: true,
+        conflict: false,
+        nextHolds: updated.map((h) => (h.id === promoted.id ? promoted : h)),
+        hold: promoted,
+        slotInfo,
+      };
+    }
     return { acquired: true, conflict: false, nextHolds: updated, hold: existingForCase, slotInfo };
   }
 
-  if (slotInfo.available <= 0) {
+  if (slotInfo.available <= 0 && !override) {
     const conflictHold: SoftHold = {
       id: `hold-conflict-${caseId}-${hospital.id}-${simTimeMin}`,
       caseId,
@@ -112,6 +155,7 @@ export function tryAcquireSoftHold(params: {
     createdAtMin: simTimeMin,
     expiresAtMin: simTimeMin + durationMin,
     status: 'active',
+    ...(override ? { override: true, releasedReason: resolvedOverrideReason } : {}),
   };
 
   return {
