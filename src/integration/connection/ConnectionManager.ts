@@ -8,6 +8,8 @@ import { useConnectionStore } from './connectionStore';
 import { useSimStore } from '../../engine/store';
 import { toUiWeatherMode } from '../mappers';
 import { useUiStore } from '../../design/themes';
+import { applyBackendEnvelope } from '../store/eventReducer';
+import { useLiveReadStore } from '../store/liveReadStore';
 
 class AuraConnectionManager {
   private wsBus: WebSocketBus | null = null;
@@ -21,6 +23,7 @@ class AuraConnectionManager {
     if (this.started) return;
     this.started = true;
     this.activeRole = inferRoleFromPath(initialPathname);
+    this.subscribeEnvelopes(applyBackendEnvelope);
 
     const mode = INTEGRATION_CONFIG.backendMode;
     useConnectionStore.getState().setMeta({ configuredMode: mode });
@@ -113,6 +116,11 @@ class AuraConnectionManager {
       }
       if (simSnap.weather_mode) {
         useUiStore.getState().setWeatherMode(toUiWeatherMode(simSnap.weather_mode));
+      }
+
+      const selCaseId = useSimStore.getState().selectedCaseId;
+      if (selCaseId) {
+        await useLiveReadStore.getState().fetchCaseEvaluation(selCaseId);
       }
 
       this.openWs(simSnap.events_count);

@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useSimStore } from '../../engine/store';
+import { useCaseEvaluation } from '../../integration/hooks/useLiveEvaluation';
 import { CHAOS_ACTIONS } from '../../engine/chaos';
 import { CAPABILITY_MATRIX } from '../../data/capabilityMatrix';
 import type { ConditionType, EmergencyCase } from '../../engine/schemas';
@@ -43,10 +44,9 @@ const RESPONSIVENESS_BADGE: Record<string, string> = {
 
 export const CommandCenterPage: React.FC = () => {
   const simpleMode = useUiStore((s) => s.simpleMode);
-  const { weatherMode, isRaining } = useWeather();
+  const { isRaining } = useWeather();
 
   const hospitals = useSimStore((s) => s.hospitals);
-  const floodSpots = useSimStore((s) => s.floodSpots);
   const cases = useSimStore((s) => s.cases);
   const ambulances = useSimStore((s) => s.ambulances);
   const holds = useSimStore((s) => s.holds);
@@ -55,7 +55,6 @@ export const CommandCenterPage: React.FC = () => {
   const selectedHospitalId = useSimStore((s) => s.selectedHospitalId);
   const lastUpdatedAt = useSimStore((s) => s.lastUpdatedAt);
 
-  const evaluateCase = useSimStore((s) => s.evaluateCase);
   const selectCase = useSimStore((s) => s.selectCase);
   const selectHospital = useSimStore((s) => s.selectHospital);
   const setHourOfDay = useSimStore((s) => s.setHourOfDay);
@@ -72,10 +71,7 @@ export const CommandCenterPage: React.FC = () => {
     [cases, selectedCaseId],
   );
 
-  const evaluation = useMemo(
-    () => evaluateCase(activeCase?.id),
-    [evaluateCase, activeCase, hospitals, floodSpots, holds, hourOfDay, weatherMode],
-  );
+  const evaluation = useCaseEvaluation(activeCase?.id);
 
   // Track previous ranks for +Δ badge on FLIP rank swaps
   const prevRanksRef = useRef<Record<string, number>>({});
@@ -553,6 +549,7 @@ export const CommandCenterPage: React.FC = () => {
               selectedHospitalId={selectedHospitalId}
               primaryHospitalId={activeCase?.primaryHospitalId ?? null}
               backupHospitalId={activeCase?.backupHospitalId ?? null}
+              explainMeta={evaluation.explainMeta}
             />
           )}
         </section>

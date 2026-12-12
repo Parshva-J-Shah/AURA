@@ -1,6 +1,7 @@
 import React from 'react';
 import { AlertCircle, CheckCircle2, Clock, ShieldCheck, XCircle } from 'lucide-react';
 import type { RankedHospital } from '../../engine/router';
+import type { LiveCaseEvaluationSnapshot } from '../../integration/mappers';
 import { ConfidenceChip } from './ConfidenceChip';
 import { SimChip } from './SimChip';
 import { WhatsThisPopover } from './WhatsThisPopover';
@@ -10,6 +11,7 @@ interface ExplainPanelProps {
   selectedHospitalId: string;
   primaryHospitalId: string | null;
   backupHospitalId: string | null;
+  explainMeta?: LiveCaseEvaluationSnapshot['explainMeta'];
 }
 
 const RESPONSIVENESS_LABEL: Record<string, { text: string; tone: string }> = {
@@ -25,6 +27,7 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({
   selectedHospitalId,
   primaryHospitalId,
   backupHospitalId,
+  explainMeta,
 }) => {
   const target =
     ranked.find((r) => r.hospital.id === selectedHospitalId) ??
@@ -78,7 +81,9 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({
             </span>
             <SimChip />
           </div>
-          <span className="text-[10px] text-muted">Operational ranking, not a clinical probability.</span>
+          <span className="text-[10px] text-muted">
+            {explainMeta?.operationalChip ?? 'Operational ranking, not a clinical probability.'}
+          </span>
         </div>
       </div>
 
@@ -129,8 +134,17 @@ export const ExplainPanel: React.FC<ExplainPanelProps> = ({
           E[T] = ETA_mid + (1 − P_ready) × D + W
         </div>
         <div className="font-mono text-xs text-pulse tabular-nums">
-          = {eta.midMin} + (1 − {p.toFixed(2)}) × {hospital.detourPenaltyMin} + {hospital.doorToTreatmentMin} ={' '}
-          <strong className="text-sm text-text">{expectedTimeMin.toFixed(1)} min</strong>
+          {hospital.id === primaryHospitalId && explainMeta?.substitutedMath ? (
+            <>
+              ={' '}
+              <strong className="text-sm text-text">{explainMeta.substitutedMath}</strong>
+            </>
+          ) : (
+            <>
+              = {eta.midMin} + (1 − {p.toFixed(2)}) × {hospital.detourPenaltyMin} + {hospital.doorToTreatmentMin} ={' '}
+              <strong className="text-sm text-text">{expectedTimeMin.toFixed(1)} min</strong>
+            </>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted tabular-nums">
           <span>ETA range: {eta.rangeMin[0]}–{eta.rangeMin[1]}m (worst-case tie-break: {eta.worstCaseMin}m)</span>

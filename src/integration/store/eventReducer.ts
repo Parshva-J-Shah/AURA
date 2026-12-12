@@ -1,0 +1,254 @@
+import { useUiStore } from '../../design/themes';
+import type { AuditEntry, SoftHold, TimelineEvent } from '../../engine/schemas';
+import { useSimStore } from '../../engine/store';
+import { auraClient } from '../api/client';
+import { useConnectionStore } from '../connection/connectionStore';
+import type { EventEnvelope } from '../guards/schemas';
+import {
+  applyHandshakeResponsivenessOnly,
+  toFrontendCaseState,
+  toUiWeatherMode,
+} from '../mappers';
+import { useLiveReadStore } from './liveReadStore';
+
+let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+
+function scheduleSyncAndRecommend(caseId?: string | null): void {
+  if (refreshTimer) clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(() => {
+    refreshTimer = null;
+    void syncSnapshotAndEval(caseId ?? useSimStore.getState().selectedCaseId);
+  }, 60);
+}
+
+export async function syncSnapshotAndEval(caseId?: string): Promise<void> {
+  try {
+    const snap = await auraClient.getSimState();
+    const syncPayload = snap.syncable_state?.payload as Record<string, unknown> | undefined;
+    if (syncPayload) {
+      useSimStore.getState().hydrateFromSync(syncPayload);
+    }
+    if (snap.weather_mode) {
+      useUiStore.getState().setWeatherMode(toUiWeatherMode(snap.weather_mode));
+    }
+    useConnectionStore.getState().setMeta({
+      seed: snap.seed,
+      chainTip: snap.chain_tip,
+      lastSeq: Math.max(useConnectionStore.getState().lastSeq, snap.events_count),
+    });
+    const targetId = caseId || useSimStore.getState().selectedCaseId;
+    if (targetId) {
+      await useLiveReadStore.getState().fetchCaseEvaluation(targetId);
+    }
+    useLiveReadStore.getState().bumpEvalGeneration();
+  } catch {
+    // Ignore transient errors cleanly; stream continues
+  }
+}
+
+export function applyBackendEnvelope(env: EventEnvelope): void {
+  const sim = useSimStore.getState();
+  const live = useLiveReadStore.getState();
+  const type = String(env.type);
+  const payload = env.payload ?? {};
+
+  live.recordCauseEvent(env);
+
+  // Append non-noisy timeline + audit events incrementally
+  if (type !== 'ambulance.position' && type !== 'benchmark.progress') {
+    const sev: TimelineEvent['severity'] =
+      type.includes('conflict') || type.includes('contradict') || type.includes('chaos')
+        ? 'critical'
+        : type.includes('unconfirmed') || type.includes('pnr') || type.includes('flood') || type.includes('divert')
+          ? 'warn'
+          : type.includes('confirm') || type.includes('accept') || type.includes('arrived') || type.includes('completed')
+            ? 'success'
+            : 'info';
+
+    const tlItem: TimelineEvent = {
+      id: `tl-be-${env.seq}`,
+      simTimeMin: Number(env.sim_ts.toFixed(1)),
+      wallTimeIso: env.wall_ts,
+      type: type.startsWith('hold')
+        ? 'hold'
+        : type.startsWith('chaos')
+          ? 'chaos'
+          : type.startsWith('handshake')
+            ? 'prealert'
+            : type.startsWith('disclosure') || type.startsWith('retention')
+              ? 'privacy'
+              : 'routing',
+      title: type.replace('.', ' · '),
+      detail: typeof payload.note === 'string'
+        ? payload.note
+        : typeof payload.reason === 'string'
+          ? payload.reason
+          : JSON.stringify(payload).slice(0, 140),
+      severity: sev,
+    };
+
+    const auditEntry: AuditEntry = {
+      id: `aud-be-${env.seq}`,
+      wallTimeIso: env.wall_ts,
+      simTimeMin: Number(env.sim_ts.toFixed(1)),
+      actor: (env.actor_role as AuditEntry['actor']) || 'engine',
+      action: type.toUpperCase().replace('.', '_'),
+      caseId: env.case_id ?? undefined,
+      hospitalId: typeof payload.hospital_id === 'string' ? payload.hospital_id : undefined,
+      details: tlItem.detail,
+      sim: true,
+    };
+
+    useSimStore.setState((s) => ({
+      simTimeMin: env.sim_ts,
+      lastUpdatedAt: Date.now(),
+      auditLog: [auditEntry, ...s.auditLog].slice(0, 120),
+      cases: env.case_id
+        ? s.cases.map((c) =>
+            c.id === env.case_id ? { ...c, timeline: [tlItem, ...c.timeline].slice(0, 40) } : c,
+          )
+        : s.cases,
+    }));
+  }
+
+  // Specific fast-path mutations
+  if (type === 'ambulance.position') {
+    const ambId = String(payload.ambulance_id ?? '');
+    if (ambId) {
+      const extrapolated = Boolean(payload.extrapolated);
+      live.setExtrapolated(ambId, extrapolated);
+      useSimStore.setState((s) => ({
+        ambulances: s.ambulances.map((a) =>
+          a.id === ambId
+            ? {
+                ...a,
+                lat: typeof payload.lat === 'number' ? payload.lat : a.lat,
+                lng: typeof payload.lng === 'number' ? payload.lng : a.lng,
+                bearing: typeof payload.bearing === 'number' ? payload.bearing : a.bearing,
+                progress: typeof payload.progress === 'number' ? payload.progress : a.progress,
+                speedKmh: typeof payload.speed_kmh === 'number' ? payload.speed_kmh : a.speedKmh,
+                inFloodZone: typeof payload.in_flood_zone === 'boolean' ? payload.in_flood_zone : a.inFloodZone,
+              }
+            : a,
+        ),
+      }));
+    }
+    return;
+  }
+
+  if (type === 'ambulance.offline' || type === 'ambulance.reconnected') {
+    const ambId = String(payload.ambulance_id ?? '');
+    const isOff = type === 'ambulance.offline';
+    useSimStore.setState((s) => ({
+      ambulances: s.ambulances.map((a) => (a.id === ambId ? { ...a, offlineMode: isOff } : a)),
+    }));
+    live.setExtrapolated(ambId, isOff);
+    return;
+  }
+
+  if (type === 'weather.changed') {
+    if (typeof payload.weather_mode === 'string') {
+      useUiStore.getState().setWeatherMode(toUiWeatherMode(payload.weather_mode));
+    }
+    if (typeof payload.rainfall_mm_hr === 'number') {
+      useUiStore.getState().setRainfallMmHr(payload.rainfall_mm_hr);
+    }
+    scheduleSyncAndRecommend(env.case_id ?? sim.selectedCaseId);
+    return;
+  }
+
+  if (type === 'flood.zone_activated') {
+    const fid = String(payload.flood_spot_id ?? '');
+    if (fid) {
+      useSimStore.setState((s) => ({
+        floodSpots: s.floodSpots.map((f) => (f.id === fid ? { ...f, flooded: true } : f)),
+      }));
+    }
+    scheduleSyncAndRecommend(env.case_id ?? sim.selectedCaseId);
+    return;
+  }
+
+  if (type === 'handshake.replied' || type === 'handshake.unconfirmed') {
+    const hospId = String(payload.hospital_id ?? '');
+    const hsState = type === 'handshake.unconfirmed' ? 'UNCONFIRMED' : String(payload.state ?? 'PENDING');
+    const reason = typeof payload.reason === 'string' ? payload.reason : null;
+    useSimStore.setState((s) => ({
+      hospitals: s.hospitals.map((h) =>
+        h.id === hospId ? applyHandshakeResponsivenessOnly(h, hsState, env.sim_ts, reason) : h,
+      ),
+      toasts:
+        type === 'handshake.unconfirmed'
+          ? [
+              {
+                id: `toast-unconf-${env.seq}`,
+                title: 'Unconfirmed ⚠️ — Hospital Reply Timeout',
+                detail: `${hospId} did not answer pre-alert; dispatcher alerted.`,
+                severity: 'warn' as const,
+                createdAt: Date.now(),
+              },
+              ...s.toasts,
+            ].slice(0, 4)
+          : s.toasts,
+    }));
+    return;
+  }
+
+  if (type === 'disclosure.unlocked') {
+    const tier = Number(payload.tier ?? 1) as 0 | 1 | 2 | 3;
+    if (env.case_id) {
+      useSimStore.setState((s) => ({
+        cases: s.cases.map((c) => (c.id === env.case_id ? { ...c, disclosureTier: tier } : c)),
+      }));
+    }
+    return;
+  }
+
+  if (type === 'benchmark.progress') {
+    const pct = Number(payload.progress_pct ?? 10);
+    live.setBenchmarkProgress(pct);
+    return;
+  }
+
+  if (type === 'benchmark.completed') {
+    live.setBenchmarkProgress(100);
+    const benchId = typeof payload.benchmark_id === 'string' ? payload.benchmark_id : null;
+    if (benchId) {
+      void auraClient
+        .getBenchmark(benchId)
+        .then((raw) => {
+          void raw;
+        })
+        .catch(() => {});
+    }
+    return;
+  }
+
+  if (type === 'hold.placed') {
+    const newHold: SoftHold = {
+      id: String(payload.hold_id ?? `hold-be-${env.seq}`),
+      caseId: String(env.case_id ?? ''),
+      ambulanceId: String(payload.ambulance_id ?? 'amb-108-01'),
+      hospitalId: String(payload.hospital_id ?? ''),
+      resource: (String(payload.resource ?? 'cathLab') as SoftHold['resource']),
+      createdAtMin: env.sim_ts,
+      expiresAtMin: Number(payload.expires_at_min ?? env.sim_ts + 10),
+      status: 'active',
+    };
+    useSimStore.setState((s) => ({
+      holds: [...s.holds.filter((h) => h.id !== newHold.id), newHold],
+    }));
+    scheduleSyncAndRecommend(env.case_id);
+    return;
+  }
+
+  if (type === 'case.state_changed' && env.case_id && typeof payload.state === 'string') {
+    useSimStore.setState((s) => ({
+      cases: s.cases.map((c) =>
+        c.id === env.case_id ? { ...c, state: toFrontendCaseState(String(payload.state)) } : c,
+      ),
+    }));
+  }
+
+  // Trigger fast server evaluation sync for case/resource/chaos/reset/divert/override/ranking events
+  scheduleSyncAndRecommend(env.case_id ?? sim.selectedCaseId);
+}

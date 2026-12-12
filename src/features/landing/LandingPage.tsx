@@ -17,6 +17,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useSimStore } from '../../engine/store';
+import { useCaseEvaluation } from '../../integration/hooks/useLiveEvaluation';
 import { runSeededBenchmark } from '../../engine/benchmarkEngine';
 import { MUMBAI_REALITY_FACTS } from '../../data/literature';
 import { useUiStore } from '../../design/themes';
@@ -48,9 +49,8 @@ export const LandingPage: React.FC = () => {
 
   const hospitals = useSimStore((s) => s.hospitals);
   const assumptions = useSimStore((s) => s.assumptions);
-  const evaluateCase = useSimStore((s) => s.evaluateCase);
 
-  const goldenSnap = useMemo(() => evaluateCase('case-demo-01'), [evaluateCase, hospitals]);
+  const goldenSnap = useCaseEvaluation('case-demo-01');
   const benchProof = useMemo(
     () => runSeededBenchmark({ totalCases: 240, assumptions }),
     [assumptions],
