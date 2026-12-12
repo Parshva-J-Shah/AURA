@@ -64,5 +64,26 @@
     "copyLink": "Copy tracking link",
     "copied": "Link copied",
     "shareQr": "Scan to open live tracking"
+  },
+  "connection": {
+    "live": "🟢 Live backend",
+    "degraded": "🟡 Live (degraded)",
+    "reconnecting": "🔄 Reconnecting",
+    "fallbackSim": "🧪 Local simulation",
+    "offline": "📴 Offline",
+    "connecting": "🔄 Connecting",
+    "unreachable": "Backend unreachable",
+    "unreachableDesc": "VITE_BACKEND_MODE is set to live, but the AURA backend did not respond.",
+    "continueLocal": "Continue in local simulation",
+    "reconnectLive": "Reconnect to live backend",
+    "bannerLive": "Computed by the AURA backend engine (simulated data)",
+    "bannerSim": "Local in-browser simulation",
+    "mode": "Mode",
+    "lastEvent": "Last event",
+    "seq": "Sequence",
+    "latency": "Latency",
+    "seed": "Seed",
+    "chain": "Audit chain",
+    "version": "Backend"
   }
 }

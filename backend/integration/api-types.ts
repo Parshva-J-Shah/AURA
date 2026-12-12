@@ -73,6 +73,10 @@ export interface DemoLoginRequest {
   role: Role;
 }
 
+export interface DisclosureTierRequest {
+  tier: 1 | 2 | 3;
+}
+
 export interface DivertCaseRequest {
   reason?: string;
 }
@@ -142,6 +146,10 @@ export interface ResourceToggleRequest {
 }
 
 export type Role = "dispatcher" | "crew" | "hospital" | "family" | "judge" | "admin";
+
+export interface SimHourRequest {
+  hour_of_day: number;
+}
 
 export interface SimPauseRequest {
   paused: boolean;

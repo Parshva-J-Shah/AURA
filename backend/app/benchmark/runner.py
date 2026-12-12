@@ -70,6 +70,16 @@ class BenchmarkManager:
         )
 
         if cache_key in self._cache:
+            await world.emit(
+                event_type=DomainEventType.BENCHMARK_PROGRESS.value,
+                actor_role=Role.JUDGE,
+                payload={
+                    "benchmark_id": bench_id,
+                    "progress_pct": 65,
+                    "cases_done": int(total_cases * 0.65),
+                },
+                provenance=Provenance.SIMULATED,
+            )
             result = dict(self._cache[cache_key])
         else:
             loop = asyncio.get_running_loop()
@@ -83,7 +93,23 @@ class BenchmarkManager:
                 "true_ready_stale_prob": true_ready_stale_prob,
             }
             with ProcessPoolExecutor(max_workers=2) as pool:
-                result = await loop.run_in_executor(pool, _worker_entrypoint, worker_args)
+                fut = loop.run_in_executor(pool, _worker_entrypoint, worker_args)
+                for pct in (35, 65, 85):
+                    if fut.done():
+                        break
+                    await asyncio.sleep(0.18)
+                    if not fut.done():
+                        await world.emit(
+                            event_type=DomainEventType.BENCHMARK_PROGRESS.value,
+                            actor_role=Role.JUDGE,
+                            payload={
+                                "benchmark_id": bench_id,
+                                "progress_pct": pct,
+                                "cases_done": int(total_cases * pct / 100),
+                            },
+                            provenance=Provenance.SIMULATED,
+                        )
+                result = await fut
             self._cache[cache_key] = dict(result)
 
         result_with_id = {

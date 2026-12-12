@@ -95,6 +95,8 @@ async def create_hold(
             "request_id": getattr(request.state, "request_id", None),
             "sim_ts": w.clock.now_min(),
             "provenance": Provenance.DERIVED.value,
+            "reason_code": "HOLD_SLOT_CONFLICT",
+            "reason_params": {"hospital": body.hospital_id, "resource": res_key.value},
             "reason": (
                 f"Slot conflict: {body.hospital_id} has 0 free {res_key.value} slots remaining."
             ),

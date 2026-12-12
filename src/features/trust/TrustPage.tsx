@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Lock, ShieldAlert, ShieldCheck, Unlock } from 'lucide-react';
 import { useSimStore } from '../../engine/store';
 import { SimChip } from '../../components/ui/SimChip';
+import { useConnectionStore } from '../../integration/connection/connectionStore';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
 
 type TrustTab = 'real-sim' | 'privacy' | 'safety';
 
@@ -28,6 +30,41 @@ const DELIBERATELY_EXCLUDED = [
 export const TrustPage: React.FC = () => {
   const [tab, setTab] = useState<TrustTab>('real-sim');
   const auditLog = useSimStore((s) => s.auditLog);
+  const selectedCaseId = useSimStore((s) => s.selectedCaseId);
+  const isLiveBackend = useConnectionStore((s) => s.isLiveBackend);
+  const evalGeneration = useLiveReadStore((s) => s.evalGeneration);
+  const liveTrustProvenance = useLiveReadStore((s) => s.liveTrustProvenance);
+  const liveAuditVerify = useLiveReadStore((s) => s.liveAuditVerify);
+  const fetchTrustBundle = useLiveReadStore((s) => s.fetchTrustBundle);
+
+  useEffect(() => {
+    if (isLiveBackend) {
+      void fetchTrustBundle(selectedCaseId);
+    }
+  }, [isLiveBackend, evalGeneration, selectedCaseId, fetchTrustBundle]);
+
+  const displayedRows =
+    isLiveBackend && liveTrustProvenance
+      ? liveTrustProvenance.rows.map((r) => ({
+          layer: r.dataset,
+          source: r.source,
+          provenance: r.provenance,
+          status:
+            r.provenance === 'real'
+              ? r.penaltyWeightsProvenance
+                ? `Real geo · ${r.penaltyWeightsProvenance} weights`
+                : 'Real open geo data'
+              : `Simulated (${r.provenance.toUpperCase()})`,
+        }))
+      : REAL_VS_SIM_ROWS.map((r) => ({
+          ...r,
+          provenance: r.status.includes('Simulated') ? ('simulated' as const) : ('real' as const),
+        }));
+
+  const displayedExcluded =
+    isLiveBackend && liveTrustProvenance?.deliberatelyExcluded.length
+      ? liveTrustProvenance.deliberatelyExcluded.map((item) => ({ item, reason: 'Listed by backend /v1/trust/provenance honesty matrix.' }))
+      : DELIBERATELY_EXCLUDED;
 
   return (
     <div className="p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-5">
@@ -37,7 +74,23 @@ export const TrustPage: React.FC = () => {
             <ShieldCheck className="w-5 h-5 text-go" />
             <h1 className="font-display text-xl font-bold text-text">Data Honesty, Privacy &amp; Clinical Safety</h1>
           </div>
-          <SimChip />
+          <div className="flex items-center gap-2 flex-wrap">
+            {isLiveBackend && liveAuditVerify && (
+              <span
+                data-testid="audit-verify-chip"
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border font-mono text-[11px] font-semibold ${
+                  liveAuditVerify.ok
+                    ? 'border-go/45 bg-go/15 text-go'
+                    : 'border-emergency/45 bg-emergency/15 text-emergency'
+                }`}
+              >
+                {liveAuditVerify.ok
+                  ? `Audit chain ✅ verified (${liveAuditVerify.checked} events)`
+                  : `Audit chain ⚠️ break at #${liveAuditVerify.firstBreakSeq ?? '?'}`}
+              </span>
+            )}
+            <SimChip />
+          </div>
         </div>
         <p className="text-xs sm:text-sm text-muted">
           AURA makes every boundary explicit: what is real open Mumbai data, what is simulated, how patient privacy is protected without storing PII, and what was deliberately excluded.
@@ -78,19 +131,22 @@ export const TrustPage: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {REAL_VS_SIM_ROWS.map((row) => (
+              {displayedRows.map((row) => (
                 <tr key={row.layer} className="border-b border-[var(--border-subtle)]">
                   <td className="py-2.5 px-3 font-semibold text-text">{row.layer}</td>
                   <td className="py-2.5 px-3 text-muted">{row.source}</td>
                   <td className="py-2.5 px-3">
-                    <span
-                      className={`px-2 py-0.5 rounded font-mono text-[11px] ${
-                        row.status.includes('Simulated')
-                          ? 'bg-warn/15 text-warn border border-warn/40'
-                          : 'bg-go/15 text-go border border-go/40'
-                      }`}
-                    >
-                      {row.status}
+                    <span className="inline-flex items-center gap-1.5">
+                      <SimChip provenance={row.provenance} />
+                      <span
+                        className={`px-2 py-0.5 rounded font-mono text-[11px] ${
+                          row.status.includes('Simulated')
+                            ? 'bg-warn/15 text-warn border border-warn/40'
+                            : 'bg-go/15 text-go border border-go/40'
+                        }`}
+                      >
+                        {row.status}
+                      </span>
                     </span>
                   </td>
                 </tr>
@@ -128,7 +184,23 @@ export const TrustPage: React.FC = () => {
           <div className="glass-card rounded-2xl p-4 space-y-2">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold">Live Consent &amp; Audit Log</h3>
-              <SimChip />
+              <div className="flex items-center gap-2 flex-wrap">
+            {isLiveBackend && liveAuditVerify && (
+              <span
+                data-testid="audit-verify-chip"
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border font-mono text-[11px] font-semibold ${
+                  liveAuditVerify.ok
+                    ? 'border-go/45 bg-go/15 text-go'
+                    : 'border-emergency/45 bg-emergency/15 text-emergency'
+                }`}
+              >
+                {liveAuditVerify.ok
+                  ? `Audit chain ✅ verified (${liveAuditVerify.checked} events)`
+                  : `Audit chain ⚠️ break at #${liveAuditVerify.firstBreakSeq ?? '?'}`}
+              </span>
+            )}
+            <SimChip />
+          </div>
             </div>
             <div className="max-h-64 overflow-y-auto space-y-1.5">
               {auditLog.map((a) => (
@@ -167,7 +239,7 @@ export const TrustPage: React.FC = () => {
                 <span>Deliberately Excluded Scope</span>
               </h2>
               <ul className="space-y-2">
-                {DELIBERATELY_EXCLUDED.map((d) => (
+                {displayedExcluded.map((d) => (
                   <li key={d.item} className="p-2 rounded-lg bg-elevated/60 border border-[var(--border-subtle)]">
                     <div className="font-semibold text-text">{d.item}</div>
                     <div className="text-muted text-[11px]">{d.reason}</div>

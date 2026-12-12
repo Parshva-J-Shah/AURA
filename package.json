@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:backend": "node -e \"const {spawn}=require('node:child_process');const p=spawn(process.platform==='win32'?'.venv/Scripts/python.exe':'.venv/bin/python',['-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8000'],{cwd:'backend',stdio:'inherit'});process.on('SIGINT',()=>p.kill('SIGINT'));process.on('SIGTERM',()=>p.kill('SIGTERM'));p.on('exit',c=>process.exit(c??0))\"",
+    "dev:all": "concurrently -k -n FE,BE -c cyan,green \"npm run dev\" \"npm run dev:backend\"",
+    "gen:api-types": "openapi-typescript backend/data/schemas/openapi.json -o src/integration/api/schema.d.ts",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run src",
@@ -47,6 +50,8 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "concurrently": "^10.1.0",
+    "openapi-typescript": "^7.13.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3",

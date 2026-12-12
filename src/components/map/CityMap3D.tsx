@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useUiStore } from '../../design/themes';
 import { useSimStore } from '../../engine/store';
+import { useCaseEvaluation } from '../../integration/hooks/useLiveEvaluation';
 import { useWeather } from '../weather/WeatherProvider';
 import { BUNDLED_ROUTES, getRouteForHospital, type LngLat } from '../../data/routes/mumbaiRoutes';
 import { getHourlyMultiplier } from '../../data/congestionByHour';
@@ -86,7 +87,6 @@ export const CityMap3D: React.FC<CityMap3DProps> = ({
   const selectedHospitalId = useSimStore((s) => s.selectedHospitalId);
   const hourOfDay = useSimStore((s) => s.hourOfDay);
   const assumptions = useSimStore((s) => s.assumptions);
-  const evaluateCase = useSimStore((s) => s.evaluateCase);
   const selectCase = useSimStore((s) => s.selectCase);
   const selectHospital = useSimStore((s) => s.selectHospital);
 
@@ -95,7 +95,7 @@ export const CityMap3D: React.FC<CityMap3DProps> = ({
     () => cases.find((c) => c.id === activeCaseId) ?? cases[0],
     [cases, activeCaseId],
   );
-  const evaluation = useMemo(() => evaluateCase(activeCase?.id), [evaluateCase, activeCase, hospitals, floodSpots, hourOfDay, weatherMode]);
+  const evaluation = useCaseEvaluation(activeCase?.id);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);

@@ -27,6 +27,10 @@ class SimPauseRequest(BaseModel):
     paused: bool
 
 
+class SimHourRequest(BaseModel):
+    hour_of_day: int = Field(ge=0, le=23)
+
+
 @router.post("/v1/sim/reset", summary="Reset world deterministically with optional seed")
 async def reset_simulation(
     request: Request,
@@ -87,6 +91,69 @@ async def set_sim_pause(body: SimPauseRequest, request: Request) -> dict[str, An
         "sim_ts": w.clock.now_min(),
         "provenance": Provenance.SIMULATED.value,
         "paused": w.paused,
+    }
+
+
+@router.put("/v1/sim/hour", summary="Set simulated Mumbai time-of-day hour (0..23) and rerank")
+async def set_sim_hour(body: SimHourRequest, request: Request) -> dict[str, Any]:
+    container = get_container(request)
+    w = container.world
+    w.hour_of_day = body.hour_of_day
+    await w.emit(
+        event_type=DomainEventType.RANKING_CHANGED.value,
+        actor_role=Role.DISPATCHER,
+        case_id=w.selected_case_id if w.selected_case_id in w.cases else None,
+        payload={
+            "hour_of_day": body.hour_of_day,
+            "note": f"City hour set to {body.hour_of_day:02d}:00",
+        },
+        provenance=Provenance.ASSUMPTION,
+    )
+    return {
+        "request_id": getattr(request.state, "request_id", None),
+        "sim_ts": w.clock.now_min(),
+        "provenance": Provenance.ASSUMPTION.value,
+        "hour_of_day": w.hour_of_day,
+    }
+
+
+@router.post("/v1/sim/replay", summary="Deterministic replay & chain hash verify")
+async def replay_deterministic_sequence(
+    request: Request,
+    seed: int | None = Query(default=None),
+) -> dict[str, Any]:
+    container = get_container(request)
+    w = container.world
+    next_seed = seed if seed is not None else w.assumptions.seed
+    previous_tip = w.last_replay_chain_tip
+
+    await container.event_store.reset_store()
+    w.rng = Mulberry32(next_seed)
+    w._id_counter = 0
+    w.load_defaults_in_memory()
+    w.assumptions.seed = next_seed
+    w.sms_outbox.clear()
+    container.replay_buffer.seed([])
+
+    await w.emit(
+        event_type=DomainEventType.SIM_RESET.value,
+        actor_role=Role.JUDGE,
+        payload={"seed": next_seed, "note": "Deterministic replay initialized"},
+    )
+    await execute_chaos_cascade(w, event_name="hindmata_flooded")
+    await execute_chaos_cascade(w, event_name="hospital_b_cath_unavailable")
+
+    new_tip = container.event_store.chain_tip
+    matched = (previous_tip == new_tip) if previous_tip is not None else None
+    w.last_replay_chain_tip = new_tip
+    return {
+        "request_id": getattr(request.state, "request_id", None),
+        "sim_ts": w.clock.now_min(),
+        "provenance": Provenance.DERIVED.value,
+        "seed": next_seed,
+        "chain_tip": new_tip,
+        "previous_chain_tip": previous_tip,
+        "matched": matched,
     }
 
 

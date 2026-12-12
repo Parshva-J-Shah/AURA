@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 import { useSimStore } from '../../engine/store';
 import { CAPABILITY_MATRIX } from '../../data/capabilityMatrix';
-import { computeHospitalTrustScore, evaluateHospitalTwin } from '../../engine/twin';
+import { computeHospitalTrustScore } from '../../engine/twin';
+import { useHospitalTwin } from '../../integration/hooks/useHospitalTwin';
 import { getAvailableSlots } from '../../engine/softhold';
 import { getVisibleFieldsForTier } from '../../engine/privacy';
 import type { ResourceKey } from '../../engine/schemas';
@@ -83,15 +84,11 @@ export const HospitalConsolePage: React.FC = () => {
   }, [cases, activeHospital.id]);
 
   const primaryCase = incomingCases.find((c) => c.primaryHospitalId === activeHospital.id) ?? incomingCases[0];
-  const twinEval = useMemo(
-    () =>
-      evaluateHospitalTwin({
-        hospital: activeHospital,
-        condition: primaryCase?.condition ?? 'cardiac',
-        simTimeMin,
-        tauOverrideMin: assumptions.tauMinutes,
-      }),
-    [activeHospital, primaryCase, simTimeMin, assumptions.tauMinutes],
+  const twinEval = useHospitalTwin(
+    activeHospital,
+    primaryCase?.condition ?? 'cardiac',
+    simTimeMin,
+    assumptions.tauMinutes,
   );
 
   const trustScore = computeHospitalTrustScore(activeHospital.reliabilityStats);

@@ -815,6 +815,60 @@
         }
       }
     },
+    "/v1/cases/{case_id}/disclosure": {
+      "post": {
+        "tags": [
+          "cases"
+        ],
+        "summary": "Advance privacy disclosure tier server-side and emit disclosure.unlocked",
+        "operationId": "advance_disclosure_endpoint_v1_cases__case_id__disclosure_post",
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DisclosureTierRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Advance Disclosure Endpoint V1 Cases  Case Id  Disclosure Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/cases/{case_id}/handshake": {
       "post": {
         "tags": [
@@ -1625,6 +1679,100 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Set Sim Pause V1 Sim Pause Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sim/hour": {
+      "put": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Set simulated Mumbai time-of-day hour (0..23) and rerank",
+        "operationId": "set_sim_hour_v1_sim_hour_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimHourRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Set Sim Hour V1 Sim Hour Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sim/replay": {
+      "post": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Deterministic replay & chain hash verify",
+        "operationId": "replay_deterministic_sequence_v1_sim_replay_post",
+        "parameters": [
+          {
+            "name": "seed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Replay Deterministic Sequence V1 Sim Replay Post"
                 }
               }
             }
@@ -3271,6 +3419,24 @@
         ],
         "title": "DemoLoginRequest"
       },
+      "DisclosureTierRequest": {
+        "properties": {
+          "tier": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "title": "Tier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tier"
+        ],
+        "title": "DisclosureTierRequest"
+      },
       "DivertCaseRequest": {
         "properties": {
           "reason": {
@@ -3611,6 +3777,21 @@
           "admin"
         ],
         "title": "Role"
+      },
+      "SimHourRequest": {
+        "properties": {
+          "hour_of_day": {
+            "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Hour Of Day"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour_of_day"
+        ],
+        "title": "SimHourRequest"
       },
       "SimPauseRequest": {
         "properties": {

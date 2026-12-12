@@ -107,6 +107,7 @@ async def run_reevaluation_tick(
                 "lat": mv.lat,
                 "lng": mv.lng,
                 "bearing": mv.bearing,
+                "progress": mv.progress,
                 "speed_kmh": mv.speed_kmh,
                 "extrapolated": mv.extrapolated,
                 "in_flood_zone": mv.in_flood_zone,

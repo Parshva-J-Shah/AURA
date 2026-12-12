@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -12,6 +12,12 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { useSimStore } from '../../engine/store';
+import { useCaseEvaluation } from '../../integration/hooks/useLiveEvaluation';
+import { useConnectionStore } from '../../integration/connection/connectionStore';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
+import { liveCommands } from '../../integration/commands/liveCommands';
+import { fetchAndCacheCrewBundle, readOutbox } from '../../integration/offline/crewOutbox';
+import { HoldConflictBanner } from '../../components/ui/HoldConflictBanner';
 import { CAPABILITY_MATRIX } from '../../data/capabilityMatrix';
 import { CityMap3D } from '../../components/map/CityMap3D';
 import { ConfidenceChip } from '../../components/ui/ConfidenceChip';
@@ -26,12 +32,14 @@ export const CrewAppPage: React.FC = () => {
   const cases = useSimStore((s) => s.cases);
   const ambulances = useSimStore((s) => s.ambulances);
   const selectedCaseId = useSimStore((s) => s.selectedCaseId);
-  const evaluateCase = useSimStore((s) => s.evaluateCase);
   const overridePrimaryHospital = useSimStore((s) => s.overridePrimaryHospital);
   const activateBackupHospital = useSimStore((s) => s.activateBackupHospital);
   const toggleCrewTunnelMode = useSimStore((s) => s.toggleCrewTunnelMode);
   const syncOfflineQueue = useSimStore((s) => s.syncOfflineQueue);
   const submitCrewArrivalReport = useSimStore((s) => s.submitCrewArrivalReport);
+  const isLiveBackend = useConnectionStore((s) => s.isLiveBackend);
+  const connState = useConnectionStore((s) => s.state);
+  const extrapolatedAmbulances = useLiveReadStore((s) => s.extrapolatedAmbulances);
 
   const activeCase = useMemo(
     () => cases.find((c) => c.id === selectedCaseId) ?? cases[0],
@@ -41,7 +49,7 @@ export const CrewAppPage: React.FC = () => {
     () => ambulances.find((a) => a.caseId === activeCase?.id) ?? ambulances[0],
     [ambulances, activeCase],
   );
-  const evaluation = useMemo(() => evaluateCase(activeCase?.id), [evaluateCase, activeCase, hospitals]);
+  const evaluation = useCaseEvaluation(activeCase?.id);
 
   const primaryRanked =
     evaluation.ranked.find((r) => r.hospital.id === activeCase?.primaryHospitalId) ??
@@ -57,9 +65,41 @@ export const CrewAppPage: React.FC = () => {
   const [glucose, setGlucose] = useState(118);
   const [fastPositive, setFastPositive] = useState(true);
   const [ecgIdx, setEcgIdx] = useState(0);
+  const [outboxCount, setOutboxCount] = useState(0);
+  const [syncChip, setSyncChip] = useState<string | null>(null);
+  const [bundleReady, setBundleReady] = useState(false);
   const ecgOptions = ['Anterior STEMI', 'Inferior STEMI', 'LBBB pattern'];
 
-  const offlineMode = activeAmb?.offlineMode ?? false;
+  const offlineMode =
+    (activeAmb?.offlineMode ?? false) ||
+    connState === 'OFFLINE' ||
+    (typeof navigator !== 'undefined' && navigator.onLine === false);
+  const isExtrapolated = offlineMode || Boolean(activeAmb && extrapolatedAmbulances[activeAmb.id]);
+  const effectiveQueuedCount = Math.max(activeAmb?.queuedSyncCount ?? 0, outboxCount);
+
+  useEffect(() => {
+    void readOutbox().then((items) => setOutboxCount(items.length));
+    if (isLiveBackend) {
+      void fetchAndCacheCrewBundle().then((b) => {
+        if (b) setBundleReady(true);
+      });
+    }
+  }, [isLiveBackend, activeAmb?.queuedSyncCount]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onOnline = () => {
+      void liveCommands.syncOfflineOutbox(activeAmb?.id ?? 'amb-108-01').then((res) => {
+        setOutboxCount(0);
+        if (res.syncedCount > 0 || res.ok) {
+          setSyncChip('✅ synced');
+          window.setTimeout(() => setSyncChip(null), 3500);
+        }
+      });
+    };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [activeAmb?.id]);
   const protocol = activeCase ? CAPABILITY_MATRIX[activeCase.condition] : CAPABILITY_MATRIX.cardiac;
 
   // Derive Medic mascot mood directly from real simulation state
@@ -104,13 +144,31 @@ export const CrewAppPage: React.FC = () => {
         </div>
 
         {/* Offline / Tunnel Non-Blocking Banner */}
-        {offlineMode && (
+        {(offlineMode || syncChip || effectiveQueuedCount > 0) && (
           <div className="px-4 py-2.5 bg-warn/15 border-b border-warn/40 text-xs space-y-2">
             <div className="flex items-center justify-between gap-2 font-semibold text-warn">
-              <span>📴 Offline: cached route &amp; hospital list ({activeAmb?.queuedSyncCount ?? 3} queued)</span>
+              <span>
+                {syncChip
+                  ? syncChip
+                  : offlineMode
+                    ? `📴 Offline: ⏳ queued (${effectiveQueuedCount})`
+                    : `⏳ queued (${effectiveQueuedCount})`}
+              </span>
               <button
                 type="button"
-                onClick={() => syncOfflineQueue(activeAmb?.id)}
+                onClick={() => {
+                  if (isLiveBackend) {
+                    void liveCommands.syncOfflineOutbox(activeAmb?.id ?? 'amb-108-01').then((res) => {
+                      setOutboxCount(0);
+                      if (res.ok) {
+                        setSyncChip('✅ synced');
+                        window.setTimeout(() => setSyncChip(null), 3500);
+                      }
+                    });
+                  } else {
+                    syncOfflineQueue(activeAmb?.id);
+                  }
+                }}
                 className="px-2 py-1 rounded-lg bg-warn text-black text-[10px] font-bold flex items-center gap-1"
               >
                 <RefreshCw className="w-3 h-3" />
@@ -118,14 +176,21 @@ export const CrewAppPage: React.FC = () => {
               </button>
             </div>
             <div className="flex flex-wrap gap-1 text-[10px] font-mono">
-              <span className="px-1.5 py-0.5 rounded bg-surface text-warn">Playbook queued</span>
-              <span className="px-1.5 py-0.5 rounded bg-surface text-warn">SMS 140-ch fallback ready</span>
+              <span className="px-1.5 py-0.5 rounded bg-surface text-warn">
+                {bundleReady ? 'Bundle cached (IDB)' : 'Playbook queued'}
+              </span>
+              {isExtrapolated && (
+                <span className="px-1.5 py-0.5 rounded bg-surface text-warn">signal lost, estimated</span>
+              )}
               <span className="px-1.5 py-0.5 rounded bg-surface text-warn">Ranking marked STALE ⚠️</span>
             </div>
           </div>
         )}
 
         {/* Non-blocking PNR Countdown Banner */}
+        <div className="px-3 pt-2 empty:hidden">
+          <HoldConflictBanner />
+        </div>
         {activeCase?.pnrTriggered && backupRanked && (
           <div className="px-4 py-2.5 bg-emergency/15 border-b border-emergency/45 flex items-center justify-between gap-2 text-xs">
             <div className="font-semibold text-text">
@@ -204,7 +269,16 @@ export const CrewAppPage: React.FC = () => {
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
-              onClick={() => setGoConfirmed(true)}
+              onClick={() => {
+                setGoConfirmed(true);
+                if (activeCase?.id && (isLiveBackend || offlineMode)) {
+                  void liveCommands.confirmCrewGo(activeCase.id, activeAmb?.id).then((res) => {
+                    if (res.queued) {
+                      void readOutbox().then((items) => setOutboxCount(items.length));
+                    }
+                  });
+                }
+              }}
               className={`col-span-2 min-h-[56px] rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2 transition-all active:scale-95 ${
                 goConfirmed
                   ? 'bg-go text-black shadow-lg'
@@ -349,6 +423,7 @@ export const CrewAppPage: React.FC = () => {
                   if (!primaryRanked || !activeCase) return;
                   submitCrewArrivalReport(primaryRanked.hospital.id, protocol.primaryBottleneck, true, activeCase.id);
                   setArrivedStatus('ok');
+                  void readOutbox().then((items) => setOutboxCount(items.length));
                 }}
                 className="min-h-[56px] rounded-2xl bg-go/15 hover:bg-go/25 border border-go/45 text-go font-semibold text-xs flex items-center justify-center gap-1.5 px-2"
               >
@@ -361,6 +436,7 @@ export const CrewAppPage: React.FC = () => {
                   if (!primaryRanked || !activeCase) return;
                   submitCrewArrivalReport(primaryRanked.hospital.id, protocol.primaryBottleneck, false, activeCase.id);
                   setArrivedStatus('full');
+                  void readOutbox().then((items) => setOutboxCount(items.length));
                 }}
                 className="min-h-[56px] rounded-2xl bg-emergency/15 hover:bg-emergency/25 border border-emergency/45 text-emergency font-semibold text-xs flex items-center justify-center gap-1.5 px-2"
               >

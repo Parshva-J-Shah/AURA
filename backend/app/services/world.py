@@ -124,6 +124,9 @@ class WorldService:
     sms_outbox: list[dict[str, Any]] = field(default_factory=list)
     consents: dict[str, dict[str, Any]] = field(default_factory=dict)
     disclosures: list[dict[str, Any]] = field(default_factory=list)
+    case_timelines: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    recent_audit_entries: list[dict[str, Any]] = field(default_factory=list)
+    last_replay_chain_tip: str | None = None
 
     _id_counter: int = 0
     _hold_locks: dict[tuple[str, str], asyncio.Lock] = field(default_factory=dict)
@@ -156,6 +159,8 @@ class WorldService:
         self.resource_confirmations.clear()
         self.ambulances.clear()
         self.holds.clear()
+        self.case_timelines.clear()
+        self.recent_audit_entries.clear()
         self.clock.set_time(100.0)
         self.hour_of_day = 18
         self.weather_mode = WeatherMode.OVERCAST
@@ -478,6 +483,81 @@ class WorldService:
             provenance=provenance,
         )
         self.replay_buffer.push(env)
+        if event_type not in (
+            DomainEventType.AMBULANCE_POSITION.value,
+            DomainEventType.BENCHMARK_PROGRESS.value,
+        ):
+            ev_payload = payload or {}
+            sev = "info"
+            if "conflict" in event_type or "contradict" in event_type or "chaos" in event_type:
+                sev = "critical"
+            elif (
+                "unconfirmed" in event_type
+                or "pnr" in event_type
+                or "flood" in event_type
+                or "divert" in event_type
+            ):
+                sev = "warn"
+            elif "confirm" in event_type or "arrived" in event_type:
+                sev = "success"
+            detail = str(
+                ev_payload.get("note")
+                or ev_payload.get("reason")
+                or json.dumps(ev_payload, default=str)[:140]
+            )
+            if case_id:
+                to_hosp = str(
+                    ev_payload.get("toHospitalId") or ev_payload.get("to_hospital") or ""
+                )
+                hosp_short = (
+                    self.hospitals[to_hosp].short_label if to_hosp in self.hospitals else to_hosp
+                )
+                tl_title = (
+                    f"Twin-Lock Failover → Diverted to {hosp_short}"
+                    if event_type in (
+                        DomainEventType.CASE_DIVERTED.value,
+                        DomainEventType.BACKUP_ACTIVATED.value,
+                    )
+                    and hosp_short
+                    else event_type.replace(".", " · ")
+                )
+                tl_entry = {
+                    "id": f"tl-{env.seq}",
+                    "simTimeMin": round(float(env.sim_ts), 1),
+                    "wallTimeIso": env.wall_ts,
+                    "type": "hold"
+                    if event_type.startswith("hold")
+                    else "chaos"
+                    if event_type.startswith("chaos")
+                    else "prealert"
+                    if event_type.startswith("handshake")
+                    else "privacy"
+                    if event_type.startswith("disclosure") or event_type.startswith("retention")
+                    else "routing",
+                    "title": tl_title,
+                    "detail": detail,
+                    "severity": sev,
+                }
+                bucket = self.case_timelines.setdefault(case_id, [])
+                bucket.insert(0, tl_entry)
+                del bucket[40:]
+            role_str = str(actor_role.value if isinstance(actor_role, Role) else actor_role)
+            actor_norm = role_str if role_str in ("dispatcher", "crew", "hospital") else "engine"
+            self.recent_audit_entries.insert(
+                0,
+                {
+                    "id": f"aud-{env.seq}",
+                    "wallTimeIso": env.wall_ts,
+                    "simTimeMin": round(float(env.sim_ts), 1),
+                    "actor": actor_norm,
+                    "action": event_type.upper().replace(".", "_"),
+                    "caseId": case_id,
+                    "hospitalId": ev_payload.get("hospital_id"),
+                    "details": detail,
+                    "sim": True,
+                },
+            )
+            del self.recent_audit_entries[80:]
         await self.bus.publish(env)
         return env
 
@@ -1287,7 +1367,7 @@ class WorldService:
                 "autoExpiryHours": c.auto_expiry_hours,
                 "greenCorridorStatus": c.green_corridor_status,
                 "playbook": c.playbook,
-                "timeline": [],
+                "timeline": self.case_timelines.get(c.id, []),
                 "createdAtMin": c.created_at_min,
                 "isGoldenScenario": c.is_golden_scenario,
             }
@@ -1345,7 +1425,7 @@ class WorldService:
                     }
                     for h in self.holds
                 ],
-                "auditLog": [],
+                "auditLog": self.recent_audit_entries,
                 "assumptions": self.assumptions.model_dump(by_alias=True, exclude={"provenance"}),
                 "selectedCaseId": self.selected_case_id,
                 "selectedHospitalId": self.selected_hospital_id,

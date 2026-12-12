@@ -6,30 +6,67 @@ import { useUiStore } from '../../design/themes';
 import { runSeededBenchmark, type BenchmarkRunResult } from '../../engine/benchmarkEngine';
 import { DEFAULT_ASSUMPTIONS } from '../../engine/scenarios';
 import { SimChip } from '../../components/ui/SimChip';
+import { useConnectionStore } from '../../integration/connection/connectionStore';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
 
 export const BenchmarkLabPage: React.FC = () => {
   const theme = useUiStore((s) => s.theme);
   const assumptions = useSimStore((s) => s.assumptions);
   const updateAssumptions = useSimStore((s) => s.updateAssumptions);
+  const isLiveBackend = useConnectionStore((s) => s.isLiveBackend);
+  const liveBenchmark = useLiveReadStore((s) => s.liveBenchmark);
+  const liveProgress = useLiveReadStore((s) => s.benchmarkProgressPct);
+  const runLiveBenchmark = useLiveReadStore((s) => s.runLiveBenchmark);
 
+  const [prealertSavingMin, setPrealertSavingMin] = useState<number>(3.0);
+  const [liveProb, setLiveProb] = useState<number>(0.84);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState(100);
-  const [result, setResult] = useState<BenchmarkRunResult>(() =>
+  const [localResult, setLocalResult] = useState<BenchmarkRunResult>(() =>
     runSeededBenchmark({ totalCases: 1000, assumptions }),
   );
+  const result = isLiveBackend && liveBenchmark ? liveBenchmark : localResult;
+  const effectiveProgress = isLiveBackend && running && liveProgress !== null ? liveProgress : progress;
   const workerRef = useRef<Worker | null>(null);
 
   useEffect(() => {
+    if (isLiveBackend && !liveBenchmark) {
+      setRunning(true);
+      void runLiveBenchmark({
+        totalCases: 1000,
+        prealertDoorSavingMin: prealertSavingMin,
+        trueReadyLiveProb: liveProb,
+        trueReadyStaleProb: 0.62,
+      }).finally(() => {
+        setProgress(100);
+        setRunning(false);
+      });
+    }
     return () => {
       workerRef.current?.terminate();
       workerRef.current = null;
     };
-  }, []);
+    // Run initial live benchmark once when entering live Benchmark Lab
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLiveBackend]);
 
   const runInWorker = () => {
     workerRef.current?.terminate();
     setRunning(true);
     setProgress(8);
+
+    if (isLiveBackend) {
+      void runLiveBenchmark({
+        totalCases: 1000,
+        prealertDoorSavingMin: prealertSavingMin,
+        trueReadyLiveProb: liveProb,
+        trueReadyStaleProb: 0.62,
+      }).finally(() => {
+        setProgress(100);
+        setRunning(false);
+      });
+      return;
+    }
 
     try {
       const worker = new Worker(new URL('../../engine/bench.worker.ts', import.meta.url), {
@@ -41,7 +78,7 @@ export const BenchmarkLabPage: React.FC = () => {
         if (ev.data.type === 'PROGRESS' && typeof ev.data.pct === 'number') {
           setProgress(Math.max(10, ev.data.pct));
         } else if (ev.data.type === 'RESULT' && ev.data.result) {
-          setResult(ev.data.result);
+          setLocalResult(ev.data.result);
           setProgress(100);
           setRunning(false);
           worker.terminate();
@@ -50,14 +87,14 @@ export const BenchmarkLabPage: React.FC = () => {
 
       worker.onerror = () => {
         // Fallback synchronously if worker blocked in constrained env
-        setResult(runSeededBenchmark({ totalCases: 1000, assumptions }));
+        setLocalResult(runSeededBenchmark({ totalCases: 1000, assumptions }));
         setProgress(100);
         setRunning(false);
       };
 
       worker.postMessage({ totalCases: 1000, assumptions });
     } catch {
-      setResult(runSeededBenchmark({ totalCases: 1000, assumptions }));
+      setLocalResult(runSeededBenchmark({ totalCases: 1000, assumptions }));
       setProgress(100);
       setRunning(false);
     }
@@ -156,11 +193,16 @@ export const BenchmarkLabPage: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-display text-lg font-bold text-text">Benchmark Lab (Web Worker)</h1>
+              <h1 className="font-display text-lg font-bold text-text">
+                {isLiveBackend ? 'Benchmark Lab (Backend Engine)' : 'Benchmark Lab (Web Worker)'}
+              </h1>
               <SimChip label="SIMULATION RESULTS" />
             </div>
             <p className="text-xs text-warn font-medium">
               Simulation results. Not real-world outcomes. Seeded PRNG ({result.seed}) — whatever the engine computes is shown honestly.
+              {isLiveBackend && liveBenchmark?.auraWon === false
+                ? ` Honest finding: AURA (${liveBenchmark.auraDeltaVsNearestMin}m vs nearest) did not win under this adverse parameter configuration.`
+                : ''}
             </p>
           </div>
         </div>
@@ -173,7 +215,7 @@ export const BenchmarkLabPage: React.FC = () => {
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pulse text-black font-bold text-xs hover:brightness-110 active:scale-95 transition-all disabled:opacity-60"
           >
             <Play className="w-4 h-4 fill-current" />
-            <span>{running ? `Simulating ${progress}%...` : '▶ Run 1,000 simulated emergencies'}</span>
+            <span>{running ? `Simulating ${effectiveProgress}%...` : '▶ Run 1,000 simulated emergencies'}</span>
           </button>
           <button
             type="button"
@@ -196,7 +238,7 @@ export const BenchmarkLabPage: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {result.policies.map((p, idx) => {
-            const laneWidth = running ? Math.min(100, progress - idx * 4) : 100;
+            const laneWidth = running ? Math.min(100, effectiveProgress - idx * 4) : 100;
             const col = idx === 2 ? 'bg-pulse' : idx === 1 ? 'bg-warn' : 'bg-emergency';
             return (
               <div key={p.policy} className="rounded-xl p-3 bg-elevated/70 border border-[var(--border-subtle)] space-y-2">
@@ -267,6 +309,43 @@ export const BenchmarkLabPage: React.FC = () => {
               />
             </div>
           ))}
+
+          {isLiveBackend && (
+            <>
+              <div className="space-y-1 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-muted">Pre-alert door saving (min)</span>
+                  <span className="font-mono font-bold text-pulse tabular-nums">{prealertSavingMin}</span>
+                </div>
+                <input
+                  type="range"
+                  min={-15}
+                  max={10}
+                  step={1}
+                  value={prealertSavingMin}
+                  onChange={(e) => setPrealertSavingMin(Number(e.target.value))}
+                  aria-label="Pre-alert door saving minutes"
+                  className="w-full accent-[var(--pulse)] cursor-pointer"
+                />
+              </div>
+              <div className="space-y-1 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-muted">True ready prob (live feed)</span>
+                  <span className="font-mono font-bold text-pulse tabular-nums">{liveProb}</span>
+                </div>
+                <input
+                  type="range"
+                  min={0.2}
+                  max={0.98}
+                  step={0.02}
+                  value={liveProb}
+                  onChange={(e) => setLiveProb(Number(e.target.value))}
+                  aria-label="True live-feed readiness rate"
+                  className="w-full accent-[var(--pulse)] cursor-pointer"
+                />
+              </div>
+            </>
+          )}
 
           <div className="space-y-1 text-xs">
             <label htmlFor="seed-input" className="text-muted block">

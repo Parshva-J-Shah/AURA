@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useSimStore } from '../../engine/store';
+import { useCaseEvaluation } from '../../integration/hooks/useLiveEvaluation';
 import { CHAOS_ACTIONS } from '../../engine/chaos';
 import { CAPABILITY_MATRIX } from '../../data/capabilityMatrix';
 import type { ConditionType, EmergencyCase } from '../../engine/schemas';
@@ -21,7 +22,9 @@ import { CityMap3D } from '../../components/map/CityMap3D';
 import { KpiCard } from '../../components/ui/KpiCard';
 import { ConfidenceChip } from '../../components/ui/ConfidenceChip';
 import { ExplainPanel } from '../../components/ui/ExplainPanel';
+import { HoldConflictBanner } from '../../components/ui/HoldConflictBanner';
 import { SimChip } from '../../components/ui/SimChip';
+import { useLiveReadStore } from '../../integration/store/liveReadStore';
 import { useWeather } from '../../components/weather/WeatherProvider';
 
 const MUMBAI_ORIGINS: { name: string; lat: number; lng: number }[] = [
@@ -43,10 +46,9 @@ const RESPONSIVENESS_BADGE: Record<string, string> = {
 
 export const CommandCenterPage: React.FC = () => {
   const simpleMode = useUiStore((s) => s.simpleMode);
-  const { weatherMode, isRaining } = useWeather();
+  const { isRaining } = useWeather();
 
   const hospitals = useSimStore((s) => s.hospitals);
-  const floodSpots = useSimStore((s) => s.floodSpots);
   const cases = useSimStore((s) => s.cases);
   const ambulances = useSimStore((s) => s.ambulances);
   const holds = useSimStore((s) => s.holds);
@@ -55,9 +57,9 @@ export const CommandCenterPage: React.FC = () => {
   const selectedHospitalId = useSimStore((s) => s.selectedHospitalId);
   const lastUpdatedAt = useSimStore((s) => s.lastUpdatedAt);
 
-  const evaluateCase = useSimStore((s) => s.evaluateCase);
   const selectCase = useSimStore((s) => s.selectCase);
   const selectHospital = useSimStore((s) => s.selectHospital);
+  const causeGroups = useLiveReadStore((s) => s.causeGroups);
   const setHourOfDay = useSimStore((s) => s.setHourOfDay);
   const overridePrimaryHospital = useSimStore((s) => s.overridePrimaryHospital);
   const activateBackupHospital = useSimStore((s) => s.activateBackupHospital);
@@ -72,10 +74,7 @@ export const CommandCenterPage: React.FC = () => {
     [cases, selectedCaseId],
   );
 
-  const evaluation = useMemo(
-    () => evaluateCase(activeCase?.id),
-    [evaluateCase, activeCase, hospitals, floodSpots, holds, hourOfDay, weatherMode],
-  );
+  const evaluation = useCaseEvaluation(activeCase?.id);
 
   // Track previous ranks for +Δ badge on FLIP rank swaps
   const prevRanksRef = useRef<Record<string, number>>({});
@@ -408,6 +407,7 @@ export const CommandCenterPage: React.FC = () => {
 
         {/* Right Drawer: FLIP-Animated Candidate Ranking + Explain Panel */}
         <section aria-label="Candidate Hospital Rankings & Explanation" className="lg:col-span-4 flex flex-col gap-3">
+          <HoldConflictBanner />
           <div className="glass-card rounded-2xl p-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -553,6 +553,7 @@ export const CommandCenterPage: React.FC = () => {
               selectedHospitalId={selectedHospitalId}
               primaryHospitalId={activeCase?.primaryHospitalId ?? null}
               backupHospitalId={activeCase?.backupHospitalId ?? null}
+              explainMeta={evaluation.explainMeta}
             />
           )}
         </section>
@@ -600,7 +601,20 @@ export const CommandCenterPage: React.FC = () => {
               <Sparkles className="w-4 h-4 text-pulse" />
               <span>Case Event Timeline</span>
             </h2>
-            <span className="font-mono text-[10px] text-muted">{activeCase?.tokenId}</span>
+            <div className="flex items-center gap-1.5">
+              {Object.values(causeGroups)
+                .slice(-2)
+                .map((cg) => (
+                  <span
+                    key={cg.causeId}
+                    className="px-1.5 py-0.5 rounded bg-pulse/10 text-pulse font-mono text-[9px]"
+                    title={`${cg.events.map((e) => e.type).join(' → ')}`}
+                  >
+                    {cg.events.length}× {cg.causeId.slice(0, 10)}
+                  </span>
+                ))}
+              <span className="font-mono text-[10px] text-muted">{activeCase?.tokenId}</span>
+            </div>
           </div>
           <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
             {(activeCase?.timeline ?? []).map((ev) => (
