@@ -357,12 +357,31 @@ export const CityMap3D: React.FC<CityMap3DProps> = ({
       // Auto-fall back from OpenFreeMap online tiles to bundled Mumbai PMTiles on any network/tile failure
       if (
         tileModeRef.current === 'online' &&
-        (msg.includes('openfreemap') || msg.includes('Failed to fetch') || msg.includes('NetworkError') || msg.includes('AJAXError'))
+        (msg.includes('openfreemap') ||
+          msg.includes('Failed to fetch') ||
+          msg.includes('NetworkError') ||
+          msg.includes('AJAXError') ||
+          msg.includes('status') ||
+          msg.includes('tile'))
       ) {
+        console.warn('[AURA Map] Online tile error; switching to bundled Mumbai PMTiles:', msg || ev?.error);
         tileModeRef.current = 'offline';
         setTileMode('offline');
-      } else if (tileModeRef.current === 'offline' && msg.includes('pmtiles')) {
+      } else if (
+        tileModeRef.current === 'offline' &&
+        (msg.includes('pmtiles') ||
+          msg.includes('content-length') ||
+          msg.includes('Byte Serving') ||
+          msg.includes('Invalid PMTiles') ||
+          msg.includes('Failed to fetch') ||
+          msg.includes('NetworkError') ||
+          msg.includes('416') ||
+          msg.includes('404'))
+      ) {
+        console.error('[AURA Map] Bundled Mumbai PMTiles error:', ev?.error ?? msg);
         setWebglOk(false);
+      } else if (ev?.error) {
+        console.error('[AURA Map] MapLibre error:', ev.error);
       }
     });
 
@@ -384,13 +403,14 @@ export const CityMap3D: React.FC<CityMap3DProps> = ({
       }
     });
 
-    // Fast fallback: if online OpenFreeMap hasn't loaded within 1.8s, switch to local Mumbai PMTiles
+    // Fallback: if online OpenFreeMap hasn't loaded within 4s, switch to local Mumbai PMTiles
     const loadTimeout = window.setTimeout(() => {
       if (!map.loaded() && tileModeRef.current === 'online') {
+        console.warn('[AURA Map] Online OpenFreeMap timed out; switching to bundled Mumbai PMTiles.');
         tileModeRef.current = 'offline';
         setTileMode('offline');
       }
-    }, 1800);
+    }, 4000);
 
     map.on('rotate', () => setBearing(map.getBearing()));
     map.on('dragstart', () => {
@@ -424,14 +444,24 @@ export const CityMap3D: React.FC<CityMap3DProps> = ({
     const key = `${theme}:${tileMode}`;
     if (!map || prevStyleKeyRef.current === key) return;
     prevStyleKeyRef.current = key;
+    let cancelled = false;
     const style = buildAuraMapStyle({ theme, tileMode, origin: window.location.origin });
-    map.setStyle(style, { diff: false });
     const restoreLayers = () => {
+      if (cancelled) return;
       addAuraLayers(map, weatherMode);
       syncGeoJsonData(map);
       setMapReady(true);
     };
-    map.once('styledata', () => requestAnimationFrame(restoreLayers));
+    const onStyleData = () => {
+      requestAnimationFrame(restoreLayers);
+    };
+    // Attach before setStyle so synchronous inline-style styledata events are never missed
+    map.once('styledata', onStyleData);
+    map.setStyle(style, { diff: false });
+    return () => {
+      cancelled = true;
+      map.off('styledata', onStyleData);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme, tileMode]);
 

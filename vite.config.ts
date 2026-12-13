@@ -11,7 +11,23 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'fallback-mumbai.svg', 'manifest.webmanifest'],
       workbox: {
         maximumFileSizeToCacheInBytes: 22 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,json,png,pbf,pmtiles}'],
+        // Never precache .pmtiles in the default precache list because PrecacheStrategy lacks RangeRequestsPlugin
+        // and responds with un-ranged 200 OK blobs that cause pmtiles FetchSource to abort.
+        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,json,png,pbf}'],
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            urlPattern: /\/map\/.*\.pmtiles$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'aura-pmtiles-cache',
+              rangeRequests: true,
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+        ],
       },
     }),
   ],
