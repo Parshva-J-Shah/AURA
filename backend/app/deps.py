@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -12,7 +12,7 @@ from app.cities.loader import CityPackConfig, load_city_pack
 from app.config import Settings, get_settings
 from app.engine.clock import SimClock
 from app.engine.rng import Mulberry32
-from app.models.db import build_async_engine, build_session_factory
+from app.models.db import Base, build_async_engine, build_session_factory
 from app.models.events import EventEnvelope
 from app.models.schemas import Provenance, Role
 from app.privacy.redaction import redact_event_for_role
@@ -89,6 +89,9 @@ async def build_runtime_container(settings: Settings | None = None) -> RuntimeCo
     cfg = settings or get_settings()
     city = load_city_pack(cfg.city)
     db_engine = build_async_engine(cfg.resolved_database_url)
+    async with db_engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
     session_factory = build_session_factory(db_engine)
     event_store = EventStore(session_factory=session_factory)
     await event_store.bootstrap_from_db()
@@ -140,3 +143,4 @@ async def build_runtime_container(settings: Settings | None = None) -> RuntimeCo
 def get_container(request: Request) -> RuntimeContainer:
     container: RuntimeContainer = request.app.state.container
     return container
+

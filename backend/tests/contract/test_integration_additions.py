@@ -2,10 +2,15 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
+from app.config import get_settings
 from app.main import create_app
 
 
-def test_phase5_integration_additions() -> None:
+def test_phase5_integration_additions(tmp_path, monkeypatch, request) -> None:
+    test_db = (tmp_path / "aura-test.db").as_posix()
+    monkeypatch.setenv("AURA_DATABASE_URL", f"sqlite+aiosqlite:///{test_db}")
+    get_settings.cache_clear()
+    request.addfinalizer(get_settings.cache_clear)
     app = create_app()
     with TestClient(app) as client:
         # 1. PUT /v1/sim/hour updates hour_of_day & projects timeline/auditLog
